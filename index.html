@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HzMe 行程・線上販售總覽｜HzMe 三浦翠非官方應援站</title>
+  <meta name="description" content="日本偶像團體 HzMe（ヘルツミー）三浦翠的非官方應援站：近期演出與特典會時間、線上販售、Shorts 影廳，以及《8月32日》《First Hertz》同步歌詞。" />
+  <meta name="theme-color" content="#e8f3fb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="HzMe 三浦翠非官方應援站" />
+  <meta property="og:description" content="近期行程、線上販售、三浦翠 Shorts 影廳與《8月32日》《First Hertz》同步歌詞。" />
+  <meta property="og:image" content="https://i.ytimg.com/vi/Le1mMx20vDQ/maxresdefault.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2367b7e6'/%3E%3Cpath d='M5 16h5l3-8 6 16 3-8h5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://i.ytimg.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Sacramento&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Sacramento&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="css/style.css?v=20261224k" />
+</head>
+<body>
+  <a class="skip-link" href="#main" onclick="document.getElementById('main').focus();return false;">跳到主要內容</a>
+  <div class="sky-ambient" aria-hidden="true"></div>
+
+  <!-- Sticky Baby-Blue Glass Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <div class="brand-logo" data-route="home" role="button" tabindex="0" aria-label="回到首頁">
+        <img id="brand-avatar" class="brand-avatar" alt="" width="40" height="40" />
+        <div>
+          <div class="brand-wordmark">
+            <span class="wordmark-hz">Hz</span><span class="wordmark-me">Me</span>
+          </div>
+        </div>
+        <span class="brand-sub">三浦翠・非官方應援站</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主選單">
+        <button class="nav-btn active" data-route="home">🗓️ 行程</button>
+        <button class="nav-btn" data-route="sui"><span class="oshi-dot"></span>三浦翠</button>
+        <button class="nav-btn" data-route="mv">🎸 MV・歌詞解析</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="main" tabindex="-1">
+    <!-- =====================================================
+         VIEW 1: UNIFIED SCHEDULE HUB (GANTT + TIMETABLE + LIVE + SALES)
+         ===================================================== -->
+    <section id="view-home" class="view-section active">
+      <div class="glass-card hero-card">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span>HzMe（ヘルツミー）‧ 2026–2027 WINTER SCHEDULE</span>
+            </div>
+            <h1 class="hero-title">
+              陪伴每個人脆弱一面的頻率，<br />
+              <span class="accent">水色（Baby Blue）</span>應援與行程總覽
+            </h1>
+            <p class="hero-quote" id="hero-concept"></p>
+            <div class="hero-actions">
+              <button class="btn btn-tint" data-route="sui">🩵 三浦翠專頁（SNS＆Shorts）</button>
+              <button class="btn" data-quick-filter="online-sales">🛒 線上販售</button>
+              <button class="btn" data-route="mv">🎸 MV・歌詞解析</button>
+              <button class="btn" data-quick-filter="live">🎤 現場演出</button>
+            </div>
+          </div>
+
+          <!-- Today / Next Highlight Card -->
+          <div class="spotlight-box" id="today-spotlight"></div>
+        </div>
+      </div>
+
+      <!-- Unified Filter & Display Mode Controls -->
+      <div class="section-head" id="schedule-head">
+        <div>
+          <h2 class="section-title">🗓️ 行程總覽</h2>
+          <p class="section-desc">時間均為日本時間。已結束的活動會排到最後。出發前請再確認官方 X 或 TimeTree。</p>
+        </div>
+        <div class="filter-bar" id="unified-filters">
+          <button class="chip active" aria-pressed="true" data-ufilter="all">📋 全部總覽</button>
+          <button class="chip chip-online" aria-pressed="false" data-ufilter="online-sales">🛒 線上販售</button>
+          <button class="chip" aria-pressed="false" data-ufilter="remote">🏠 免跑現場（販售＋廣播）</button>
+          <button class="chip" aria-pressed="false" data-ufilter="live">🎤 現場演出</button>
+          <button class="chip" aria-pressed="false" data-ufilter="venue-tokuten">📸 現場特典・物販</button>
+          <button class="chip" aria-pressed="false" data-ufilter="taite">⏱️ 已公布出演時間</button>
+        </div>
+      </div>
+
+      <!-- Interactive Swimlane Dual-Track Gantt Chart -->
+      <div class="glass-card gantt-card">
+        <div class="gantt-head">
+          <div class="gantt-title">
+            <strong>📊 甘特圖</strong>
+            <div class="view-mode-toggle" id="gantt-zoom-toggle">
+              <button class="chip active" aria-pressed="true" data-gzoom="2w">近 2 週</button>
+              <button class="chip" aria-pressed="false" data-gzoom="all">全期總覽</button>
+            </div>
+          </div>
+          <div class="gantt-legend">
+            <span class="legend-item"><span class="legend-swatch sw-online"></span>🛒 線上販售</span>
+            <span class="legend-item"><span class="legend-swatch sw-media"></span>📻 線上廣播</span>
+            <span class="legend-item"><span class="legend-swatch sw-venue"></span>📸 現場特典・物販</span>
+            <span class="legend-item"><span class="legend-swatch sw-solo"></span>🎤 單獨・生誕祭</span>
+            <span class="legend-item"><span class="legend-swatch sw-live"></span>🎪 對盤・Fes</span>
+            <span class="legend-item"><span class="legend-swatch sw-window"></span>細線：售票期，紅點：截止日</span>
+          </div>
+        </div>
+        <div class="gantt-scroll" id="gantt-scroll">
+          <div class="gantt-table" id="gantt-table"></div>
+        </div>
+        <div class="gantt-inspector" id="gantt-inspector">
+          <span>點任一列可在這裡看重點；點分類標題可收合。</span>
+        </div>
+      </div>
+
+      <!-- Detail List Header + Timetable / Cards Switcher -->
+      <div class="section-head">
+        <div>
+          <h3 class="section-subtitle" id="detail-section-label"></h3>
+        </div>
+        <div class="view-mode-toggle" id="schedule-view-toggle">
+          <button class="chip active" aria-pressed="true" data-vmode="timetable">🗓️ 列表</button>
+          <button class="chip" aria-pressed="false" data-vmode="cards">🗂️ 詳細卡片</button>
+        </div>
+      </div>
+
+      <div class="glass-card timetable-wrap" id="unified-timetable-wrap">
+        <div class="tt-list" id="unified-timetable-list"></div>
+      </div>
+
+      <div class="cards-grid" id="unified-cards-grid" style="display: none; "></div>
+
+      <!-- Merch & Sales Guide Strip (always handy for Sales/All views) -->
+      <div class="reg-grid" id="sales-guide-strip">
+        <div class="glass-card reg-box" data-hide-after="2027-01-07T23:59:59+09:00">
+          <h4>📮 官方 BASE 通販：2027 年賀狀</h4>
+          <p>單人版 ¥2,500（可選三浦翠）、全員版 ¥3,000，另計運費，支援海外寄送，販售至 2027/01/07 23:59（日本時間）。寄送為普通郵便，無法追蹤。</p>
+        </div>
+        <div class="glass-card reg-box">
+          <h4>📋 現場物販・特典會與禮物規範</h4>
+          <p>參加現場特典會、拍攝チェキ與贈送禮物前，建議先確認官方彙整頁《ライブ中の注意事項》《特典会・プレゼント注意事項》。</p>
+          <div class="inline-row reg-links">
+            <a class="btn btn-sm" href="https://lit.link/hz_me" target="_blank" rel="noopener">官方 lit.link 規範</a>
+            <a class="btn btn-sm" href="https://hzme.base.shop/" target="_blank" rel="noopener">BASE 官方通販</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 2: OSHI PAGE — SUI MIURA (SNS + ALL SHORTS) (#sui)
+         ===================================================== -->
+    <section id="view-sui" class="view-section">
+      <div class="glass-card sui-profile-card">
+        <div class="sui-header-grid">
+          <div class="sui-photo-frame">
+            <span class="sui-no-badge">HzMe #07</span>
+            <img id="sui-hero-img" alt="三浦 翠 Sui Miura" width="270" height="480" />
+          </div>
+          <div class="sui-intro">
+            <div class="badge badge-blue">🩵 主推成員</div>
+            <div class="sui-name-row">
+              <h2 class="sui-name-jp" id="sui-name-jp">三浦 翠</h2>
+              <span class="sui-name-en" id="sui-name-en">Sui Miura</span>
+              <span class="badge badge-mint" id="sui-kana">みうら すい</span>
+            </div>
+            <p class="sui-charm" id="sui-charm"></p>
+          </div>
+          <div class="sui-more">
+            <div class="sui-specs" id="sui-specs"></div>
+            <p class="sui-specs-note" id="sui-specs-note"></p>
+
+            <!-- Official SNS Cards -->
+            <div class="sui-sns-grid" id="sui-sns-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shorts Section Header -->
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">📱 Shorts 影廳</h3>
+          <p class="section-desc">收錄官方頻道 @HzMe-official 的三浦翠個人片與團體片，已排除標示為其他成員個人的影片。點卡片可在站內播放。</p>
+        </div>
+      </div>
+
+      <!-- Two Primary Modes: Solo vs Group Variety -->
+      <div class="shorts-mode-switcher">
+        <button class="mode-tab active" id="tab-shorts-solo" data-shorts-mode="solo">
+          <div class="mode-tab-head">
+            <span class="mode-tab-title">✨ 單獨個拍</span>
+            <span class="mode-count" id="count-solo">7</span>
+          </div>
+          <p class="mode-tab-sub">《8月32日》《First Hertz》《ホントノジブン》《ノノノイズ》個人版、萬聖節小狼裝、アー写個人花絮與出道公開片</p>
+        </button>
+
+        <button class="mode-tab" id="tab-shorts-variety" data-shorts-mode="variety">
+          <div class="mode-tab-head">
+            <span class="mode-tab-title">🎪 團體影片</span>
+            <span class="mode-count" id="count-variety">0</span>
+          </div>
+          <p class="mode-tab-sub">遊戲綜藝、「なぎりんすい」三人小組、日常花絮、舞台與 MV 切段</p>
+        </button>
+      </div>
+
+      <!-- Sub-filter & Search Toolbar -->
+      <div class="glass-card shorts-toolbar">
+        <div class="filter-bar" id="variety-subfilters" style="display: none;">
+          <button class="chip active" aria-pressed="true" data-vsub="all">全部團體影片</button>
+          <button class="chip" aria-pressed="false" data-vsub="games">🎲 遊戲綜藝企劃</button>
+          <button class="chip" aria-pressed="false" data-vsub="unit">🩵 小組（なぎりんすい）＆幕後花絮</button>
+          <button class="chip" aria-pressed="false" data-vsub="stage">🎤 團體舞台＆MV切段</button>
+        </div>
+        <div id="shorts-status" role="status" aria-live="polite"></div>
+
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <input type="search" id="shorts-search" class="search-input" placeholder="搜尋標題或曲名…" aria-label="搜尋 Shorts" />
+          <button class="chip active" aria-pressed="true" data-sort="latest" id="sort-latest">最新上傳</button>
+          <button class="chip" aria-pressed="false" data-sort="popular" id="sort-popular">最高觀看人氣</button>
+        </div>
+      </div>
+
+      <div class="shorts-grid" id="shorts-grid"></div>
+      <button type="button" class="btn shorts-more" id="shorts-more" hidden></button>
+    </section>
+
+    <!-- =====================================================
+         VIEW 3: SONG MV (#mv)
+         ===================================================== -->
+    <section id="view-mv" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="mv-title"></h2>
+          <p class="section-desc" id="mv-desc"></p>
+        </div>
+      </div>
+
+      <div class="glass-card video-picker" id="video-picker" aria-label="選擇影片"></div>
+
+      <!-- 帶 data-sync 的區塊只在「純 MV 且歌曲有該項資料」時顯示；值是 app.js 裡 SYNC_PARTS 的名稱 -->
+      <div class="sync-source-note" id="sync-source-note" data-sync="lyrics" hidden></div>
+
+      <div class="mv-studio-grid" id="mv-studio-grid">
+        <div class="mv-left-col">
+          <div class="glass-card video-player-card">
+            <div class="yt-aspect" id="yt-aspect"></div>
+            <p class="player-note" id="player-note" role="status" hidden></p>
+
+            <div class="mv-controls-strip" data-sync="lyrics" hidden>
+              <div class="inline-row">
+                <span class="time-readout" id="mv-time-readout"></span>
+                <span class="inline-row" id="mv-badges"></span>
+              </div>
+              <div class="inline-row">
+                <button class="btn btn-sm" id="btn-demo-timer" title="不播影片，也能讓歌詞依時間前進">▶ 不播影片，模擬時間軸</button>
+                <span class="inline-row" style="flex-wrap: nowrap;"><button class="btn btn-sm" id="btn-offset-minus" title="歌詞比歌聲快時按這個" aria-label="歌詞延後 0.2 秒">-0.2s</button>
+                <span class="offset-label" id="offset-label">校正 0.0s</span>
+                <button class="btn btn-sm" id="btn-offset-plus" title="歌詞比歌聲慢時按這個" aria-label="歌詞提前 0.2 秒">+0.2s</button></span>
+              </div>
+            </div>
+
+            <div class="mv-info" id="mv-info"></div>
+          </div>
+
+          <div class="glass-card mv-pending" id="mv-pending" hidden></div>
+
+          <div class="chord-hud-card" data-sync="chords" hidden>
+            <div class="hud-top-bar">
+              <span id="hud-section-label"></span>
+              <div class="bpm-beats" title="節拍燈依 ChordTube 的速度與拍點推算">
+                <span id="hud-bpm"></span>
+                <span class="beat-led" id="led-0"></span>
+                <span class="beat-led" id="led-1"></span>
+                <span class="beat-led" id="led-2"></span>
+                <span class="beat-led" id="led-3"></span>
+              </div>
+            </div>
+            <div class="chord-stage">
+              <div class="chord-side-box prev"><span class="chord-side-label">PREV</span><span id="chord-prev"></span></div>
+              <div class="chord-now-box">
+                <div class="chord-now-symbol" id="chord-now"></div>
+                <div class="chord-now-degree" id="chord-degree"></div>
+              </div>
+              <div class="chord-side-box next"><span class="chord-side-label">NEXT</span><span id="chord-next"></span></div>
+            </div>
+            <div class="chord-theory-note" id="chord-theory-note"></div>
+            <div class="chord-ribbon" id="chord-ribbon"></div>
+          </div>
+        </div>
+
+        <div class="kinetic-lyrics-shell" data-sync="lyrics" hidden>
+          <div class="kinetic-toolbar">
+            <div>
+              <strong style="font-size: 0.96rem; color: #ffffff;">✨ 同步歌詞</strong>
+              <span class="kinetic-sub-pill" id="kinetic-sec-badge"></span>
+            </div>
+            <div class="inline-row">
+              <div class="kinetic-mode-group" id="lyric-lang-mode">
+                <button class="k-chip active" data-lang="both" aria-pressed="true">雙語</button>
+                <button class="k-chip" data-lang="jp" aria-pressed="false">日文</button>
+                <button class="k-chip" data-lang="zh" aria-pressed="false">中文</button>
+              </div>
+              <button class="k-chip" id="toggle-large-lyrics" aria-pressed="false">大字</button>
+              <button class="k-chip active" id="toggle-autoscroll" aria-pressed="true">自動捲動：開</button>
+            </div>
+          </div>
+          <div class="kinetic-stage-wrap">
+            <div class="kinetic-fade-top" aria-hidden="true"></div>
+            <div class="kinetic-scroll" id="kinetic-lyrics-scroll"></div>
+            <div class="kinetic-fade-bottom" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card song-map-card" id="song-map-card" data-sync="map" hidden>
+        <div class="song-map-header">
+          <div class="inline-row">
+            <strong id="map-title"></strong>
+            <span class="badge badge-blue" id="map-active-pill"></span>
+          </div>
+          <span class="map-harmonic" id="map-harmonic-highlight"></span>
+        </div>
+        <div class="song-map-viewport" id="song-map-viewport" title="點任意位置可跳到該時間">
+          <div class="song-map-inner">
+            <div class="song-blocks-row" id="song-blocks-row"></div>
+            <div class="song-playhead" id="song-playhead" style="left: 0%;">
+              <span class="playhead-tag" id="playhead-tag">00:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="milestone-strip" id="section-strip" aria-label="段落"></div>
+        <div class="milestone-strip" id="milestone-strip" aria-label="重點時間"></div>
+      </div>
+
+      <div class="glass-card theory-summary-card" data-sync="analyses" hidden>
+        <div class="section-head">
+          <div>
+            <h3 class="section-subtitle" id="analysis-title"></h3>
+            <p class="section-desc">個人解讀，不代表創作者本意。點卡片可跳到該段。</p>
+          </div>
+          <div class="view-mode-toggle" id="analysis-section-tabs">
+            <button class="chip active" data-atab="narrative" aria-pressed="true">📖 逐段詞意</button>
+            <button class="chip" data-atab="theory" aria-pressed="false">🎼 和聲</button>
+          </div>
+        </div>
+        <div id="analysis-narrative-panel"><div class="analysis-cards-grid" id="analysis-cards-grid"></div></div>
+        <div id="analysis-theory-panel" hidden><div class="theory-cols" id="theory-cols"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vertical Shorts Theater Modal -->
+  <div class="modal-backdrop" id="short-modal" role="dialog" aria-modal="true" aria-label="Shorts 播放器">
+    <div class="short-modal-box">
+      <div class="short-modal-frame" id="short-modal-frame"></div>
+      <div class="short-modal-foot">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+          <span class="badge badge-blue" id="modal-short-tag">單獨個拍</span>
+          <span style="font-size: 0.76rem; color: var(--text-sub);" id="modal-short-views"></span>
+        </div>
+        <div style="font-size: 0.88rem; font-weight: 800;" id="modal-short-title"></div>
+        <div class="short-modal-nav">
+          <div style="display: flex; gap: 0.4rem;">
+            <button class="btn btn-sm" id="modal-prev-btn">← 上一支</button>
+            <button class="btn btn-sm" id="modal-next-btn">下一支 →</button>
+          </div>
+          <div style="display: flex; gap: 0.4rem;">
+            <a class="btn btn-sm" id="modal-yt-link" href="#" target="_blank" rel="noopener">YouTube 開啟 ↗</a>
+            <button class="btn btn-sm btn-primary" id="modal-close-btn">關閉</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>HzMe（ヘルツミー）‧ 三浦翠（Sui Miura）非官方應援站 ｜ 資料最後核對：<span id="data-updated"></span></p>
+    <p style="margin-top: 0.3rem;">
+      官方連結：
+      <a href="https://lit.link/hz_me" target="_blank" rel="noopener">lit.link/hz_me</a> ・
+      <a href="https://timetreeapp.com/public_calendars/hzme" target="_blank" rel="noopener">公式 TimeTree</a> ・
+      <a href="https://hzme.base.shop/" target="_blank" rel="noopener">BASE 通販</a> ・
+      <a href="https://x.com/sui_hzme" target="_blank" rel="noopener">三浦翠 X (@sui_hzme)</a>
+    </p>
+  </footer>
+
+  <script src="js/data.js?v=20261224k"></script>
+  <script src="js/app.js?v=20261224k"></script>
+</body>
+</html>
