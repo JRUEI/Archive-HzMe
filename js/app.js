@@ -231,6 +231,8 @@
   const activeLanes = new Set(); // 選了哪些分類（LANE_DEFS 的 key）；空的代表全部
   let onlyTimed = false; // 只看已公布出演時間
   let currentViewMode = 'timetable'; // 'timetable' | 'cards'
+  let phoneGantt = false; // 手機一次只顯示一種畫面；true 時顯示甘特圖，否則顯示 currentViewMode
+  const phoneMq = window.matchMedia('(max-width: 640px)');
   let currentGanttZoom = '2w'; // '2w' | 'all'
   let selectedGanttId = null;
   const collapsedGanttLanes = {};
@@ -578,13 +580,28 @@
     if (chip) setGanttZoom(chip.dataset.gzoom);
   });
 
+  function syncViewMode() {
+    const mode = phoneMq.matches && phoneGantt ? 'gantt' : currentViewMode;
+    setPressed('#schedule-view-toggle .chip', document.querySelector(`[data-vmode="${mode}"]`));
+    $('view-home').classList.toggle('is-phone-gantt', phoneGantt);
+  }
+
   $('schedule-view-toggle').addEventListener('click', (e) => {
     const chip = e.target.closest('[data-vmode]');
     if (!chip) return;
-    currentViewMode = chip.dataset.vmode;
-    setPressed('#schedule-view-toggle .chip', chip);
+    phoneGantt = chip.dataset.vmode === 'gantt';
+    if (!phoneGantt) currentViewMode = chip.dataset.vmode;
+    syncViewMode();
     renderUnifiedSchedule();
   });
+
+  // 手機的切換鈕放在篩選下面，桌機放在甘特圖和列表之間
+  function placeDetailHead() {
+    (phoneMq.matches ? document.querySelector('.gantt-card') : $('unified-timetable-wrap')).before($('detail-head'));
+    syncViewMode();
+  }
+  placeDetailHead();
+  phoneMq.addEventListener('change', placeDetailHead);
 
   $('gantt-table').addEventListener('click', (e) => {
     if (e.target.closest('[data-gantt-all]')) {
@@ -613,6 +630,10 @@
   });
 
   function jumpToDetail(id) {
+    if (phoneMq.matches && phoneGantt) { // 手機正在看甘特圖，先切回列表或卡片才捲得到
+      phoneGantt = false;
+      syncViewMode();
+    }
     let target = $(`detail-${id}`);
     if (!target) {
       setFilter([]); // 目前的篩選把這場藏起來了，先回到全部
