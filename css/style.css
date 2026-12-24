@@ -615,8 +615,7 @@ a {
   position: sticky;
   left: 0;
   z-index: 3;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(8px);
+  background: #ffffff; /* 固定欄要不透明，往右捲時才蓋得住底下的色塊 */
   border-right: 1px solid var(--border-glass);
   padding: var(--space-03) var(--space-04);
   display: flex;
@@ -626,7 +625,7 @@ a {
 }
 
 .gantt-row.row-online .gantt-label-col {
-  background: rgba(255, 248, 252, 0.98);
+  background: #fff8fc;
 }
 
 .gantt-row.row-online .gantt-track,
@@ -664,13 +663,13 @@ a {
   transition: background 0.16s ease;
 }
 
-.gantt-row:hover .gantt-label-col,
+.gantt-row:hover .gantt-label-col { background: #edf7fe; }
 .gantt-row:hover .gantt-track,
 .gantt-row:hover .gantt-deadline-col {
   background-color: rgba(217, 239, 252, 0.48);
 }
 
-.gantt-row.is-selected .gantt-label-col,
+.gantt-row.is-selected .gantt-label-col { background: #e1f2fc; }
 .gantt-row.is-selected .gantt-track,
 .gantt-row.is-selected .gantt-deadline-col {
   background-color: rgba(167, 216, 246, 0.34);
@@ -722,6 +721,7 @@ a {
 
 .gantt-track {
   position: relative;
+  isolation: isolate; /* 紅點、色塊、今天直線的上下順序只在軌道內比較，才不會浮到左邊固定的名稱欄上 */
   height: 52px;
   display: grid;
 }
