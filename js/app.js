@@ -18,6 +18,157 @@
     });
   }
 
+  // =========================================================
+  // 0. 手機換行
+  //    中文可以在任何字之間換行，窄畫面會把「18:45–19:15」「22 項」「（代官山）」拆成兩行。
+  //    只在手機寬度把這些片段包成 .nb（不可拆），文字內容不變；桌機不套用。
+  // =========================================================
+  const glueMq = window.matchMedia('(max-width: 640px)');
+  const GLUE_RE = (() => {
+    const time = String.raw`\d{1,2}:\d{2}`;
+    const week = String.raw`(?:\s?[（(][一二三四五六日](?:・[一二三四五六日])?[)）])?`;
+    const parts = [
+      '三浦翠（Sui Miura）非官方應援站 ｜',
+      String.raw`【\d+\/\d+】${time}[–-]${time}`, // 兩日場次
+      String.raw`[（「『《〈【(][^（）「」『』《》〈〉【】()]{1,16}[）」』》〉】)]`, // 短括號
+      String.raw`${time}(?:\s?[–〜-]\s?${time}|\s?頃?〜)?`,
+      String.raw`\d{4}\/\d{1,2}\/\d{1,2}${week}(?:\s${time})?`,
+      String.raw`\d{1,2}[./]\d{1,2}(?![\d/])${week}(?:\s${time})?(?:\s(?:截止|開賣))?`,
+      String.raw`(?:[^\s¥（）／/、。，；]{1,7}\s?)?\+?¥[\d,]*\d`,
+      String.raw`(?:OPEN|START)\s${time}`,
+      String.raw`(?:\d{4}\s?)?年賀狀`,
+      String.raw`(?:[剩第約共滿]\s?)?(?:\d[\d,.]*\s?(?:小節|cm|BPM|[項天支年月日場張枚字部回個萬秒分]))+`,
+      String.raw`[@#]?[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+`,
+      String.raw`[A-G][b♭♯#]?[A-Za-z0-9]*\/[A-G][b♭♯#]?`, // 分數和弦
+      String.raw`#[^\s#]{1,12}`,
+      '[ァ-ヴー]{2,12}',
+      '\\s・' // 分隔點不放在行首
+    ];
+    return new RegExp(`[（「『《〈【(]*(?:${parts.join('|')})[、。，．！？!?）」』》〉】)；：]*`, 'g');
+  })();
+  // 名稱與日文：連同單字一起保護
+  const GLUE_WORDS = '.gantt-row-title, .slot-name, .tt-info-title, .event-title, .tt-venue, .gi-title, .short-title, .k-line-jp, .analysis-card-quote';
+  // 逐項並列的說明：優先在「、」「／」後面換行
+  const GLUE_PHRASES = '.time-note, .tt-price, .meta-item, .gi-info, #detail-section-label';
+  // 一段最寬幾個全形字：窄欄和大字要短一點才放得下
+  const glueMax = (el) => (el.closest('.site-footer') ? 20 : el.closest('.short-card') ? 9 : el.closest('.tt-slot, .slot-time') ? 10.2 : el.closest('.k-line-jp') ? 9 : 13);
+  const GLUE_BLOCKS = '.short-title, .short-desc, .time-note, .gantt-row-title, .slot-name';
+  const GLUE_SKIP = 'script, .nb, .btn, .badge, .chip, .k-chip, .nav-btn, .video-btn, .gantt-track, .gantt-days-grid, .gantt-lane-bar, .song-map-viewport, .milestone-strip, .chord-ribbon, .chord-stage, .sui-name-row';
+  const glueWidth = (t) => [...t].reduce((n, ch) => n + (ch.charCodeAt(0) > 0x2e7f ? 1 : 0.58), 0);
+  const jaWords = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+
+  // 把一段文字切成 [文字, 是否不可拆]
+  function gluePieces(text, { words, max, tail }) {
+    const out = [];
+    const push = (t, nb) => { if (t) out.push([t, nb && glueWidth(t) <= max]); };
+    const plain = (t) => {
+      if (!words || !jaWords) {
+        push(t, false);
+        return;
+      }
+      for (const { segment } of jaWords.segment(t)) {
+        const prev = out[out.length - 1];
+        // 助詞、語尾和收尾標點跟著前一個詞；左括號跟著後一個詞
+        const follows = /^(?:[ぁ-ゖー]+|[、。，．！？!?」』）》〉】…]+)$/.test(segment);
+        const joins = prev && !/\s$/.test(prev[0]) && (follows || /[（「『《〈【(]$/.test(prev[0])) && glueWidth(prev[0] + segment) <= max - 1;
+        if (joins) {
+          prev[0] += segment;
+          prev[1] = true;
+        } else {
+          push(segment, /\S/.test(segment));
+          out[out.length - 1][2] = true; // 由單字組成，必要時可以從中間分開
+        }
+      }
+    };
+    let at = 0;
+    GLUE_RE.lastIndex = 0;
+    for (let m; (m = GLUE_RE.exec(text));) {
+      if (glueWidth(m[0]) > max) { // 整段太長，改找裡面較短的片段
+        GLUE_RE.lastIndex = m.index + 1;
+        continue;
+      }
+      plain(text.slice(at, m.index));
+      push(m[0], true);
+      at = m.index + m[0].length;
+    }
+    plain(text.slice(at));
+    if (!tail || glueWidth(text.trim()) <= 8) return out;
+
+    const end = out[out.length - 1];
+    if (end[1] && /^[（「『《〈【(]/.test(end[0])) return out; // 收在完整的括號，自成一行也清楚
+
+    // 最後一行至少留四個字
+    let cut = text.length;
+    for (let need = 4; cut > 0 && need > 0;) {
+      cut--;
+      if (/[^\s、。，．！？!?）」』》〉】)…]/.test(text[cut])) need--;
+    }
+    while (cut > 0 && /[A-Za-z0-9]/.test(text[cut]) && /[A-Za-z0-9]/.test(text[cut - 1])) cut--;
+    let i = 0;
+    let len = 0;
+    while (len + out[i][0].length <= cut) len += out[i++][0].length;
+    const keep = out[i][1] ? 0 : cut - len;
+    const last = text.slice(len + keep);
+    if (glueWidth(last.trim()) > max + (max > 10 ? 4 : 0)) {
+      if (!out[i][2] || cut === len) return out;
+      return [...out.slice(0, i), [text.slice(len, cut), true], [text.slice(cut), true]];
+    }
+    return [...out.slice(0, i), ...(keep ? [[text.slice(len, len + keep), false]] : []), [last, true]];
+  }
+
+  function glue(root) {
+    if (!glueMq.matches) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const jobs = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      const el = n.parentElement;
+      if (!n.data.trim() || el.closest(GLUE_SKIP)) continue;
+      let block = el;
+      while (/^(SPAN|A|B|STRONG|SMALL)$/.test(block.tagName) && !block.matches(GLUE_BLOCKS)) block = block.parentElement;
+      if (block.querySelector('.nb, .ph, .ln')) continue; // 這一段處理過了
+      jobs.push({ n, block, phrases: !!el.closest(GLUE_PHRASES), words: !!el.closest(GLUE_WORDS), max: glueMax(el) });
+    }
+    const PHRASE = /.+?(?:[、；，｜]|\s?[／/](?=\s)|／|$)/gs;
+    const PHRASE_OR_PAREN = /（[^（）]{12,}）|.+?(?:[、；，｜]|\s?[／/](?=\s)|／|(?=（[^（）]{12,}）)|$)/gs;
+    const TIME_NOTE = /^(\d{1,2}:\d{2}(?:\s*[–-]\s*\d{1,2}:\d{2}|〜)?)([（〈].*)$/s;
+    const span = (cls, text = '') => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+    jobs.forEach(({ n, block, phrases, words, max }, i) => {
+      const isTail = !jobs[i + 1] || jobs[i + 1].block !== block;
+      const fill = (text, tail) => gluePieces(text, { words, max, tail }).map(([t, nb]) => (nb ? span('nb', t) : t));
+      // 長括號自成一段（放得下就整段同一行），裡面再依標點分段
+      const split = (text, re) => {
+        const parts = text.match(re);
+        if (parts.length === 1 && re !== PHRASE) return split(text, PHRASE);
+        return parts.flatMap((p, k) => {
+          const tail = isTail && k === parts.length - 1;
+          if (parts.length === 1 || !p.trim()) return fill(p, tail);
+          const [, lead, body, trail] = p.match(/^(\s*)(.*?)(\s*)$/s);
+          const ph = span('ph');
+          ph.append(...(/^（[^（）]{12,}）$/.test(body) ? split(body, PHRASE) : fill(body, tail)));
+          return [lead, ph, trail];
+        });
+      };
+      const run = (text) => (phrases ? split(text, PHRASE_OR_PAREN) : fill(text, isTail));
+      const line = (text) => {
+        const el = span('ln');
+        el.append(...run(text));
+        return el;
+      };
+      const noted = n.parentElement.closest('.meta-item') && n.data.match(TIME_NOTE);
+      if (noted) n.replaceWith(span('nb', noted[1]), line(noted[2])); // 時間後面的括號備註另起一行
+      else if (n.parentElement.matches('.gi-info')) { // 甘特圖重點：地點、時間、售票各一行
+        n.replaceWith(...n.data.split('　').flatMap((t, k) => [...(k ? [span('ln-sep', '　')] : []), line(t)]));
+      } else n.replaceWith(...run(n.data));
+    });
+  }
+
+  function unglue(root) {
+    root.querySelectorAll('.nb, .ph, .ln, .ln-sep').forEach((el) => el.replaceWith(...el.childNodes));
+    root.normalize();
+  }
+  glueMq.addEventListener('change', () => (glueMq.matches ? glue : unglue)(document.body));
+
   // 讓非 <button> 的可點元素也能用鍵盤 Enter / 空白鍵操作
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -232,6 +383,7 @@
         ${sales.map(({ ev }) => `<a class="btn btn-sm btn-online" href="${ev.url}" target="_blank" rel="noopener">${ev.urlLabel} ↗</a>`).join('')}
       </div>
     `;
+    glue($('today-spotlight'));
   }
 
   const activeLanes = new Set(); // 選了哪些分類（LANE_DEFS 的 key）；空的代表全部
@@ -376,8 +528,8 @@
       <div class="gantt-inspector">
         <div>
           <span class="badge ${getEventBadgeClass(ev)}">${ev.typeBadge}</span> ${stateBadge(st)}
-          <strong style="color: var(--text-main);">${ev.title}</strong>
-          <div>📍 ${ev.venue}　🎤 ${ev.liveTime}　🎫 ${st.text}</div>
+          <strong class="gi-title" style="color: var(--text-main);">${ev.title}</strong>
+          <div class="gi-info">📍 ${ev.venue}　🎤 ${ev.liveTime}　🎫 ${st.text}</div>
         </div>
         <div class="tt-actions is-row">
           <button class="btn btn-sm" data-jump-id="${ev.id}">看下方詳情 ↓</button>
@@ -463,6 +615,7 @@
       </div>
       ${bodyHtml || emptyFilterHtml()}
     `;
+    glue(table);
   }
 
   // 購票鈕依狀態變化：可買 → 主按鈕；已截止／已結束 → 只留資訊連結
@@ -560,6 +713,8 @@
           </div>
         </article>`);
     }
+    glue($('detail-head'));
+    glue($(isTable ? 'unified-timetable-list' : 'unified-cards-grid'));
   }
 
   $('unified-filters').addEventListener('click', (e) => {
@@ -787,6 +942,7 @@
 
   function renderShortsPage() {
     $('shorts-grid').innerHTML = activeShortsList.slice(0, shortsShown).map(shortCardHtml).join('');
+    glue($('shorts-grid'));
     const rest = activeShortsList.length - shortsShown;
     $('shorts-more').hidden = rest <= 0;
     $('shorts-more').textContent = `載入更多（還有 ${rest} 支）`;
@@ -897,6 +1053,7 @@
     document.getElementById('modal-short-tag').textContent = `${item.sub} (${modalIndex + 1}/${activeShortsList.length})`;
     document.getElementById('modal-short-views').textContent = item.views ? `觀看 ${item.views}（${DATA.sui.shortsViewsAsOf} 收錄）` : '';
     document.getElementById('modal-short-title').textContent = item.title;
+    glue(document.querySelector('.short-modal-foot'));
     document.getElementById('modal-yt-link').href = `https://www.youtube.com/shorts/${item.id}`;
     shortModal.classList.add('open');
     document.body.classList.add('modal-open');
@@ -1055,6 +1212,7 @@
          <p>《${song.title}》的歌詞、和弦與時間軸還沒有可靠資料，這裡先不顯示。想看歌詞，請到官方頁面：</p>
          <div class="mv-pending-links">${song.links.map((l) => `<a class="btn btn-sm" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}</div>`
       : '';
+    ['mv-title', 'mv-desc', 'mv-info', 'mv-pending'].forEach((id) => glue($(id)));
   }
 
   function selectVideo(id, { updateHash = true } = {}) {
@@ -1125,6 +1283,7 @@
       renderAnalysisCards();
     }
     renderKineticLyrics();
+    ['sync-source-note', 'analysis-title', 'theory-cols', 'analysis-cards-grid', 'map-title'].forEach((id) => glue($(id)));
     updateOffsetLabel();
     $('kinetic-lyrics-scroll').scrollTop = 0;
     updateSyncAtTime(position);
@@ -1178,6 +1337,7 @@
             <div class="k-line-progress-track"><div class="k-line-progress-fill" id="kfill-${idx}"></div></div>
           </div>`)
       .join('');
+    glue(scroller);
   }
 
   function renderAnalysisCards() {
@@ -1395,6 +1555,7 @@
       $('chord-prev').textContent = name(SYNC.chords[c - 1], '—');
       $('chord-next').textContent = name(SYNC.chords[c + 1], 'END');
       $('chord-theory-note').textContent = `🎹 ${cur.note || cur.section}`;
+      glue($('chord-theory-note'));
       document.querySelectorAll('.chord-pill.active').forEach((el) => el.classList.remove('active'));
       const pill = $(`cpill-${c}`);
       pill.classList.add('active');
@@ -1567,5 +1728,6 @@
   renderVideoPicker();
   renderPoster();
   selectVideo(currentVideo.id, { updateHash: false });
+  glue(document.body); // 寫在 index.html 的固定文字
   setRoute(window.location.hash.replace('#', '') || 'home', false);
 })();

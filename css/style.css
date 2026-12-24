@@ -2400,8 +2400,11 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .hero-title { font-size: 1.25rem; margin: 0; }
   .spotlight-box { order: 1; padding: var(--space-05); }
   .hero-quote { order: 2; margin: var(--space-03) 0 0; }
-  .slot-row { grid-template-columns: minmax(0, 1fr) auto; }
-  .slot-label { grid-column: 1 / -1; }
+  /* 時間放在「下一場」右邊，活動名稱自己一行 */
+  .slot-row { grid-template-columns: auto minmax(0, 1fr); }
+  .slot-time { grid-area: 1 / 2; text-align: right; }
+  .slot-row.is-lead .slot-time { text-align: left; }
+  .slot-name { grid-column: 1 / -1; }
   .slot-row.is-lead .time-main { font-size: 1.75rem; }
   .spotlight-foot .btn { flex: 1 1 auto; justify-content: center; }
 
@@ -2421,7 +2424,8 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .gantt-legend { order: 1; margin-top: var(--space-04); }
   .gantt-scroll { border-width: 1px 0; border-radius: 0; }
   .gantt-table { min-width: calc(var(--days) * 29px); }
-  .gantt-header-row, .gantt-row { grid-template-columns: calc(100cqw - 144px) 144px minmax(0, 1fr); }
+  .gantt-header-row, .gantt-row { --state-w: 128px; grid-template-columns: calc(100cqw - var(--state-w)) var(--state-w) minmax(0, 1fr); }
+  .gantt-row.is-ended { --state-w: 66px; } /* 只寫「已結束」，寬度讓給活動名稱 */
   .gantt-header-row .gantt-label-col, .gantt-header-row .gantt-deadline-col { display: none; }
   .gantt-days-grid, .gantt-track { grid-column: 1 / -1; }
   .gantt-track { grid-row: 2; height: 44px; }
@@ -2432,7 +2436,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .gantt-row.is-selected .gantt-label-col, .gantt-row.is-selected .gantt-deadline-col { background: none; }
   .gantt-row.is-selected { background: rgba(167, 216, 246, 0.34); }
   .gantt-row-title { white-space: normal; }
-  .gantt-deadline-col { position: sticky; left: calc(100cqw - 144px); z-index: 3; align-items: flex-start; padding-left: 0; }
+  .gantt-deadline-col { position: sticky; left: calc(100cqw - var(--state-w)); z-index: 3; align-items: flex-start; padding-left: 0; }
   .gantt-event-bar, .gantt-bar-label { bottom: 5px; }
   .gantt-sales-bar { top: 3px; }
   .gantt-deadline-dot { top: 1px; }
@@ -2441,9 +2445,8 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .timetable-wrap { padding: 0 var(--space-05); }
   .tt-row { padding: var(--space-05) var(--space-04); }
   .tt-slot { font-size: 0.875rem; line-height: 1.5; }
-  .tt-slot .time-main, .tt-slot .time-note { display: inline; white-space: normal; }
   .tt-state b, .tt-state small { display: inline; margin-right: var(--space-03); }
-  .tt-actions .btn { flex: 1 1 40%; padding-left: var(--space-03); padding-right: var(--space-03); }
+  .tt-actions .btn { flex: 1 1 40%; min-width: max-content; padding-left: var(--space-03); padding-right: var(--space-03); }
 
   .sui-header-grid { grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto; column-gap: var(--space-05); }
   .sui-photo-frame { grid-row: 1; border-radius: var(--radius-lg); }
@@ -2457,16 +2460,47 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .sns-card { padding: var(--space-04); }
 
   .video-picker { padding: var(--space-05); }
-  .video-group + .video-group .video-group-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .video-group + .video-group .video-group-list { grid-template-columns: repeat(2, auto); } /* 依文字分寬度，片長才不會掉到下一行 */
+  .video-btn { padding-left: 10px; padding-right: 10px; }
   .mv-studio-grid { gap: var(--space-04); }
   .kinetic-lyrics-shell { height: 430px; } /* 和影片同時放進一個畫面 */
   .sync-source-note { padding: var(--space-03) var(--space-05); font-size: 0.75rem; }
   .song-map-card, .theory-summary-card { padding: var(--space-05); }
 }
 
+/* 手機換行：.nb、.ph、.ln 由 app.js 的 glue() 包上，只有手機寬度才會出現 */
+.nb { white-space: nowrap; }
+.ph { display: inline-block; max-width: 100%; vertical-align: top; }
+@media (max-width: 640px) {
+  .btn, .chip, .event-date-pill, .video-btn, .site-footer a, .short-play-pill, .short-cat-tag, .g-month { white-space: nowrap; }
+  .section-title { display: block; }
+  .section-title, .section-subtitle, .event-title, .tt-info-title, .k-line-jp, .k-line-zh { text-wrap: balance; }
+  .slot-name, .site-footer p { text-wrap: wrap; }
+  #detail-section-label { font-size: 1.0625rem; } /* 括號裡的項數在 360 寬也放得進一行 */
+  .gi-title, .ln { display: block; }
+  .gi-title { margin: var(--space-03) 0 var(--space-01); }
+  .ln-sep { display: none; }
+  .event-card-top { flex-wrap: wrap; }
+  /* 播放視窗的四顆按鈕排成兩排，文字才不會折行或撐破視窗 */
+  .short-modal-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-03); }
+  .short-modal-nav > div { display: contents !important; }
+  .short-modal-nav .btn { justify-content: center; }
+  .hero-eyebrow { padding: var(--space-02) var(--space-03); white-space: nowrap; }
+  .hero-eyebrow .pulse-dot { display: none; }
+}
+
+@media (max-width: 389px) {
+  .hero-eyebrow { font-size: 0.6875rem; letter-spacing: -0.02em; padding-left: 6px; padding-right: 6px; }
+}
+
 /* 很窄的手機只留圓形標誌，三個選項才放得進同一排 */
 @media (max-width: 379px) {
   .brand-wordmark { display: none; }
+  .hero-title { font-size: 1.125rem; }
+  .short-play-pill, .short-cat-tag { padding-left: 6px; padding-right: 6px; font-size: 0.6875rem; }
+  .video-picker { padding-left: var(--space-04); padding-right: var(--space-04); }
+  .video-group-list { gap: var(--space-02); }
+  .video-btn { padding-left: var(--space-03); padding-right: var(--space-03); }
 }
 @media (max-width: 345px) {
   .nav-btn { padding-left: 6px; padding-right: 6px; font-size: 0.75rem; }
