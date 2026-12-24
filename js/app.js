@@ -362,6 +362,22 @@
     return { html, inRange };
   }
 
+  // 點開的那一列下面顯示的重點
+  function ganttDetailHtml(ev, st) {
+    return `
+      <div class="gantt-inspector">
+        <div>
+          <span class="badge ${getEventBadgeClass(ev)}">${ev.typeBadge}</span> ${stateBadge(st)}
+          <strong style="color: var(--text-main);">${ev.title}</strong>
+          <div>📍 ${ev.venue}　🎤 ${ev.liveTime}　🎫 ${st.text}</div>
+        </div>
+        <div class="tt-actions is-row">
+          <button class="btn btn-sm" data-jump-id="${ev.id}">看下方詳情 ↓</button>
+          ${eventActions(ev, st)}
+        </div>
+      </div>`;
+  }
+
   function renderGanttChart(events) {
     const table = $('gantt-table');
     const isFull = currentGanttZoom === 'all';
@@ -409,7 +425,7 @@
 
       rows.forEach(({ ev, st, bars }) => {
         bodyHtml += `
-          <div class="gantt-row ${ev.isOnlineSales ? 'row-online' : ''} ${st.phase === 'ended' ? 'is-ended' : ''} ${selectedGanttId === ev.id ? 'is-selected' : ''}" data-gantt-id="${ev.id}" role="button" tabindex="0" aria-label="${esc(ev.dateLabel)} ${esc(ev.title)}，${esc(st.text)}">
+          <div class="gantt-row ${ev.isOnlineSales ? 'row-online' : ''} ${st.phase === 'ended' ? 'is-ended' : ''} ${selectedGanttId === ev.id ? 'is-selected' : ''}" data-gantt-id="${ev.id}" role="button" tabindex="0" aria-expanded="${selectedGanttId === ev.id}" aria-label="${esc(ev.dateLabel)} ${esc(ev.title)}，${esc(st.text)}">
             <div class="gantt-label-col">
               <span class="gantt-row-title" title="${esc(ev.title)}">${ev.shortName || ev.title}</span>
               <span class="gantt-row-sub">${ev.dateLabel}${st.isToday ? ' · <b>今天</b>' : ''}</span>
@@ -420,7 +436,7 @@
               ${bars.html}
             </div>
             <div class="gantt-deadline-col ${st.urgent ? 'is-urgent' : ''}"><span>${stateHtml(st.text)}</span></div>
-          </div>`;
+          </div>${selectedGanttId === ev.id ? ganttDetailHtml(ev, st) : ''}`;
       });
     });
 
@@ -586,20 +602,14 @@
     }
     const row = e.target.closest('[data-gantt-id]');
     if (!row) return;
-    selectedGanttId = row.dataset.ganttId;
-    document.querySelectorAll('.gantt-row').forEach((r) => r.classList.toggle('is-selected', r === row));
-    const ev = DATA.events.find((x) => x.id === selectedGanttId);
-    const st = eventState(ev);
-    $('gantt-inspector').innerHTML = `
-      <div>
-        <span class="badge ${getEventBadgeClass(ev)}">${ev.typeBadge}</span> ${stateBadge(st)}
-        <strong style="color: var(--text-main);">${ev.title}</strong>
-        <div>📍 ${ev.venue}　🎤 ${ev.liveTime}　🎫 ${st.text}</div>
-      </div>
-      <div class="tt-actions is-row">
-        <button class="btn btn-sm" data-jump-id="${ev.id}">看下方詳情 ↓</button>
-        ${eventActions(ev, st)}
-      </div>`;
+    const id = row.dataset.ganttId;
+    const topBefore = row.getBoundingClientRect().top;
+    selectedGanttId = selectedGanttId === id ? null : id;
+    renderGanttChart(getFilteredEvents());
+    const again = document.querySelector(`[data-gantt-id="${id}"]`);
+    again.focus({ preventScroll: true });
+    // 上面另一列收起來時版面會往上縮，捲回去讓點的那一列留在原位
+    window.scrollBy({ top: again.getBoundingClientRect().top - topBefore, behavior: 'instant' });
   });
 
   function jumpToDetail(id) {
