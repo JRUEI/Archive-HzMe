@@ -1446,7 +1446,7 @@ a {
   line-height: 1.1;
 }
 
-.sec-block-bars {
+.sec-block-time {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   opacity: 0.82;
@@ -1496,6 +1496,14 @@ a {
   flex-wrap: wrap;
   gap: var(--space-03);
   margin-top: var(--space-04);
+}
+
+.milestone-label {
+  align-self: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  white-space: nowrap;
 }
 
 .milestone-btn {
@@ -2162,8 +2170,7 @@ body.modal-open { overflow: hidden; }
 }
 .yt-poster:hover .yt-poster-play { background: #22628f; }
 .player-note { margin-top: var(--space-04); font-size: 0.875rem; color: #8f3411; background: rgba(229, 141, 99, 0.14); border-radius: var(--radius-md); padding: var(--space-03) var(--space-04); }
-.mv-info { margin-top: var(--space-05); font-size: 0.875rem; color: var(--text-sub); display: grid; gap: var(--space-02); justify-items: start; }
-.mv-info-title { font-size: 1rem; font-weight: 800; color: var(--text-main); }
+.mv-info { margin-top: var(--space-05); font-size: 0.875rem; color: var(--text-sub); display: grid; gap: var(--space-03); justify-items: start; }
 .mv-info-facts { display: flex; flex-wrap: wrap; gap: var(--space-02); }
 .mv-controls-strip + .mv-info { padding-top: var(--space-04); border-top: 1px solid var(--border-glass); }
 .mv-below { padding: var(--space-05); background: var(--surface-strong); min-width: 0; }
@@ -2181,9 +2188,11 @@ body.modal-open { overflow: hidden; }
 .sec-block { container-type: inline-size; padding: 0; }
 @container (max-width: 14px) { .sec-fit-s > * { display: none; } }
 @container (max-width: 28px) { .sec-fit-m > * { display: none; } }
-@container (max-width: 36px) { .sec-fit-l > *, .sec-block-bars { display: none; } }
+@container (max-width: 36px) { .sec-fit-l > *, .sec-block-time { display: none; } }
 .song-blocks-row { gap: 0; }
 button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-width: 0; }
+/* 寬螢幕的色塊已寫上名稱與時間，段落按鈕只留給寫不下的窄螢幕 */
+@media (min-width: 981px) { #section-strip { display: none; } }
 .map-harmonic { font-size: 0.75rem; color: var(--text-sub); }
 .chord-ribbon { position: relative; }
 .k-line { border: 1px solid transparent; }
@@ -2221,7 +2230,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .sec-block-name { font-size: 0.625rem; } /* 色塊寬度等於時間比例，放不下 12px */
   @container (min-width: 21px) { .sec-fit-m > .sec-block-name { display: block; } }
   @container (min-width: 27px) { .sec-fit-l > .sec-block-name { display: block; } }
-  .sec-block-bars { display: none; }
+  .sec-block-time { display: none; }
   .kinetic-scroll { padding-left: var(--space-04); padding-right: var(--space-04); }
 }
 

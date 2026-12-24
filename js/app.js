@@ -1029,19 +1029,19 @@
 
     $('mv-title').textContent = `🎸 ${videoTitle(v)}`;
     $('mv-desc').textContent = sync
-      ? `${song.analysis.bpm ? `${song.analysis.bpm} BPM・${song.analysis.keyLabel}（皆為推定）。` : ''}${song.analysis.intro}`
+      ? song.analysis.intro
       : pending
       ? '本曲目前只收錄官方影片，歌詞與解析尚未收錄。'
       : v.note;
 
     const watch = `https://www.youtube.com/watch?v=${v.id}`;
-    const facts = [typeOf(v).label, `片長 ${v.duration}`, `公開 ${v.published.replace(/-/g, '/')}`];
+    // 歌名、類型、片長在上方的標題與選片區已經有，這裡只放別處沒有的
+    const facts = [`公開 ${v.published.replace(/-/g, '/')}`];
     if (song.releaseDate) facts.push(`配信 ${song.releaseDate.replace(/-/g, '/')}`);
     $('mv-info').innerHTML = `
-      <div class="mv-info-title">${videoTitle(v)}</div>
       <div class="mv-info-facts">${facts.map((f) => `<span class="badge badge-blue">${f}</span>`).join('')}</div>
       <p>${song.credits}</p>
-      <p>${v.note}</p>
+      ${typeOf(v).sync && v.note ? `<p>${v.note}</p>` : ''}
       <a class="btn btn-sm" href="${watch}" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>`;
 
     $('mv-pending').hidden = !pending;
@@ -1127,7 +1127,7 @@
 
   function renderSongStructureMap() {
     const dur = SYNC.duration;
-    // 色塊寬度等於時間比例；太窄放不下名稱時由 CSS 整個收起（見 .sec-fit-*），完整名稱在提示文字與下方按鈕
+    // 色塊寬度等於時間比例；太窄放不下名稱時由 CSS 整個收起（見 .sec-fit-*），完整名稱在提示文字（窄螢幕另有段落按鈕）
     const fit = (label) => {
       const w = [...label].reduce((n, ch) => n + (ch.charCodeAt(0) > 255 ? 1 : 0.6), 0);
       return w <= 1.3 ? 's' : w <= 2 ? 'm' : 'l';
@@ -1138,13 +1138,13 @@
           <button type="button" class="sec-block sec-type-${sec.type} sec-fit-${fit(sec.label)}" id="sblk-${idx}" data-seek="${sec.start}"
             style="width:${(((sec.end - sec.start) / dur) * 100).toFixed(3)}%;" title="${esc(fullName(sec))}" aria-label="${esc(sec.fullLabel)}">
             <span class="sec-block-name">${sec.label}</span>
-            <span class="sec-block-bars">${sec.bars ? `B${sec.bars}` : fmtMMSS(sec.start)}</span>
+            <span class="sec-block-time">${fmtMMSS(sec.start)}</span>
           </button>`)
       .join('');
     $('section-strip').innerHTML = SYNC.structure
       .map((sec) => `<button type="button" class="milestone-btn" data-seek="${sec.start}" title="${esc(fullName(sec))}">${sec.label} ${fmtMMSS(sec.start)}</button>`)
       .join('');
-    $('milestone-strip').innerHTML = (SYNC.milestones || [])
+    $('milestone-strip').innerHTML = '<span class="milestone-label">重點時間</span>' + (SYNC.milestones || [])
       .map((m) => `<button type="button" class="milestone-btn" data-seek="${m.time}" title="${esc(m.desc)}">✦ ${m.label}</button>`)
       .join('');
     $('milestone-strip').hidden = !SYNC.milestones;

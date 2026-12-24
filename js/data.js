@@ -2111,7 +2111,7 @@ window.HZME_DATA = {
       "type": "mv",
       "duration": "4:05",
       "published": "2026-07-29",
-      "note": "官方音樂錄影帶。"
+      "note": ""
     },
     {
       "id": "v8hKx1zexqo",
@@ -2119,7 +2119,7 @@ window.HZME_DATA = {
       "type": "mv",
       "duration": "3:56",
       "published": "2026-05-07",
-      "note": "官方音樂錄影帶，HzMe 出道曲。"
+      "note": "HzMe 出道曲。"
     },
     {
       "id": "BDdvLhjcKzE",
