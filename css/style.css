@@ -634,7 +634,7 @@ a {
 }
 
 .gantt-header-row .gantt-label-col {
-  background: rgba(227, 243, 252, 0.97);
+  background: #e4f3fc;
   z-index: 5;
   flex-direction: row;
   align-items: center;
