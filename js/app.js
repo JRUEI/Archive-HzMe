@@ -89,15 +89,6 @@
     if (routeEl) {
       e.preventDefault();
       setRoute(routeEl.dataset.route);
-      return;
-    }
-    const qfEl = e.target.closest('[data-quick-filter]');
-    if (qfEl) {
-      e.preventDefault();
-      currentUnifiedFilter = qfEl.dataset.quickFilter;
-      syncUnifiedFilterChips();
-      renderUnifiedSchedule();
-      $('schedule-head').scrollIntoView({ behavior: SMOOTH, block: 'start' });
     }
   });
 

@@ -313,12 +313,6 @@ a {
   margin-bottom: var(--space-05);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-04);
-}
-
 .btn {
   appearance: none;
   border: 1px solid var(--border-glass);
@@ -2212,14 +2206,11 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
 .time-note { font-size: 0.875rem; color: var(--text-sub); line-height: 1.5; }
 .time-note.is-tba { color: var(--text-muted); }
 
-/* 首頁主視覺：今天的場次是主角，標語與捷徑退到第二層 */
+/* 首頁主視覺：今天的場次是主角，標語退到第二層；換頁一律走頂端選單 */
 .hero-card { padding: var(--space-06) var(--space-06) var(--space-06) var(--space-07); margin-bottom: 0; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: var(--space-07); align-items: center; }
 .hero-title { font-size: 1.75rem; line-height: 1.4; margin-bottom: var(--space-05); }
-.hero-quote { font-size: 0.875rem; margin-bottom: var(--space-06); }
-.hero-actions { gap: var(--space-03); }
-.hero-actions .btn { font-size: 0.875rem; padding: var(--space-03) var(--space-05); }
-.btn-tint { background: var(--baby-blue-100); border-color: var(--border-strong); color: var(--baby-blue-600); }
+.hero-quote { font-size: 0.875rem; margin-bottom: 0; }
 .spotlight-box { padding: var(--space-06); }
 .spotlight-title { font-size: 1rem; font-weight: 700; color: var(--text-sub); margin-bottom: var(--space-04); }
 .slot-row {
@@ -2365,7 +2356,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   /* 觸控目標至少 44px */
   .btn, .btn-sm, .chip, .nav-btn, .k-chip, .milestone-btn, .chord-pill, .search-input { min-height: 44px; }
 
-  /* 手機先看今天的場次，再看標語與捷徑 */
+  /* 手機先看今天的場次，再看標語 */
   .hero-card, .sui-profile-card { padding: var(--space-05); }
   .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-04); }
   .hero-copy { display: contents; }
@@ -2373,9 +2364,6 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .hero-title { font-size: 1.25rem; margin: 0; }
   .spotlight-box { order: 1; padding: var(--space-05); }
   .hero-quote { order: 2; margin: var(--space-03) 0 0; }
-  .hero-actions { order: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-actions .btn { justify-content: center; padding: var(--space-03); }
-  .hero-actions .btn-tint { grid-column: 1 / -1; }
   .slot-row { grid-template-columns: minmax(0, 1fr) auto; }
   .slot-label { grid-column: 1 / -1; }
   .slot-row.is-lead .time-main { font-size: 1.75rem; }
