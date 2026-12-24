@@ -2285,7 +2285,7 @@ window.HZME_DATA = {
             "fullLabel": "ラスサビ（最後副歌・生きたい）",
             "type": "final",
             "start": 177.3,
-            "end": 208.8,
+            "end": 207.43,
             "bars": "130–151",
             "harmonicTag": "第 133 小節改用 F7 (V7/ii)＋DbmM7＋CbM7"
           },
@@ -2294,7 +2294,7 @@ window.HZME_DATA = {
             "label": "Outro",
             "fullLabel": "アウトロ",
             "type": "outro",
-            "start": 208.8,
+            "start": 207.43,
             "end": 245,
             "bars": "152–172",
             "harmonicTag": "Db/Eb 分數和弦 → 收在 Fm"
