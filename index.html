@@ -75,13 +75,8 @@
           <h2 class="section-title">🗓️ 行程總覽</h2>
           <p class="section-desc">時間均為日本時間。已結束的活動會排到最後。出發前請再確認官方 X 或 TimeTree。</p>
         </div>
-        <div class="filter-bar" id="unified-filters">
-          <button class="chip active" aria-pressed="true" data-ufilter="all">📋 全部總覽</button>
-          <button class="chip chip-online" aria-pressed="false" data-ufilter="online-sales">🛒 線上販售</button>
-          <button class="chip" aria-pressed="false" data-ufilter="remote">🏠 免跑現場（販售＋廣播）</button>
-          <button class="chip" aria-pressed="false" data-ufilter="live">🎤 現場演出</button>
-          <button class="chip" aria-pressed="false" data-ufilter="venue-tokuten">📸 現場特典・物販</button>
-          <button class="chip" aria-pressed="false" data-ufilter="taite">⏱️ 已公布出演時間</button>
+        <div class="filter-bar" id="unified-filters" role="group" aria-label="篩選行程">
+          <!-- 分類按鈕由 app.js 的 LANE_DEFS 產生，顏色就是甘特圖的圖例 -->
         </div>
       </div>
 
@@ -96,12 +91,8 @@
             </div>
           </div>
           <div class="gantt-legend">
-            <span class="legend-item"><span class="legend-swatch sw-online"></span>🛒 線上販售</span>
-            <span class="legend-item"><span class="legend-swatch sw-media"></span>📻 線上廣播</span>
-            <span class="legend-item"><span class="legend-swatch sw-venue"></span>📸 現場特典・物販</span>
-            <span class="legend-item"><span class="legend-swatch sw-solo"></span>🎤 單獨・生誕祭</span>
-            <span class="legend-item"><span class="legend-swatch sw-live"></span>🎪 對盤・Fes</span>
-            <span class="legend-item"><span class="legend-swatch sw-window"></span>細線：售票期，紅點：截止日</span>
+            <span class="legend-item"><span class="legend-swatch sw-window"></span>細線：售票期</span>
+            <span class="legend-item"><span class="legend-dot"></span>紅點：截止日</span>
           </div>
         </div>
         <div class="gantt-scroll" id="gantt-scroll">

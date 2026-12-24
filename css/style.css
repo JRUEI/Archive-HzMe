@@ -367,19 +367,6 @@ a {
   border: 1px solid rgba(217, 70, 143, 0.42);
 }
 
-.chip.chip-online {
-  border-color: rgba(217, 70, 143, 0.45);
-  color: #b0286b;
-  background: rgba(253, 242, 248, 0.92);
-}
-
-.chip.chip-online.active {
-  background: linear-gradient(135deg, #c23a7e, #97255f);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 4px 12px rgba(217, 70, 143, 0.3);
-}
-
 .btn-sm {
   font-size: 0.875rem;
   padding: var(--space-03) var(--space-04);
@@ -527,11 +514,17 @@ a {
 }
 
 /* High-contrast distinct hues so every category pops immediately */
-.legend-swatch.sw-online { background: linear-gradient(135deg, #c23a7e, #97255f); }
-.legend-swatch.sw-media  { background: #eef2ff; border: 2px solid #4f46e5; }
-.legend-swatch.sw-venue  { background: linear-gradient(135deg, #c9500f, #a63a08); }
-.legend-swatch.sw-solo   { background: linear-gradient(135deg, #0f8175, #0b5f59); }
-.legend-swatch.sw-live   { background: linear-gradient(135deg, #2a72c6, #1d4fc4); }
+/* 分類顏色：篩選按鈕的色塊、選中時的底色都和甘特圖同一組 */
+.chip-lane.lane-online-sales { --lane-bg: linear-gradient(135deg, #c23a7e, #97255f); }
+.chip-lane.lane-venue-tokuten { --lane-bg: linear-gradient(135deg, #c9500f, #a63a08); }
+.chip-lane.lane-live-solo { --lane-bg: linear-gradient(135deg, #0f8175, #0b5f59); }
+.chip-lane.lane-live-taiban { --lane-bg: linear-gradient(135deg, #2a72c6, #1d4fc4); }
+.chip-lane.lane-remote-media { --lane-bg: #4f46e5; }
+.chip-lane .legend-swatch { background: var(--lane-bg); }
+.chip-lane.lane-remote-media .legend-swatch { background: #eef2ff; border: 2px solid #4f46e5; }
+.chip-lane.active { background: var(--lane-bg); border-color: transparent; }
+.chip-lane.active .legend-swatch { outline: 1.5px solid #ffffff; }
+.legend-dot { width: 11px; height: 11px; border-radius: 50%; background: #e11d48; border: 2px solid #ffffff; box-shadow: 0 1px 5px rgba(225, 29, 72, 0.55); }
 .legend-swatch.sw-window { background: rgba(100, 116, 139, 0.22); border: 1px solid rgba(100, 116, 139, 0.6); }
 
 .gantt-scroll {
@@ -2054,6 +2047,18 @@ a {
 .inline-row { display: flex; align-items: center; gap: var(--space-03); flex-wrap: wrap; }
 #schedule-head { scroll-margin-top: 90px; }
 
+/* 行程篩選：五個分類可複選，「只看…」是另一個條件 */
+#unified-filters .chip { display: inline-flex; align-items: center; gap: var(--space-03); }
+#unified-filters .chip-lane { gap: var(--space-02); }
+#unified-filters .chip-check { position: relative; margin-left: var(--space-05); border-radius: var(--radius-md); }
+.chip-check::before { content: ''; position: absolute; left: -13px; top: 8px; bottom: 8px; width: 1px; background: var(--border-strong); }
+.chip-tick { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--text-muted); background: #ffffff; display: inline-grid; place-items: center; font-size: 0.75rem; line-height: 1; }
+.chip-check.active { background: #ffffff; color: var(--text-main); border-color: var(--baby-blue-600); }
+.chip-check.active .chip-tick { background: #2f7bab; border-color: #2f7bab; color: #ffffff; }
+.chip-check.active .chip-tick::after { content: '✓'; }
+.filter-empty { grid-column: 1 / -1; padding: var(--space-06); text-align: center; font-size: 0.875rem; color: var(--text-sub); }
+.filter-empty .btn { margin-top: var(--space-04); }
+
 /* 行程狀態 */
 .badge-ended { background: rgba(88, 115, 137, 0.14); color: #48606f; border: 1px solid rgba(88, 115, 137, 0.35); }
 .tt-row.is-ended, .event-card.is-ended { background: rgba(255, 255, 255, 0.5); }
@@ -2174,9 +2179,9 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .hero-card, .sui-profile-card { padding: var(--space-05) var(--space-05); }
   .cards-grid { grid-template-columns: minmax(0, 1fr); }
   .chip, .btn-sm, .k-chip, .milestone-btn { min-height: 38px; }
-  /* 篩選列改成單行橫向捲動，不占掉半個螢幕 */
-  #unified-filters, #variety-subfilters, .milestone-strip { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: var(--space-02); scrollbar-width: thin; }
-  #unified-filters .chip, #variety-subfilters .chip, .milestone-btn { flex: 0 0 auto; }
+  /* 這幾列改成單行橫向捲動，不占掉半個螢幕；行程篩選兼當圖例，要全部看得到，所以換行 */
+  #variety-subfilters, .milestone-strip { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: var(--space-02); scrollbar-width: thin; }
+  #variety-subfilters .chip, .milestone-btn { flex: 0 0 auto; }
   .shorts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-04); }
   .search-input { min-width: 0; width: 100%; font-size: 1rem; }
   .section-title { font-size: 1.25rem; }
@@ -2355,6 +2360,10 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .section-subtitle { font-size: 1.125rem; }
   /* 觸控目標至少 44px */
   .btn, .btn-sm, .chip, .nav-btn, .k-chip, .milestone-btn, .chord-pill, .search-input { min-height: 44px; }
+
+  #unified-filters .chip { padding: var(--space-03) var(--space-04); }
+  #unified-filters .chip-check { margin-left: 0; }
+  .chip-check::before, .chip-icon { display: none; }
 
   /* 手機先看今天的場次，再看標語 */
   .hero-card, .sui-profile-card { padding: var(--space-05); }

@@ -52,9 +52,7 @@
   function setRoute(rawRoute, pushHash = true) {
     let [route, sub] = String(rawRoute).split('/');
     if (route === 'live' || route === 'sales') {
-      currentUnifiedFilter = route === 'sales' ? 'online-sales' : 'live';
-      syncUnifiedFilterChips();
-      renderUnifiedSchedule();
+      setFilter(route === 'sales' ? ['online-sales'] : ['live-solo', 'live-taiban']);
       route = 'home';
     }
     if (!PAGE_TITLES[route]) route = 'home';
@@ -230,39 +228,63 @@
     `;
   }
 
-  let currentUnifiedFilter = 'all'; // 'all' | 'online-sales' | 'remote' | 'live' | 'venue-tokuten' | 'taite'
+  const activeLanes = new Set(); // 選了哪些分類（LANE_DEFS 的 key）；空的代表全部
+  let onlyTimed = false; // 只看已公布出演時間
   let currentViewMode = 'timetable'; // 'timetable' | 'cards'
   let currentGanttZoom = '2w'; // '2w' | 'all'
   let selectedGanttId = null;
   const collapsedGanttLanes = {};
 
-  // 出演時間已公布到「幾點到幾點」的現場活動
-  function hasExactTaite(ev) {
-    return !ev.isRemote && /\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2}/.test(`${ev.liveTime} ${ev.tokutenTime}`);
+  // 甘特圖的泳道，也是篩選分類；name 是全站統一的分類名稱，note 只在甘特圖標題補充
+  const LANE_DEFS = [
+    { key: 'online-sales', icon: '🛒', name: '線上販售', note: '（在家／海外可買）' },
+    { key: 'remote-media', icon: '📻', name: '線上廣播', note: '' },
+    { key: 'venue-tokuten', icon: '📸', name: '現場特典・物販', note: '（需到場）' },
+    { key: 'live-solo', icon: '🎤', name: '單獨・生誕祭', note: '（含事務所祭）' },
+    { key: 'live-taiban', icon: '🎪', name: '對盤・Fes', note: '（含サーキット）' }
+  ];
+
+  // 演出時間寫得出幾點就算已公布（只有開始時間也算）；販售、廣播與沒有演出的特典會不算
+  function hasLiveTime(ev) {
+    return !ev.isRemote && /\d{1,2}:\d{2}/.test(ev.liveTime);
   }
 
   function getFilteredEvents() {
-    return DATA.events.filter((ev) => {
-      if (currentUnifiedFilter === 'online-sales') return !!ev.isOnlineSales;
-      if (currentUnifiedFilter === 'remote') return !!ev.isRemote;
-      if (currentUnifiedFilter === 'live') return ev.lane === 'live-solo' || ev.lane === 'live-taiban';
-      if (currentUnifiedFilter === 'venue-tokuten') return ev.lane === 'venue-tokuten';
-      if (currentUnifiedFilter === 'taite') return hasExactTaite(ev);
-      return true;
+    return DATA.events.filter((ev) => (!activeLanes.size || activeLanes.has(ev.lane)) && (!onlyTimed || hasLiveTime(ev)));
+  }
+
+  function renderFilterChips() {
+    $('unified-filters').innerHTML = `
+      <button class="chip" data-lane-filter="all">全部</button>
+      ${LANE_DEFS.map((l) => `<button class="chip chip-lane lane-${l.key}" data-lane-filter="${l.key}"><span class="legend-swatch" aria-hidden="true"></span><span class="chip-icon" aria-hidden="true">${l.icon}</span>${l.name}</button>`).join('')}
+      <button class="chip chip-check" data-only-timed><span class="chip-tick" aria-hidden="true"></span>只看已公布出演時間</button>`;
+  }
+
+  function syncFilterChips() {
+    const mark = (el, on) => {
+      el.classList.toggle('active', on);
+      el.setAttribute('aria-pressed', String(on));
+    };
+    document.querySelectorAll('[data-lane-filter]').forEach((el) => {
+      const key = el.dataset.laneFilter;
+      mark(el, key === 'all' ? !activeLanes.size : activeLanes.has(key));
     });
+    mark(document.querySelector('[data-only-timed]'), onlyTimed);
   }
 
-  function syncUnifiedFilterChips() {
-    setPressed('#unified-filters [data-ufilter]', document.querySelector(`#unified-filters [data-ufilter="${currentUnifiedFilter}"]`));
+  function setFilter(lanes, timed = false) {
+    activeLanes.clear();
+    lanes.forEach((k) => activeLanes.add(k));
+    onlyTimed = timed;
+    syncFilterChips();
+    renderUnifiedSchedule();
   }
 
-  const LANE_DEFS = [
-    { key: 'online-sales', title: '🛒 線上販售（在家／海外可買）' },
-    { key: 'remote-media', title: '📻 線上廣播' },
-    { key: 'venue-tokuten', title: '📸 現場特典會・物販（需到場）' },
-    { key: 'live-solo', title: '🎤 單獨公演・生誕祭・事務所祭' },
-    { key: 'live-taiban', title: '🎪 對盤・サーキット・Fes' }
-  ];
+  const emptyFilterHtml = () => `
+    <div class="filter-empty">
+      <p>沒有符合的活動。${onlyTimed ? '可以取消「只看已公布出演時間」，或改選其他分類。' : '可以改選其他分類。'}</p>
+      <button class="btn btn-sm" data-clear-filter>看全部活動</button>
+    </div>`;
 
   // 2 週檢視：前天起 16 天；全期：第一場到最後一場
   function ganttRange() {
@@ -377,7 +399,7 @@
       const isCol = !!collapsedGanttLanes[lane.key];
       bodyHtml += `
         <div class="gantt-lane-bar lane-${lane.key}" data-toggle-lane="${lane.key}" role="button" tabindex="0" aria-expanded="${!isCol}">
-          <span class="gantt-lane-title">${isCol ? '▸' : '▾'} ${lane.title}（${rows.length}）<span class="gantt-lane-hint">${isCol ? '點擊展開' : '點擊收合'}</span></span>
+          <span class="gantt-lane-title">${isCol ? '▸' : '▾'} ${lane.icon} ${lane.name}${lane.note}（${rows.length}）<span class="gantt-lane-hint">${isCol ? '點擊展開' : '點擊收合'}</span></span>
         </div>`;
       if (isCol) return;
 
@@ -411,7 +433,7 @@
         <div class="gantt-days-grid" style="grid-template-columns: ${gridTemplate};">${headerCells}</div>
         <div class="gantt-deadline-col">售票／截止</div>
       </div>
-      ${bodyHtml || '<div style="padding:1.5rem;text-align:center;color:var(--text-sub);">此篩選條件下沒有項目</div>'}
+      ${bodyHtml || emptyFilterHtml()}
     `;
   }
 
@@ -439,18 +461,12 @@
     const endedCount = list.length - activeCount;
     renderGanttChart(list.map((x) => x.ev));
 
-    const labelMap = {
-      all: '📋 行程與線上販售',
-      'online-sales': '🛒 線上販售',
-      remote: '🏠 免跑現場（販售＋廣播）',
-      live: '🎤 現場演出',
-      'venue-tokuten': '📸 現場特典會・物販',
-      taite: '⏱️ 已公布出演時間'
-    };
+    const picked = LANE_DEFS.filter((l) => activeLanes.has(l.key)).map((l) => `${l.icon} ${l.name}`);
     $('detail-section-label').textContent =
-      `${labelMap[currentUnifiedFilter]}（進行中／即將到來 ${activeCount} 項${endedCount ? `，已結束 ${endedCount} 項` : ''}）`;
+      `${picked.join('＋') || '📋 行程與線上販售'}${onlyTimed ? '・已公布出演時間' : ''}（進行中／即將到來 ${activeCount} 項${endedCount ? `，已結束 ${endedCount} 項` : ''}）`;
 
-    $('sales-guide-strip').style.display = ['all', 'online-sales', 'remote', 'venue-tokuten'].includes(currentUnifiedFilter) ? '' : 'none';
+    const guideLanes = ['online-sales', 'remote-media', 'venue-tokuten'];
+    $('sales-guide-strip').style.display = !onlyTimed && (!activeLanes.size || guideLanes.some((k) => activeLanes.has(k))) ? '' : 'none';
 
     const isTable = currentViewMode === 'timetable';
     $('unified-timetable-wrap').style.display = isTable ? 'block' : 'none';
@@ -461,7 +477,7 @@
     const divider = '<div class="ended-divider">以下活動已結束</div>';
     const withDivider = (render) =>
       list.map((x, i) => `${x.st.phase === 'ended' && (i === 0 || list[i - 1].st.phase !== 'ended') ? divider : ''}${render(x)}`).join('') ||
-      '<div style="padding:1rem;text-align:center;color:var(--text-sub);">此篩選條件下沒有項目</div>';
+      emptyFilterHtml();
 
     if (isTable) {
       $('unified-timetable-list').innerHTML = withDivider(({ ev, st }) => `
@@ -519,11 +535,16 @@
   }
 
   $('unified-filters').addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-ufilter]');
+    if (e.target.closest('[data-only-timed]')) {
+      setFilter([...activeLanes], !onlyTimed);
+      return;
+    }
+    const chip = e.target.closest('[data-lane-filter]');
     if (!chip) return;
-    currentUnifiedFilter = chip.dataset.ufilter;
-    syncUnifiedFilterChips();
-    renderUnifiedSchedule();
+    const key = chip.dataset.laneFilter;
+    const next = new Set(key === 'all' ? [] : activeLanes);
+    if (key !== 'all' && !next.delete(key)) next.add(key);
+    setFilter([...next], onlyTimed);
   });
 
   function setGanttZoom(zoom) {
@@ -580,9 +601,7 @@
   function jumpToDetail(id) {
     let target = $(`detail-${id}`);
     if (!target) {
-      currentUnifiedFilter = 'all';
-      syncUnifiedFilterChips();
-      renderUnifiedSchedule();
+      setFilter([]); // 目前的篩選把這場藏起來了，先回到全部
       target = $(`detail-${id}`);
     }
     if (!target) return;
@@ -617,6 +636,10 @@
   $('view-home').addEventListener('click', (e) => {
     const jump = e.target.closest('[data-jump-id]');
     if (jump) jumpToDetail(jump.dataset.jumpId);
+    if (e.target.closest('[data-clear-filter]')) {
+      setFilter([]);
+      document.querySelector('[data-lane-filter="all"]').focus({ preventScroll: true });
+    }
     const ics = e.target.closest('[data-ics]');
     if (ics) downloadIcs(ics.dataset.ics);
   });
@@ -1471,6 +1494,8 @@
   // =========================================================
   // 6. BOOTSTRAP
   // =========================================================
+  renderFilterChips();
+  syncFilterChips();
   refreshSchedule();
   renderSuiProfile();
   renderShortsGrid();
