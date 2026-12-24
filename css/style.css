@@ -828,6 +828,20 @@ a {
   font-size: 0.75rem;
 }
 
+.gantt-bar-label {
+  position: absolute;
+  bottom: 7px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+  text-shadow: 0 0 3px #ffffff, 0 0 3px #ffffff;
+  z-index: 2;
+}
+
 .gantt-inspector {
   margin-top: var(--space-04);
   padding: var(--space-04) var(--space-05);
@@ -2064,6 +2078,7 @@ a {
 .tt-row.is-ended, .event-card.is-ended { background: rgba(255, 255, 255, 0.5); }
 .tt-row.is-ended .tt-info-title, .tt-row.is-ended .tt-date-main, .event-card.is-ended .event-title { color: var(--text-sub); }
 .gantt-row.is-ended .gantt-event-bar, .gantt-row.is-ended .gantt-sales-bar, .gantt-row.is-ended .gantt-deadline-dot { filter: grayscale(0.85); opacity: 0.85; }
+.gantt-row.is-ended .gantt-bar-label { color: var(--text-muted); }
 .gantt-row.is-ended .gantt-row-title { color: var(--text-sub); }
 .ended-divider { grid-column: 1 / -1; font-size: 0.875rem; font-weight: 700; color: var(--text-sub); padding: var(--space-03) var(--space-02) 0; border-top: 1px dashed var(--border-strong); }
 .tt-actions .btn { justify-content: center; }
@@ -2387,7 +2402,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .gantt-legend { order: 1; margin-top: var(--space-04); }
   .gantt-inspector { order: 2; }
   .gantt-scroll { container-type: inline-size; border-width: 1px 0; border-radius: 0; }
-  .gantt-table { --bar-min: 80px; --media-min: 56px; min-width: calc(var(--days) * 29px); }
+  .gantt-table { min-width: calc(var(--days) * 29px); }
   .gantt-header-row, .gantt-row { grid-template-columns: calc(100cqw - 144px) 144px minmax(0, 1fr); }
   .gantt-header-row .gantt-label-col, .gantt-header-row .gantt-deadline-col { display: none; }
   .gantt-days-grid, .gantt-track { grid-column: 1 / -1; }
@@ -2400,7 +2415,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .gantt-row.is-selected { background: rgba(167, 216, 246, 0.34); }
   .gantt-row-title { white-space: normal; }
   .gantt-deadline-col { position: sticky; left: calc(100cqw - 144px); z-index: 3; align-items: flex-start; padding-left: 0; }
-  .gantt-event-bar { bottom: 5px; }
+  .gantt-event-bar, .gantt-bar-label { bottom: 5px; }
   .gantt-sales-bar { top: 3px; }
   .gantt-deadline-dot { top: 1px; }
   .gantt-lane-bar { padding: var(--space-03) var(--space-04); min-height: 44px; }

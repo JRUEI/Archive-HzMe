@@ -318,7 +318,7 @@
     return 'badge-blue';
   }
 
-  function ganttBars(ev, startStr, totalDays, isFull) {
+  function ganttBars(ev, startStr, totalDays) {
     const pct = (n) => `${((n / totalDays) * 100).toFixed(2)}%`;
     const clip = (a, b) => {
       const s = Math.max(0, diffDays(startStr, a));
@@ -327,13 +327,20 @@
     };
     let html = '';
     let inRange = false;
+    // 色塊寬度等於實際天數；夠長才把文字放進去，否則寫在旁邊（靠右側時改放左邊，免得被裁掉）
+    const dayBar = (s, e, kind, label, tip) => {
+      const bar = (inner) => `<div class="gantt-event-bar kind-${kind}" style="left:${pct(s)};width:${pct(e - s + 1)};" title="${tip}">${inner}</div>`;
+      if (e - s >= 4) return bar(label);
+      const pos = totalDays - 1 - e < 3 ? `right:calc(${pct(totalDays - s)} + 5px)` : `left:calc(${pct(e + 1)} + 5px)`;
+      return `${bar('')}<span class="gantt-bar-label" style="${pos};">${label}</span>`;
+    };
 
     if (ev.weekly) {
       for (let i = 0; i < totalDays; i++) {
         const ymd = addDays(startStr, i);
         if (ymd < ev.weekly.from || new Date(ymdUTC(ymd)).getUTCDay() !== ev.weekly.weekday) continue;
         inRange = true;
-        html += `<div class="gantt-event-bar kind-media" style="${i === totalDays - 1 ? 'right:0' : `left:${pct(i)}`};width:max(${pct(1)}, var(--media-min, 58px));" title="${esc(ev.title)}（${ymd} ${ev.weekly.start}）">📻${ev.weekly.start}</div>`;
+        html += dayBar(i, i, 'media', `📻 ${ev.weekly.start}`, `${esc(ev.title)}（${ymd} ${ev.weekly.start}）`);
       }
       return { html, inRange };
     }
@@ -350,10 +357,7 @@
     if (c) {
       inRange = true;
       const label = `${ev.isOnlineSales ? '🛒 ' : ''}${ev.ganttTag || ev.dateLabel}`;
-      // 靠右側時改成由右對齊，避免文字被裁掉
-      const nearRight = totalDays - c.s <= (isFull ? 4 : 2);
-      const pos = nearRight ? `right:${pct(totalDays - 1 - c.e)};` : `left:${pct(c.s)};`;
-      html += `<div class="gantt-event-bar kind-${ev.barKind || 'live'}" style="${pos}width:max(${pct(c.e - c.s + 1)}, var(--bar-min, 92px));" title="${esc(ev.title)}｜${esc(ev.liveTime)}">${label}</div>`;
+      html += dayBar(c.s, c.e, ev.barKind || 'live', label, `${esc(ev.title)}｜${esc(ev.liveTime)}`);
     }
     return { html, inRange };
   }
@@ -388,7 +392,7 @@
     LANE_DEFS.forEach((lane) => {
       const rows = events
         .filter((e) => e.lane === lane.key)
-        .map((ev) => ({ ev, st: eventState(ev), bars: ganttBars(ev, startStr, totalDays, isFull) }))
+        .map((ev) => ({ ev, st: eventState(ev), bars: ganttBars(ev, startStr, totalDays) }))
         .filter((r) => {
           if (!r.bars.inRange) hiddenCount++;
           return r.bars.inRange;
