@@ -65,6 +65,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h, 66px) + var(--space-05)); /* --header-h 由 app.js 量頂端高度 */
 }
 
 body {
@@ -2068,7 +2069,6 @@ a {
 .skip-link:focus { top: 0; }
 
 .inline-row { display: flex; align-items: center; gap: var(--space-03); flex-wrap: wrap; }
-#schedule-head { scroll-margin-top: 90px; }
 
 /* 行程篩選：五個分類可複選，「只看…」是另一個條件 */
 #unified-filters .chip { display: inline-flex; align-items: center; gap: var(--space-03); }
@@ -2197,13 +2197,14 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
 
 @media (max-width: 640px) {
   .app-main { padding: var(--space-05) var(--space-04) var(--space-09); }
-  .nav-inner { padding: var(--space-03) var(--space-04); gap: var(--space-03); }
   .brand-sub { display: none; }
   .brand-avatar { width: 30px; height: 30px; }
   .wordmark-hz { font-size: 1.25rem; }
   .wordmark-me { font-size: 1.5rem; }
-  .nav-tabs { width: 100%; display: grid; grid-template-columns: auto auto auto; gap: var(--space-02); }
-  .nav-btn { justify-content: center; padding: var(--space-03) var(--space-03); font-size: 0.875rem; min-height: 40px; white-space: nowrap; }
+  .brand-logo { gap: var(--space-02); min-height: 44px; }
+  .nav-tabs { flex-wrap: nowrap; gap: 0; }
+  .nav-btn { justify-content: center; gap: var(--space-02); padding: var(--space-03) 10px; font-size: 0.8125rem; white-space: nowrap; }
+  .nav-btn .oshi-dot { display: none; }
   .hero-card, .sui-profile-card { padding: var(--space-05) var(--space-05); }
   .cards-grid { grid-template-columns: minmax(0, 1fr); }
   .chip, .btn-sm, .k-chip, .milestone-btn { min-height: 38px; }
@@ -2385,7 +2386,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
 
 @media (max-width: 640px) {
   .app-main { padding: var(--space-05) var(--space-05) var(--space-09); }
-  .nav-inner { padding: var(--space-03) var(--space-05); }
+  .nav-inner { flex-wrap: nowrap; gap: var(--space-02); padding: 6px var(--space-04) 6px var(--space-05); }
   .section-head { margin-top: var(--space-08); margin-bottom: var(--space-04); }
   .section-title { font-size: 1.25rem; }
   .section-subtitle { font-size: 1.125rem; }
@@ -2466,6 +2467,14 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .kinetic-lyrics-shell { height: 430px; } /* 和影片同時放進一個畫面 */
   .sync-source-note { padding: var(--space-03) var(--space-05); font-size: 0.75rem; }
   .song-map-card, .theory-summary-card { padding: var(--space-05); }
+}
+
+/* 很窄的手機只留圓形標誌，三個選項才放得進同一排 */
+@media (max-width: 379px) {
+  .brand-wordmark { display: none; }
+}
+@media (max-width: 345px) {
+  .nav-btn { padding-left: 6px; padding-right: 6px; font-size: 0.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

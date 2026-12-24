@@ -94,6 +94,12 @@
     setRoute(window.location.hash.replace('#', '') || 'home', false);
   });
 
+  // 頂端固定列的高度會隨寬度改變，量出來給捲動停點用
+  const siteHeader = document.querySelector('.site-header');
+  const syncHeaderHeight = () => document.documentElement.style.setProperty('--header-h', `${siteHeader.offsetHeight}px`);
+  syncHeaderHeight();
+  new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+
   $('brand-avatar').src = DATA.group.avatar;
   $('hero-concept').innerHTML = `<strong>${DATA.group.concept}</strong><br>${DATA.group.conceptZh}`;
   $('data-updated').textContent = DATA.updatedAt;
@@ -640,7 +646,9 @@
       target = $(`detail-${id}`);
     }
     if (!target) return;
-    target.scrollIntoView({ behavior: SMOOTH, block: 'center' });
+    // 放得下就置中，放不下就從活動的開頭看起
+    const room = window.innerHeight - siteHeader.offsetHeight - 32;
+    target.scrollIntoView({ behavior: SMOOTH, block: target.offsetHeight > room ? 'start' : 'center' });
     target.classList.add('flash-focus');
     setTimeout(() => target.classList.remove('flash-focus'), 2000);
   }
