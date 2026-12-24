@@ -2166,6 +2166,10 @@ body.modal-open { overflow: hidden; }
 .mv-info-title { font-size: 1rem; font-weight: 800; color: var(--text-main); }
 .mv-info-facts { display: flex; flex-wrap: wrap; gap: var(--space-02); }
 .mv-controls-strip + .mv-info { padding-top: var(--space-04); border-top: 1px solid var(--border-glass); }
+.mv-below { padding: var(--space-05); background: var(--surface-strong); min-width: 0; }
+.mv-below:empty { display: none; }
+.mv-below .mv-controls-strip { margin-top: 0; }
+.mv-below .mv-controls-strip[hidden] + .mv-info { margin-top: 0; padding-top: 0; border-top: 0; }
 .offset-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-sub); min-width: 5.4em; text-align: center; }
 .mv-pending { padding: var(--space-05) var(--space-06); background: var(--surface-strong); }
 .mv-pending h3 { font-size: 1rem; margin-bottom: var(--space-02); }
@@ -2448,6 +2452,8 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
 
   .video-picker { padding: var(--space-05); }
   .video-group + .video-group .video-group-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mv-studio-grid { gap: var(--space-04); }
+  .kinetic-lyrics-shell { height: 430px; } /* 和影片同時放進一個畫面 */
   .sync-source-note { padding: var(--space-03) var(--space-05); font-size: 0.75rem; }
   .song-map-card, .theory-summary-card { padding: var(--space-05); }
 }
