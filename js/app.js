@@ -727,8 +727,13 @@
     document.getElementById('sui-kana').textContent = s.kana;
     document.getElementById('sui-charm').textContent = s.charm;
 
+    // 全部都未確認時只在最前面說一次；之後有任何一項查到官方公布，就自動改回逐項標示
+    const flag = '<span class="spec-flag">未確認</span>';
+    const allUnconfirmed = s.specs.every((x) => x.unconfirmed);
+    $('sui-specs-lead').hidden = !allUnconfirmed;
+    $('sui-specs-lead').innerHTML = `${flag}以下 ${s.specs.length} 項都還沒有官方公布`;
     document.getElementById('sui-specs').innerHTML = s.specs
-      .map((x) => `<div class="spec-pill"><strong>${x.label}${x.unconfirmed ? '<span class="spec-flag">未確認</span>' : ''}</strong>${x.value}</div>`)
+      .map((x) => `<div class="spec-pill"><strong>${x.label}${x.unconfirmed && !allUnconfirmed ? flag : ''}</strong>${x.value}</div>`)
       .join('');
     document.getElementById('sui-specs-note').innerHTML = s.specsNote;
 
@@ -822,7 +827,7 @@
     $('shorts-status').textContent = q ? `「${q}」找到 ${pool.length} 支` : `共 ${pool.length} 支`;
     renderShortsPage();
     if (!pool.length) {
-      const other = shortsMode === 'solo' ? '「團體綜藝」' : '「單獨個拍」或「全部團體影片」';
+      const other = shortsMode === 'solo' ? '「團體影片」' : '「單獨個拍」或「全部團體影片」';
       $('shorts-grid').innerHTML = `<div class="glass-card shorts-empty">這一區找不到符合「${esc(q)}」的影片，可以換個關鍵字，或切到${other}找找看。</div>`;
     }
   }

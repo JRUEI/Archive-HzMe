@@ -2345,6 +2345,8 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
 .sui-specs { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-04) var(--space-08); margin-bottom: var(--space-06); font-size: 0.875rem; }
 .spec-pill strong { display: block; font-size: 0.75rem; color: var(--baby-blue-600); }
 .spec-flag { margin-left: var(--space-02); padding: 0 var(--space-02); border-radius: 4px; background: rgba(229, 141, 99, 0.16); color: #8f3411; font-weight: 700; white-space: nowrap; }
+.sui-specs-lead { margin-bottom: var(--space-04); font-size: 0.75rem; color: var(--text-sub); }
+.sui-specs-lead .spec-flag { margin: 0 var(--space-03) 0 0; }
 .sui-specs-note { margin: calc(-1 * var(--space-04)) 0 var(--space-06); font-size: 0.75rem; line-height: 1.6; color: var(--text-sub); }
 .sui-specs-note a { text-decoration: underline; }
 .sui-sns-grid { margin-top: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
