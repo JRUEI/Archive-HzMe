@@ -53,7 +53,6 @@
 
   --font-sans: 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Cormorant Garamond', 'Noto Serif JP', Georgia, serif;
-  --font-script: 'Sacramento', cursive;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -151,25 +150,11 @@ a {
 }
 
 .brand-wordmark {
-  display: flex;
-  align-items: baseline;
-  line-height: 1;
-}
-
-.wordmark-hz {
-  font-family: var(--font-serif);
+  font-size: 1.5rem;
   font-weight: 700;
-  font-size: 1.75rem;
-  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--text-main);
-}
-
-.wordmark-me {
-  font-family: var(--font-script);
-  font-size: 2rem;
-  color: var(--baby-blue-500);
-  margin-left: 1px;
-  font-weight: 400;
+  white-space: nowrap;
 }
 
 .brand-sub {
@@ -2208,8 +2193,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .app-main { padding: var(--space-05) var(--space-04) var(--space-09); }
   .brand-sub { display: none; }
   .brand-avatar { width: 30px; height: 30px; }
-  .wordmark-hz { font-size: 1.25rem; }
-  .wordmark-me { font-size: 1.5rem; }
+  .brand-wordmark { font-size: 1.25rem; }
   .brand-logo { gap: var(--space-02); min-height: 44px; }
   .nav-tabs { flex-wrap: nowrap; gap: 0; }
   .nav-btn { justify-content: center; gap: var(--space-02); padding: var(--space-03) 10px; font-size: 0.8125rem; white-space: nowrap; }
