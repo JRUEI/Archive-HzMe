@@ -7,6 +7,8 @@
   const $ = (id) => document.getElementById(id);
   const esc = (v) =>
     String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // 資料裡的分類名稱前面帶表情符號，顯示時拿掉（data.js 不改）
+  const plain = (v) => String(v == null ? '' : v).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SMOOTH = reduceMotion ? 'auto' : 'smooth';
 
@@ -53,7 +55,7 @@
   // 一段最寬幾個全形字：窄欄和大字要短一點才放得下
   const glueMax = (el) => (el.closest('.site-footer') ? 20 : el.closest('.short-card') ? 9 : el.closest('.tt-slot, .slot-time') ? 10.2 : el.closest('.k-line-jp') ? 9 : 13);
   const GLUE_BLOCKS = '.short-title, .short-desc, .time-note, .gantt-row-title, .slot-name';
-  const GLUE_SKIP = 'script, .nb, .btn, .badge, .chip, .k-chip, .nav-btn, .video-btn, .gantt-track, .gantt-days-grid, .gantt-lane-bar, .song-map-viewport, .milestone-strip, .chord-ribbon, .chord-stage, .sui-name-row';
+  const GLUE_SKIP = 'script, .nb, .btn, .badge, .chip, .k-chip, .nav-btn, .video-btn, .gantt-track, .gantt-days-grid, .gantt-lane-bar, .song-map-viewport, .milestone-strip, .chord-ribbon, .chord-stage, .sui-name-row, .mv-title';
   const glueWidth = (t) => [...t].reduce((n, ch) => n + (ch.charCodeAt(0) > 0x2e7f ? 1 : 0.58), 0);
   const jaWords = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
 
@@ -253,7 +255,7 @@
   new ResizeObserver(syncHeaderHeight).observe(siteHeader);
 
   $('brand-avatar').src = DATA.group.avatar;
-  $('hero-concept').innerHTML = `<strong>${DATA.group.concept}</strong><br>${DATA.group.conceptZh}`;
+  $('hero-concept').innerHTML = `<strong lang="ja">${DATA.group.concept}</strong>${DATA.group.conceptZh}`;
   $('data-updated').textContent = DATA.updatedAt;
 
   // =========================================================
@@ -323,10 +325,20 @@
   }
 
   // 把開頭的時間抽出來放大，其餘說明縮小；開頭不是時間就整段照原樣顯示
+  // 桌機不跑 glue()，時間區間在這裡包成不可拆
+  const keepTimes = (t) => (glueMq.matches ? t : t.replace(/(?:【[^】]+】)?\d{1,2}:\d{2}\s?[–〜-]\s?\d{1,2}:\d{2}/g, '<span class="nb">$&</span>'));
   function timeHtml(text) {
     const m = String(text).match(/^(\d{1,2}:\d{2}(?:\s*[–-]\s*\d{1,2}:\d{2}|〜)?)\s*(.*)$/s);
-    if (!m) return `<span class="time-note${/尚未公布/.test(text) ? ' is-tba' : ''}">${text}</span>`;
-    return `<span class="time-main">${m[1]}</span>${m[2] ? `<span class="time-note">${m[2]}</span>` : ''}`;
+    if (!m) return `<span class="time-note${/尚未公布/.test(text) ? ' is-tba' : ''}">${keepTimes(text)}</span>`;
+    return `<span class="time-main">${m[1]}</span>${m[2] ? `<span class="time-note">${keepTimes(m[2])}</span>` : ''}`;
+  }
+
+  // 票根上的日期：「12.26 (六)」拆成大數字和星期；日期區間較長，另外標記才能縮一級
+  function dateHtml(ev) {
+    const m = ev.dateLabel.match(/^([\d.–]+)\s*(\(.+\))?$/);
+    const day = ev.isOnlineSales ? 'ONLINE' : ev.day;
+    if (!m) return `<span class="tt-date-main is-text">${ev.dateLabel}</span><span class="tt-date-day">${day}</span>`;
+    return `<span class="tt-date-main ${m[1].length > 5 ? 'is-long' : ''}">${m[1]}</span><span class="tt-date-day">${m[2] ? `${m[2]} ` : ''}${day}</span>`;
   }
 
   // 「剩 5 天｜12/29 15:00 截止」拆成兩行：先看剩幾天，再看確切時間
@@ -361,23 +373,23 @@
     const today = todayStr();
     const doneToday = all.some(({ ev, st }) => !ev.isOnlineSales && !ev.weekly && st.phase === 'ended' && ev.eventEnd === today);
 
-    const row = (color, icon, strong, name, time, lead) => `
-      <div class="slot-row ${lead ? 'is-lead' : ''}" style="--lane: ${color};">
-        <span class="slot-label"><span aria-hidden="true">${icon}</span> ${strong}</span>
+    const row = (lane, strong, name, time, lead) => `
+      <div class="slot-row lane-${lane} ${lead ? 'is-lead' : ''}">
+        <span class="slot-label">${strong}</span>
         <span class="slot-name">${name}</span>
         ${time ? `<span class="slot-time">${timeHtml(time)}</span>` : ''}
       </div>`;
     const rows = [
-      ...todays.map(({ ev }) => row('#ea580c', '🎤', '今日', ev.shortName, ev.liveTime, true)),
-      ...(next ? [row('#2563eb', '📅', `下一場 ${mmdd(jstDate(next.st.start))}`, next.ev.shortName, next.ev.liveTime, !todays.length)] : []),
-      ...sales.map(({ ev, st }) => row('#d9468f', '🛒', st.text.split('｜')[0], ev.shortName))
+      ...todays.map(({ ev }) => row(ev.lane, '今日', ev.shortName, ev.liveTime, true)),
+      ...(next ? [row(next.ev.lane, `下一場 ${mmdd(jstDate(next.st.start))}`, next.ev.shortName, next.ev.liveTime, !todays.length)] : []),
+      ...sales.map(({ ev, st }) => row(ev.lane, st.text.split('｜')[0], ev.shortName))
     ];
     const main = todays[0] || next;
     $('today-spotlight').innerHTML = `
       <div class="spotlight-tag-row">
-        <span class="badge badge-today">TODAY ${mmdd(today, '.')}（${WEEKDAYS[new Date(ymdUTC(today)).getUTCDay()]}）日本時間</span>
+        <span class="ticket-day">TODAY ${mmdd(today, '.')}（${WEEKDAYS[new Date(ymdUTC(today)).getUTCDay()]}）<small>日本時間</small></span>
+        <span class="spotlight-title">${todays.length ? '今天有 HzMe 的現場活動' : doneToday ? '今天的現場活動已結束' : next ? '今天沒有現場活動' : '目前沒有已公布的後續場次'}</span>
       </div>
-      <div class="spotlight-title">${todays.length ? '今天有 HzMe 的現場活動' : doneToday ? '今天的現場活動已結束' : next ? '今天沒有現場活動' : '目前沒有已公布的後續場次'}</div>
       <div class="spotlight-slots">${rows.join('')}</div>
       <div class="spotlight-foot">
         ${main ? `<button class="btn btn-sm btn-primary" data-jump-id="${main.ev.id}">看${todays.length ? '今日' : '下一場'}詳情 ↓</button>` : ''}
@@ -398,11 +410,11 @@
 
   // 甘特圖的泳道，也是篩選分類；name 是全站統一的分類名稱，note 只在甘特圖標題補充
   const LANE_DEFS = [
-    { key: 'online-sales', icon: '🛒', name: '線上販售', note: '（在家／海外可買）' },
-    { key: 'remote-media', icon: '📻', name: '線上廣播', note: '' },
-    { key: 'venue-tokuten', icon: '📸', name: '現場特典・物販', note: '（需到場）' },
-    { key: 'live-solo', icon: '🎤', name: '單獨・生誕祭', note: '（含事務所祭）' },
-    { key: 'live-taiban', icon: '🎪', name: '對盤・Fes', note: '（含サーキット）' }
+    { key: 'online-sales', name: '線上販售', note: '（在家／海外可買）' },
+    { key: 'remote-media', name: '線上廣播', note: '' },
+    { key: 'venue-tokuten', name: '現場特典・物販', note: '（需到場）' },
+    { key: 'live-solo', name: '單獨・生誕祭', note: '（含事務所祭）' },
+    { key: 'live-taiban', name: '對盤・Fes', note: '（含サーキット）' }
   ];
 
   // 演出時間寫得出幾點就算已公布（只有開始時間也算）；販售、廣播與沒有演出的特典會不算
@@ -417,7 +429,7 @@
   function renderFilterChips() {
     $('unified-filters').innerHTML = `
       <button class="chip" data-lane-filter="all">全部</button>
-      ${LANE_DEFS.map((l) => `<button class="chip chip-lane lane-${l.key}" data-lane-filter="${l.key}"><span class="legend-swatch" aria-hidden="true"></span><span class="chip-icon" aria-hidden="true">${l.icon}</span>${l.name}</button>`).join('')}
+      ${LANE_DEFS.map((l) => `<button class="chip chip-lane lane-${l.key}" data-lane-filter="${l.key}"><span class="legend-swatch" aria-hidden="true"></span>${l.name}</button>`).join('')}
       <button class="chip chip-check" data-only-timed><span class="chip-tick" aria-hidden="true"></span>只看已公布出演時間</button>`;
   }
 
@@ -475,7 +487,7 @@
     if (ev.isOnlineSales) return 'badge-online';
     if (ev.lane === 'live-solo') return 'badge-mint';
     if (ev.lane === 'remote-media') return 'badge-violet';
-    if (ev.lane === 'venue-tokuten') return 'badge-today';
+    if (ev.lane === 'venue-tokuten') return 'badge-tokuten';
     return 'badge-blue';
   }
 
@@ -501,7 +513,7 @@
         const ymd = addDays(startStr, i);
         if (ymd < ev.weekly.from || new Date(ymdUTC(ymd)).getUTCDay() !== ev.weekly.weekday) continue;
         inRange = true;
-        html += dayBar(i, i, 'media', `📻 ${ev.weekly.start}`);
+        html += dayBar(i, i, 'media', ev.weekly.start);
       }
       return { html, inRange };
     }
@@ -517,7 +529,7 @@
     const c = clip(ev.eventStart, ev.eventEnd);
     if (c) {
       inRange = true;
-      const label = `${ev.isOnlineSales ? '🛒 ' : ''}${ev.ganttTag || ev.dateLabel}`;
+      const label = `${ev.ganttTag || ev.dateLabel}`;
       html += dayBar(c.s, c.e, ev.barKind || 'live', label);
     }
     return { html, inRange };
@@ -528,10 +540,10 @@
     return `
       <div class="gantt-inspector">
         <div>
-          <span class="badge ${getEventBadgeClass(ev)}">${ev.typeBadge}</span> ${stateBadge(st)}
-          <strong class="gi-title" style="color: var(--text-main);">${ev.title}</strong>
-          <div class="gi-info">📍 ${ev.venue}　🎤 ${ev.liveTime}　🎫 ${st.text}</div>
-          <div class="gi-info">🗓️ 販售期間：${ev.salesWindow}</div>
+          <span class="badge ${getEventBadgeClass(ev)}">${plain(ev.typeBadge)}</span> ${stateBadge(st)}
+          <strong class="gi-title" >${ev.title}</strong>
+          <div class="gi-info">會場 ${ev.venue}　演出 ${ev.liveTime}　售票 ${st.text}</div>
+          <div class="gi-info">販售期間：${ev.salesWindow}</div>
         </div>
         <div class="tt-actions is-row">
           <button class="btn btn-sm" data-jump-id="${ev.id}">看下方詳情 ↓</button>
@@ -581,7 +593,7 @@
       const isCol = !!collapsedGanttLanes[lane.key];
       bodyHtml += `
         <div class="gantt-lane-bar lane-${lane.key}" data-toggle-lane="${lane.key}" role="button" tabindex="0" aria-expanded="${!isCol}">
-          <span class="gantt-lane-title">${isCol ? '▸' : '▾'} ${lane.icon} ${lane.name}${lane.note}（${rows.length}）<span class="gantt-lane-hint">${isCol ? '點擊展開' : '點擊收合'}</span></span>
+          <span class="gantt-lane-title">${isCol ? '▸' : '▾'} ${lane.name}${lane.note}（${rows.length}）<span class="gantt-lane-hint">${isCol ? '點擊展開' : '點擊收合'}</span></span>
         </div>`;
       if (isCol) return;
 
@@ -627,14 +639,14 @@
     const links = [{ url: ev.url, label: open ? ev.urlLabel : ev.weekly ? ev.urlLabel : '活動頁面' }, ...(st.phase === 'ended' ? [] : ev.links || [])];
     const btns = links.map((l, i) => `<a class="btn btn-sm ${i === 0 ? cls : ''}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`);
     if (st.phase !== 'ended' && !ev.isOnlineSales && !ev.weekly) {
-      btns.push(`<button class="btn btn-sm" data-ics="${ev.id}">📅 加入行事曆</button>`);
+      btns.push(`<button class="btn btn-sm" data-ics="${ev.id}">加入行事曆</button>`);
     }
     return btns.join('');
   }
 
   function stateBadge(st) {
     if (st.phase === 'ended') return '<span class="badge badge-ended">已結束</span>';
-    if (st.isToday) return '<span class="badge badge-today">● 今天</span>';
+    if (st.isToday) return '<span class="badge badge-today">今天</span>';
     return '';
   }
 
@@ -644,9 +656,9 @@
     const endedCount = list.length - activeCount;
     renderGanttChart(list.map((x) => x.ev));
 
-    const picked = LANE_DEFS.filter((l) => activeLanes.has(l.key)).map((l) => `${l.icon} ${l.name}`);
+    const picked = LANE_DEFS.filter((l) => activeLanes.has(l.key)).map((l) => l.name);
     $('detail-section-label').textContent =
-      `${picked.join('＋') || '📋 行程與線上販售'}${onlyTimed ? '・已公布出演時間' : ''}（進行中／即將到來 ${activeCount} 項${endedCount ? `，已結束 ${endedCount} 項` : ''}）`;
+      `${picked.join('＋') || '行程與線上販售'}${onlyTimed ? '・已公布出演時間' : ''}（進行中／即將到來 ${activeCount} 項${endedCount ? `，已結束 ${endedCount} 項` : ''}）`;
 
     const guideLanes = ['online-sales', 'remote-media', 'venue-tokuten'];
     $('sales-guide-strip').style.display = !onlyTimed && (!activeLanes.size || guideLanes.some((k) => activeLanes.has(k))) ? '' : 'none';
@@ -664,22 +676,21 @@
 
     if (isTable) {
       $('unified-timetable-list').innerHTML = withDivider(({ ev, st }) => `
-          <div class="tt-row ${st.isToday ? 'is-today' : ''} ${st.phase === 'ended' ? 'is-ended' : ''}" id="detail-${ev.id}">
+          <div class="tt-row lane-${ev.lane} ${st.isToday ? 'is-today' : ''} ${st.phase === 'ended' ? 'is-ended' : ''}" id="detail-${ev.id}">
             <div class="tt-date">
-              <span class="tt-date-day">${ev.isOnlineSales ? '🛒 ONLINE' : ev.day}</span>
-              <span class="tt-date-main">${ev.dateLabel}</span>
+              ${dateHtml(ev)}
             </div>
             <div class="tt-main">
               <div class="tt-info-title">${ev.title}</div>
-              <div class="tt-venue">📍 ${ev.venue}</div>
-              <div class="tt-tags">${stateBadge(st)}<span class="badge ${getEventBadgeClass(ev)}">${ev.typeBadge}</span></div>
+              <div class="tt-venue">${ev.venue}</div>
+              <div class="tt-tags">${stateBadge(st)}<span class="badge ${getEventBadgeClass(ev)}">${plain(ev.typeBadge)}</span></div>
             </div>
             <div class="tt-slot">
-              <span class="tt-slot-label">🎤 演出 / 配信</span>
+              <span class="tt-slot-label">演出 / 配信</span>
               ${timeHtml(ev.liveTime)}
             </div>
             <div class="tt-slot">
-              <span class="tt-slot-label">📸 特典會 / 內容</span>
+              <span class="tt-slot-label">特典會 / 內容</span>
               ${timeHtml(ev.tokutenTime)}
             </div>
             <div class="tt-sale">
@@ -690,17 +701,17 @@
           </div>`);
     } else {
       $('unified-cards-grid').innerHTML = withDivider(({ ev, st }) => `
-        <article class="glass-card event-card ${st.phase === 'ended' ? 'is-ended' : ''}" id="detail-${ev.id}">
+        <article class="event-card lane-${ev.lane} ${st.phase === 'ended' ? 'is-ended' : ''}" id="detail-${ev.id}">
           <div>
             <div class="event-card-top">
               <span class="event-date-pill">${ev.dateLabel}</span>
-              <span>${stateBadge(st)} <span class="badge ${getEventBadgeClass(ev)}">${ev.typeBadge}</span></span>
+              <span>${stateBadge(st)} <span class="badge ${getEventBadgeClass(ev)}">${plain(ev.typeBadge)}</span></span>
             </div>
             <h3 class="event-title">${ev.title}</h3>
             <div class="event-meta-list">
               <div class="meta-item"><span class="meta-key">會場/通路</span><span>${ev.venue}</span></div>
               <div class="meta-item"><span class="meta-key">開場</span><span>${ev.openStart}</span></div>
-              <div class="meta-item"><span class="meta-key">演出/配信</span><strong style="color: var(--baby-blue-600);">${ev.liveTime}</strong></div>
+              <div class="meta-item"><span class="meta-key">演出/配信</span><strong>${ev.liveTime}</strong></div>
               <div class="meta-item"><span class="meta-key">特典/內容</span><span>${ev.tokutenTime}</span></div>
               <div class="meta-item"><span class="meta-key">票價/售價</span><span>${ev.price}</span></div>
               <div class="meta-item"><span class="meta-key">販售期間</span><span>${ev.salesWindow}</span></div>
@@ -906,7 +917,7 @@
         <div>
           <div class="sns-top">
             <span>${item.platform}</span>
-            <span style="color: var(--baby-blue-500);">↗</span>
+            <span>↗</span>
           </div>
           <div class="sns-handle">${item.handle}</div>
         </div>
@@ -926,9 +937,9 @@
     vsubBtns.forEach((btn) => {
       const k = btn.dataset.vsub;
       if (k === 'all') btn.textContent = `全部團體影片 (${totalVariety})`;
-      if (k === 'games') btn.textContent = `🎲 遊戲綜藝企劃 (${sh.varietyGames.length})`;
-      if (k === 'unit') btn.textContent = `🩵 小組＆幕後花絮 (${sh.unitBehind.length})`;
-      if (k === 'stage') btn.textContent = `🎤 團體舞台＆MV (${sh.stageMv.length})`;
+      if (k === 'games') btn.textContent = `遊戲綜藝企劃 (${sh.varietyGames.length})`;
+      if (k === 'unit') btn.textContent = `小組＆幕後花絮 (${sh.unitBehind.length})`;
+      if (k === 'stage') btn.textContent = `團體舞台＆MV (${sh.stageMv.length})`;
     });
   }
 
@@ -938,7 +949,7 @@
         <span class="short-thumb-wrap">
           <img src="https://i.ytimg.com/vi/${item.id}/oar2.jpg" data-vid="${item.id}" data-step="0" alt="" loading="lazy" decoding="async" width="270" height="480" />
           <span class="short-cat-tag">${item.sub}</span>
-          <span class="short-play-pill"><span>▶ 站內播放</span>${item.views ? `<span>👁 ${item.views}</span>` : ''}</span>
+          <span class="short-play-pill"><span>站內播放</span>${item.views ? `<span>觀看 ${item.views}</span>` : ''}</span>
         </span>
         <span class="short-body">
           <span class="short-title">${esc(item.title)}</span>
@@ -991,7 +1002,7 @@
     renderShortsPage();
     if (!pool.length) {
       const other = shortsMode === 'solo' ? '「團體影片」' : '「單獨個拍」或「全部團體影片」';
-      $('shorts-grid').innerHTML = `<div class="glass-card shorts-empty">這一區找不到符合「${esc(q)}」的影片，可以換個關鍵字，或切到${other}找找看。</div>`;
+      $('shorts-grid').innerHTML = `<div class="shorts-empty">這一區找不到符合「${esc(q)}」的影片，可以換個關鍵字，或切到${other}找找看。</div>`;
     }
   }
 
@@ -1175,7 +1186,7 @@
     $('video-picker').innerHTML = DATA.videoGroups
       .map((g) => `
       <div class="video-group" role="group" aria-label="${g.title}">
-        <div class="video-group-head"><strong>${g.title}</strong><span>${g.hint}</span></div>
+        <div class="video-group-head"><strong>${plain(g.title)}</strong><span>${g.hint}</span></div>
         <div class="video-group-list">
           ${DATA.videos
             .filter((v) => typeOf(v).group === g.key)
@@ -1215,7 +1226,8 @@
     const sync = hasSync(v);
     const pending = typeOf(v).sync && !song.analysis;
 
-    $('mv-title').textContent = `🎸 ${videoTitle(v)}`;
+    $('mv-title').innerHTML = `<span class="mv-song" lang="ja">${esc(song.title)}</span><span class="mv-kind">（${typeOf(v).label}）</span>`;
+    $('mv-title').classList.toggle('is-long', [...song.title].length > 6);
     $('mv-desc').textContent = sync
       ? song.analysis.intro
       : pending
@@ -1294,7 +1306,7 @@
         <span class="badge badge-mint">${SYNC.keyText || `Key: ${SYNC.keyLabel}（推定）`}</span>`;
     }
     if (hasPart('map')) {
-      $('map-title').textContent = `🗺️ 曲式架構（推定・${SYNC.totalBars ? `約 ${SYNC.totalBars} 小節・` : ''}${fmtMMSS(SYNC.duration)}）`;
+      $('map-title').textContent = `曲式架構（推定・${SYNC.totalBars ? `約 ${SYNC.totalBars} 小節・` : ''}${fmtMMSS(SYNC.duration)}）`;
       renderSongStructureMap();
     }
     if (hasPart('chords')) {
@@ -1303,7 +1315,7 @@
     }
     if (hasPart('analyses')) {
       const theory = SYNC.theory || [];
-      $('analysis-title').textContent = theory.length ? '🔍 詞意與和聲導讀（非官方・個人解讀）' : '🔍 詞意導讀（非官方・個人解讀）';
+      $('analysis-title').textContent = theory.length ? '詞意與和聲導讀（非官方・個人解讀）' : '詞意導讀（非官方・個人解讀）';
       $('analysis-section-tabs').hidden = !theory.length;
       if (!theory.length) showAnalysisTab('narrative');
       $('theory-cols').innerHTML = theory.map((t) => `<div class="theory-item"><h4>${t.title}</h4><p>${t.body}</p></div>`).join('');
@@ -1335,7 +1347,7 @@
       .map((sec) => `<button type="button" class="milestone-btn" data-seek="${sec.start}">${sec.label} ${fmtMMSS(sec.start)}</button>`)
       .join('');
     $('milestone-strip').innerHTML = '<span class="milestone-label">重點時間</span>' + (SYNC.milestones || [])
-      .map((m) => `<button type="button" class="milestone-btn" data-seek="${m.time}" data-desc="${esc(m.desc)}">✦ ${m.label}</button>`)
+      .map((m) => `<button type="button" class="milestone-btn" data-seek="${m.time}" data-desc="${esc(m.desc)}">${m.label}</button>`)
       .join('');
     $('milestone-strip').hidden = !SYNC.milestones;
     $('milestone-note').hidden = true;
@@ -1372,8 +1384,8 @@
       .map((item, idx) => `
           <article class="analysis-card" id="acard-${idx}" data-seek="${item.start}" role="button" tabindex="0">
             <div class="lyric-meta-top" style="margin-bottom: 0.1rem;">
-              <span class="lyric-time">⏱ ${fmtMMSS(item.start)} ｜ ${item.section}</span>
-              <span class="badge badge-blue">跳到這段 ▸</span>
+              <span class="lyric-time">${fmtMMSS(item.start)} ｜ ${item.section}</span>
+              <span class="badge badge-blue">跳到這段</span>
             </div>
             <div class="analysis-card-quote" lang="ja">${item.jp.split('\n').slice(0, 2).join(' / ')}</div>
             <div class="analysis-card-body">${item.analysis}</div>
@@ -1460,7 +1472,7 @@
   // ---------- 模擬時間軸與更新迴圈（只在播放或模擬時才跑） ----------
   function setDemoButton() {
     const btn = $('btn-demo-timer');
-    btn.textContent = demoRunning ? '⏸ 暫停模擬' : '▶ 不播影片，模擬時間軸';
+    btn.textContent = demoRunning ? '暫停模擬' : '不播影片，模擬時間軸';
     btn.classList.toggle('btn-primary', demoRunning);
   }
   function stopDemo() {
@@ -1566,7 +1578,7 @@
       const sec = SYNC.structure[s];
       document.querySelectorAll('.sec-block').forEach((el, i) => el.classList.toggle('active', i === s));
       $('map-active-pill').textContent = `${sec.fullLabel} ${fmtMMSS(sec.start)}–${fmtMMSS(sec.end)}${sec.bars ? `（Bars ${sec.bars}）` : ''}`;
-      $('map-harmonic-highlight').textContent = sec.harmonicTag ? `🎹 ${sec.harmonicTag}` : '';
+      $('map-harmonic-highlight').textContent = sec.harmonicTag ? sec.harmonicTag : '';
     }
   }
 
@@ -1585,7 +1597,7 @@
       $('chord-degree').textContent = cur.degree || '';
       $('chord-prev').textContent = name(SYNC.chords[c - 1], '—');
       $('chord-next').textContent = name(SYNC.chords[c + 1], 'END');
-      $('chord-theory-note').textContent = `🎹 ${cur.note || cur.section}`;
+      $('chord-theory-note').textContent = cur.note || cur.section;
       glue($('chord-theory-note'));
       document.querySelectorAll('.chord-pill.active').forEach((el) => el.classList.remove('active'));
       const pill = $(`cpill-${c}`);
@@ -1632,7 +1644,7 @@
     $('yt-aspect').innerHTML = `
       <button type="button" class="yt-poster" id="yt-poster" aria-label="${label}：${esc(videoTitle(v))}">
         <img src="https://i.ytimg.com/vi/${v.id}/hq720.jpg" alt="" width="1280" height="720" loading="lazy" />
-        <span class="yt-poster-play">▶ ${label}</span>
+        <span class="yt-poster-play">${label}</span>
       </button>`;
   }
 
