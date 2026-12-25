@@ -134,15 +134,15 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
    首頁：一張票。左邊存根（07、照片、今天），右邊票面（下一場）
    ========================================================= */
 .ticket-stage { background: var(--mizu-soft); padding: var(--s5) max(32px, (100% - 1280px) / 2); }
-.spotlight-box { position: relative; background: var(--white); display: grid; grid-template-columns: 316px minmax(0, 1fr); grid-template-rows: 1fr auto; }
-.spotlight-tag-row { grid-row: 1 / 3; position: relative; min-height: 240px; background: var(--mizu); border-right: 3px dotted var(--white); padding: 20px 156px 20px 20px; display: flex; flex-direction: column; }
+.spotlight-box { position: relative; background: var(--white); display: grid; grid-template-columns: 332px minmax(0, 1fr); grid-template-rows: 1fr auto; }
+.spotlight-tag-row { grid-row: 1 / 3; position: relative; min-height: 240px; background: var(--mizu); border-right: 3px dotted var(--white); padding: 20px 172px 20px 20px; display: flex; flex-direction: column; }
 .spotlight-tag-row::before, .spotlight-tag-row::after { content: ''; position: absolute; z-index: 2; right: calc(-1 * var(--notch) - 1.5px); width: calc(var(--notch) * 2); height: calc(var(--notch) * 2); border-radius: 50%; background: var(--mizu-soft); }
 .spotlight-tag-row::before { top: calc(-1 * var(--notch)); }
 .spotlight-tag-row::after { bottom: calc(-1 * var(--notch)); }
 .ticket-num { width: 118px; aspect-ratio: 290 / 200; color: var(--white); margin-bottom: auto; }
-/* 照片只取頭到領口：下方印有 SUI MIURA 字樣，不露出來 */
-.ticket-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 148px; overflow: hidden; background: var(--mizu); }
-.ticket-photo img { position: absolute; height: 200%; width: auto; max-width: none; aspect-ratio: 9 / 16; top: -18%; left: 50%; transform: translateX(-48.5%); }
+/* 照片只取頭到領口，衣服上的字不露一半；百分比是相對照片框的高度，臉的中心在原圖 54% 處 */
+.ticket-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 164px; overflow: hidden; background: var(--mizu); }
+.ticket-photo img { position: absolute; height: 208%; width: auto; max-width: none; aspect-ratio: 9 / 16; top: -24%; left: 50%; transform: translateX(-54%); }
 .ticket-day { font-weight: 900; white-space: nowrap; }
 .ticket-day small { display: block; font-size: var(--fs-note); font-weight: 700; }
 .spotlight-title { font-size: var(--fs-note); font-weight: 700; text-wrap: balance; }
@@ -160,9 +160,9 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
 .time-main { white-space: nowrap; font-weight: 800; }
 .time-note { color: var(--ink-2); line-height: 1.5; }
 .spotlight-foot { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s2) var(--s5) var(--s5) var(--s6); align-content: end; }
-@media (min-width: 1181px) {
-  .spotlight-box { grid-template-columns: 316px minmax(0, 1fr) 436px; }
-  .spotlight-slots { grid-area: 1 / 2 / 3 / 4; display: grid; grid-template-columns: minmax(0, 1fr) 404px; align-content: center; padding: var(--s4) 0 var(--s4) var(--s6); }
+@media (min-width: 1320px) {
+  .spotlight-box { grid-template-columns: 332px minmax(0, 1fr) 436px; }
+  .spotlight-slots { grid-area: 1 / 2 / 3 / 4; display: grid; grid-template-columns: minmax(0, 1fr) 404px; column-gap: var(--s5); align-content: center; padding: var(--s4) 0 var(--s4) var(--s6); }
   .slot-row { grid-column: 2; padding-right: var(--s5); align-self: start; }
   .slot-row.is-lead { grid-column: 1; grid-row: span 3; align-self: center; padding: 0; }
   .slot-row.is-lead .time-main { font-size: 3.75rem; line-height: 1.2; }
@@ -171,9 +171,9 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
 }
 @media (max-width: 900px) {
   .spotlight-box { grid-template-columns: 284px minmax(0, 1fr); }
-  .spotlight-tag-row { padding: 16px 134px 16px 14px; }
+  .spotlight-tag-row { padding: 16px 14px; }
   .ticket-num { width: 100px; }
-  .ticket-photo { width: 122px; }
+  .ticket-photo { width: 156px; bottom: 92px; } /* 日期移到照片下面，臉才不會被切窄 */
   .spotlight-slots { padding: var(--s4) var(--s4) 0 var(--s5); }
   .spotlight-foot { padding: var(--s2) var(--s4) var(--s4) var(--s5); }
 }
@@ -183,8 +183,8 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
   .spotlight-tag-row::before, .spotlight-tag-row::after { top: auto; bottom: calc(-1 * var(--notch) - 1.5px); right: calc(-1 * var(--notch)); }
   .spotlight-tag-row::before { right: auto; left: calc(-1 * var(--notch)); }
   .ticket-num { width: 70px; }
-  .ticket-photo { width: 146px; }
-  .ticket-photo img { height: auto; width: 176px; top: -42px; }
+  .ticket-photo { width: 146px; bottom: 0; }
+  .ticket-photo img { height: 278%; top: -40%; }
   .ticket-day small { display: inline; }
   .spotlight-slots { padding: 10px 14px 0; }
   .slot-row.is-lead .slot-name { font-size: var(--fs-sub); margin-top: 2px; }

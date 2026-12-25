@@ -363,7 +363,7 @@
   // =========================================================
   // 3. SCHEDULE HUB: SPOTLIGHT + SWIMLANE GANTT + LIST
   // =========================================================
-  const TICKET_PHOTO = 'e1RqGCEIx2Y/oardefault'; // 《アーティスト写真撮影》這支影片裡睜眼的影格
+  const TICKET_PHOTO = 'HDy-VholbWw/oar3'; // 《ノノノイズ》三浦翠ver. 這支影片裡睜眼的影格
   function renderSpotlight() {
     const all = sortedEvents(DATA.events);
     const live = all.filter(({ ev, st }) => !ev.isOnlineSales && !ev.weekly && st.phase !== 'ended');
@@ -400,6 +400,11 @@
       </div>
     `;
     glue($('today-spotlight'));
+    const photo = $('today-spotlight').querySelector('.ticket-photo img');
+    if (photo) {
+      photo.addEventListener('error', () => { photo.hidden = true; }, { once: true });
+      if (photo.complete && !photo.naturalWidth) photo.hidden = true;
+    }
   }
 
   const activeLanes = new Set(); // 選了哪些分類（LANE_DEFS 的 key）；空的代表全部
