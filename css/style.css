@@ -407,6 +407,7 @@ a {
 .section-title {
   font-size: var(--fs-title);
   font-weight: 800;
+  line-height: 1.4;
   color: var(--text-main);
   display: flex;
   align-items: center;
@@ -1244,6 +1245,9 @@ a {
   border-radius: var(--radius-xl);
   border: 1px solid var(--border-strong);
   width: min(372px, calc(70vh * 9 / 16), 92vw);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
 }
@@ -1252,6 +1256,8 @@ a {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 16;
+  flex: 0 1 auto; /* 螢幕不夠高時只縮影片，標題和按鈕一定看得到 */
+  min-height: 0;
   background: #0f1d29;
   overflow: hidden;
 }
@@ -1266,18 +1272,21 @@ a {
 }
 
 .short-modal-foot {
+  flex: none;
   padding: var(--space-05) var(--space-05);
   display: flex;
   flex-direction: column;
   gap: var(--space-03);
 }
 
+/* 四顆按鈕排成兩排，文字才不會折行或撐破視窗 */
 .short-modal-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-03);
 }
+.short-modal-nav > div { display: contents !important; }
+.short-modal-nav .btn { justify-content: center; padding-left: var(--space-02); padding-right: var(--space-02); white-space: nowrap; }
 
 /* =========================================================
    SONG STRUCTURE MAP (#mv)
@@ -1980,10 +1989,11 @@ a {
 .ics-note { font-size: var(--fs-note); color: var(--text-sub); }
 .kinetic-title { font-size: var(--fs-sub); color: #ffffff; }
 .short-modal-views { font-size: var(--fs-note); color: var(--text-sub); }
+.short-modal-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-02) var(--space-03); }
 .short-modal-title { font-size: var(--fs-body); font-weight: 800; }
 .gantt-today-label { font-size: var(--fs-note); color: #b03a0b; }
 .chord-pill-bar { font-size: var(--fs-note); opacity: 0.7; }
-.gantt-title strong, .video-group-head strong { font-size: var(--fs-sub); }
+.gantt-title strong, .video-group-head strong { font-size: var(--fs-sub); line-height: 1.35; }
 
 /* 甘特圖：列高固定，內容靠左貼齊可視範圍 */
 .gantt-lane-title { position: sticky; left: 0.9rem; }
@@ -2090,7 +2100,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .brand-wordmark { font-size: var(--fs-sub); }
   .brand-logo { gap: var(--space-02); min-height: 44px; }
   .nav-tabs { flex-wrap: nowrap; gap: 0; }
-  .nav-btn { justify-content: center; gap: var(--space-02); padding: var(--space-03) 10px; font-size: var(--fs-body); white-space: nowrap; }
+  .nav-btn { justify-content: center; gap: var(--space-02); padding: var(--space-03); font-size: var(--fs-body); white-space: nowrap; }
   .nav-btn .oshi-dot { display: none; }
   .hero-card, .sui-profile-card { padding: var(--space-05) var(--space-05); }
   .cards-grid { grid-template-columns: minmax(0, 1fr); }
@@ -2283,7 +2293,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .hero-card, .sui-profile-card { padding: var(--space-05); }
   .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-04); }
   .hero-copy { display: contents; }
-  .hero-eyebrow { font-size: var(--fs-note); letter-spacing: 0; align-self: flex-start; margin: 0; }
+  .hero-eyebrow { font-size: var(--fs-note); letter-spacing: -0.01em; align-self: flex-start; margin: 0; }
   .hero-title { font-size: var(--fs-sub); margin: 0; }
   .spotlight-box { order: 1; padding: var(--space-05); }
   .hero-quote { order: 2; margin: var(--space-03) 0 0; }
@@ -2365,10 +2375,8 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .gi-title { margin: var(--space-03) 0 var(--space-01); }
   .ln-sep { display: none; }
   .event-card-top { flex-wrap: wrap; }
-  /* 播放視窗的四顆按鈕排成兩排，文字才不會折行或撐破視窗 */
-  .short-modal-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-03); }
-  .short-modal-nav > div { display: contents !important; }
-  .short-modal-nav .btn { justify-content: center; }
+  .modal-backdrop { padding: var(--space-04); }
+  .short-modal-box { width: min(372px, 100%); }
   .hero-eyebrow { padding: var(--space-02) var(--space-03); white-space: nowrap; }
   .hero-eyebrow .pulse-dot { display: none; }
 }
