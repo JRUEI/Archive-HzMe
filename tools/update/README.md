@@ -36,7 +36,7 @@ python3 tools/update/update.py fetch
 python3 tools/update/update.py compare
 ```
 
-`fetch` 約 40–60 秒，讀不到的來源會列出來，其他照常。如果有一半以上讀不到，多半是網路問題：等 2 分鐘再跑一次 `fetch`，只重試這一次。
+`fetch` 約 40–90 秒，讀不到的會自動補讀一次，還是不行就列出來，其他照常。如果有一半以上讀不到，多半是網路問題：等 2 分鐘再跑一次 `fetch`，只重試這一次。
 
 `compare` 會印出報告 `report.md` 的位置。**0 項就直接跳到步驟 6。**
 
@@ -129,7 +129,7 @@ python3 tools/update/update.py finish
 - 延期：改 `startAt`／`endAt`，`typeBadge` 後面加「・延期」，`highlight` 寫原日期。新日期未定就不改時間，只改 `typeBadge` 和 `highlight`。
 - 取消：不刪除。`typeBadge` 後面加「・已取消」，`liveTime` 寫「活動已取消」，`highlight` 寫公告日期。一定要有官方或主辦明講「中止」，讀不到頁面不算。
 - 部分票種售完：在 `price` 的該票種加「已售完」。例：`S ¥7,000（優先區・附贈品，已售完）/ 一般 ¥2,500（各+1D）`。
-- 全部售完：`salesEndAt` 改成你確認的時間，`salesWindow` 保留原期間並加「（e+ 已售完，12/25 確認）」，按鈕就不會再叫人購票。之後又能買，再照售票頁改回來。
+- 全部售完：`salesEndAt` 改成你確認的時間，`salesWindow` 保留原期間並加「（e+ 已售完，12/25 確認）」，`price` 也寫「已售完」。按鈕就不會再叫人購票。之後又能買，再照售票頁改回來。
 
 **Shorts**
 
@@ -182,7 +182,7 @@ python3 tools/update/update.py finish
 | 來源 | 做法 |
 | --- | --- |
 | TimeTree | 用 Chrome 打開公開行事曆，按「下個月」讀 5 個月 |
-| X（`hzme_official`、`sui_hzme`） | `fxtwitter` skill，各 40 則。不直接抓 x.com。偶爾回 404／500，會自動重試 |
+| X（`hzme_official`、`sui_hzme`） | `fxtwitter` skill，各 40 則。不直接抓 x.com。這個服務不太穩，偶爾回 404／500，會自動補讀；還是失敗就記讀不到，明天會從上次讀到的貼文接著看 |
 | YouTube Shorts、影片 | 頻道頁最新一批；觀看次數由 Chrome 捲到底讀 |
 | lit.link、BASE | 公開頁面 |
 | TicketDive（含 `t-dv.com`） | 頁面內的活動資料，最完整，看得到售完 |

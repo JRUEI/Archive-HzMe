@@ -303,7 +303,7 @@ def src_x(handle):
     tool = next((p for p in paths if p.exists()), None)
     if not tool:
         raise ValueError('找不到 fxtwitter skill 的腳本')
-    end = time.time() + 25  # 這個公開服務偶爾會回 404／500，最多花 50 秒重試；再不行就算讀不到
+    end = time.time() + 12  # 這個公開服務偶爾會回 404／500；這裡讀不到時，fetch 最後會再補讀一次
     posts, err = None, ''
     while not posts and time.time() < end:
         try:
@@ -427,6 +427,9 @@ def cmd_fetch(a):
     th.start()
     status = fetch_all(run, jobs)
     th.join()
+    if again := {k: jobs[k] for k, v in status.items() if not v['ok']}:  # 讀不到的再補讀一次
+        time.sleep(5)
+        status = fetch_all(run, again)
     status.update(first)
     save(run / 'status.json', status)
     pages = load(run / 'part' / 'tickets.json', {})
@@ -482,7 +485,7 @@ def fetch_new_videos(run, data):
                 pass
         return r
     with ThreadPoolExecutor(4) as ex:
-        save(run / 'new-videos.json', list(ex.map(one, jobs[:40])))
+        save(run / 'new-videos.json', list(ex.map(one, jobs)))
 
 
 # ---------- compare ----------
