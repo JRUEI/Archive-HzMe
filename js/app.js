@@ -949,6 +949,108 @@
     });
   }
 
+  // IG 照片牆：官方嵌入頁，捲到附近才載入
+  // 加一篇：data.js 的 sui.instagram 加一筆，新的放前面。url 只收照片貼文（/p/），date 是日本時間，查不到就不寫；
+  // desc 加「」的是她貼文文字的中譯。data.js 要維持純 JSON，不能寫註解，否則每日更新會停下來
+  const IG_TIMEOUT = 12000;
+  const igPosts = (DATA.sui.instagram || [])
+    .map((p) => ({ ...p, code: (/instagram\.com\/(?:[\w.]+\/)?p\/([\w-]+)/.exec(p.url) || [])[1] }))
+    .filter((p) => p.code);
+
+  function igCardHtml(p) {
+    const [y, m, d] = (p.date || '').split('-');
+    return `
+      <div class="ig-cell"><article class="ig-card">
+        <div class="ig-stub">
+          ${p.date ? `<time class="ig-date" datetime="${esc(p.date)}"><span class="ig-date-main">${m}.${d}</span><span class="ig-date-year">${y}</span></time>` : ''}
+          <svg class="glyph ig-num" aria-hidden="true" focusable="false"><use href="#g-07-line" /></svg>
+          <p class="ig-desc">${esc(p.desc)}</p>
+          <a class="btn ig-open" href="https://www.instagram.com/p/${p.code}/" target="_blank" rel="noopener">在 Instagram 開啟</a>
+        </div>
+        <div class="ig-frame" data-ig="${p.code}"><p class="ig-note" role="status">貼文載入中…</p></div>
+      </article></div>`;
+  }
+
+  function loadIgPost(box) {
+    if (box.querySelector('iframe')) return;
+    const post = igPosts.find((p) => p.code === box.dataset.ig);
+    const frame = document.createElement('iframe');
+    frame.title = `Instagram 貼文：${post.desc}`;
+    frame.setAttribute('scrolling', 'no');
+    frame.src = `https://www.instagram.com/p/${post.code}/embed/`;
+    box.append(frame);
+    // 被擋或貼文已刪時 iframe 一樣會觸發 load，所以改看它有沒有回報高度
+    box.igTimer = setTimeout(() => {
+      frame.remove();
+      box.classList.add('is-failed');
+      box.querySelector('.ig-note').textContent = '這篇貼文在這裡載不出來，請改在 Instagram 開啟。';
+    }, IG_TIMEOUT);
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.instagram.com') return;
+    const frame = [...document.querySelectorAll('.ig-frame iframe')].find((f) => f.contentWindow === e.source);
+    if (!frame) return;
+    let msg = e.data;
+    try {
+      if (typeof msg === 'string') msg = JSON.parse(msg);
+    } catch (err) {
+      return;
+    }
+    const height = msg && msg.type === 'MEASURE' && msg.details ? Number(msg.details.height) : 0;
+    if (!(height > 0)) return;
+    const box = frame.parentElement;
+    const apply = () => {
+      box.classList.add('is-ready');
+      frame.style.height = `${Math.ceil(height)}px`;
+    };
+    clearTimeout(box.igTimer);
+    // IG 重新量高度時會先報一個錯的小數字、馬上再更正，所以第二次起等它停下來才套用
+    if (box.classList.contains('is-ready')) box.igTimer = setTimeout(apply, 150);
+    else apply();
+  });
+
+  function renderIgWall() {
+    if (!igPosts.length) return;
+    const wall = $('ig-wall');
+    const row = $('ig-row');
+    wall.hidden = false;
+    wall.dataset.count = igPosts.length > 2 ? 'many' : String(igPosts.length);
+    row.innerHTML = igPosts.map(igCardHtml).join('');
+
+    // 先等照片牆接近畫面，再載入橫排裡看得到和下一篇的貼文
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((en) => en.isIntersecting)) return;
+      near.disconnect();
+      const cards = new IntersectionObserver((list) => {
+        list.filter((en) => en.isIntersecting).forEach((en) => {
+          cards.unobserve(en.target);
+          loadIgPost(en.target);
+        });
+      }, { root: row, rootMargin: '0px 50%' });
+      row.querySelectorAll('.ig-frame').forEach((el) => cards.observe(el));
+    }, { rootMargin: '300px 0px' });
+    // 等這一頁自己的東西載完再開始，不和首屏搶網路
+    if (document.readyState === 'complete') near.observe(wall);
+    else window.addEventListener('load', () => near.observe(wall), { once: true });
+
+    // 放不下時才出現左右按鈕
+    const syncNav = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      $('ig-nav').hidden = max < 2;
+      $('ig-prev').setAttribute('aria-disabled', String(row.scrollLeft < 2));
+      $('ig-next').setAttribute('aria-disabled', String(row.scrollLeft > max - 2));
+    };
+    const step = (dir) => {
+      const [a, b] = row.children;
+      row.scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft), behavior: SMOOTH });
+    };
+    $('ig-prev').addEventListener('click', () => step(-1));
+    $('ig-next').addEventListener('click', () => step(1));
+    row.addEventListener('scroll', syncNav, { passive: true });
+    new ResizeObserver(syncNav).observe(row);
+  }
+
   // 預設封面（oar2）剛好閉眼的影片，改用同一支影片裡睜眼的影格
   const COVER_FRAME = { ruqBdY3OQYQ: 'oar3', e1RqGCEIx2Y: 'oardefault' };
 
@@ -1782,6 +1884,7 @@
   syncFilterChips();
   refreshSchedule();
   renderSuiProfile();
+  renderIgWall();
   renderShortsGrid();
   renderVideoPicker();
   // 字型載入、換頁顯示、轉向都會改變這一排的寬度，變了就重新對準

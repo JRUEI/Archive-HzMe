@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=20261225k9" />
+  <link rel="stylesheet" href="css/style.css?v=20261225n1" />
 </head>
 <body>
   <a class="skip-link" href="#main" onclick="document.getElementById('main').focus();return false;">跳到主要內容</a>
@@ -149,6 +149,21 @@
         <!-- Official SNS -->
         <div class="sui-sns-grid" id="sui-sns-grid"></div>
       </div>
+
+      <!-- IG 照片牆：貼文清單在 data.js 的 sui.instagram，由 app.js 的 renderIgWall 產生 -->
+      <section class="ig-stage bleed" id="ig-wall" aria-labelledby="ig-title" hidden>
+        <div class="ig-head">
+          <div>
+            <h3 class="section-title" id="ig-title">Instagram 照片</h3>
+            <p class="section-desc">有三浦翠的照片貼文，點照片可到 Instagram 看原文。</p>
+          </div>
+          <div class="view-mode-toggle" id="ig-nav" hidden>
+            <button type="button" class="chip" id="ig-prev">上一篇</button>
+            <button type="button" class="chip" id="ig-next">下一篇</button>
+          </div>
+        </div>
+        <div class="ig-row" id="ig-row"></div>
+      </section>
 
       <!-- Shorts Section Header -->
       <div class="section-head">
@@ -362,7 +377,7 @@
     </p>
   </footer>
 
-  <script src="js/data.js?v=20261225k9"></script>
-  <script src="js/app.js?v=20261225k9"></script>
+  <script src="js/data.js?v=20261225n1"></script>
+  <script src="js/app.js?v=20261225n1"></script>
 </body>
 </html>

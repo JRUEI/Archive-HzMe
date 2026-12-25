@@ -347,6 +347,64 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
 .sns-handle { font-weight: 700; }
 .sns-desc { font-size: var(--fs-note); color: var(--ink-2); }
 
+/* ---------- IG 照片牆：和上面的應援卡同一條淡水色底，每篇一張票，存根是日期，票面是 IG 官方嵌入 ---------- */
+.ig-stage { --edge: max(32px, (100% - 1280px) / 2); --gap: var(--s5); background: var(--mizu-soft); padding: var(--s5) 0 var(--s6); }
+.ig-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--s3) var(--s5); padding: 0 var(--edge); }
+.ig-head [aria-disabled="true"] { color: #5d6f96; cursor: default; }
+.ig-row {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--col); gap: var(--gap);
+  padding: var(--s4) var(--edge) var(--s2); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none;
+}
+.ig-row::-webkit-scrollbar { display: none; }
+.ig-card { position: relative; height: 100%; background: var(--white); display: grid; grid-template: auto 1fr / minmax(0, 1fr); }
+.ig-stub { background: var(--mizu); padding: var(--s4); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); align-items: center; border-bottom: 3px dotted var(--white); position: relative; }
+.ig-stub::before, .ig-stub::after { content: ''; position: absolute; z-index: 1; background: var(--mizu-soft); width: var(--notch); height: calc(var(--notch) * 2); bottom: calc(-1 * var(--notch) - 1.5px); }
+.ig-stub::before { left: 0; border-radius: 0 var(--notch) var(--notch) 0; }
+.ig-stub::after { right: 0; border-radius: var(--notch) 0 0 var(--notch); }
+.ig-date-main { display: block; font-family: var(--font-towel); font-weight: 900; font-synthesis: none; font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: normal; }
+.ig-date-year { display: block; font-size: var(--fs-note); font-weight: 800; }
+.ig-num { display: none; }
+.ig-desc { grid-row: 2; grid-column: 1 / -1; font-weight: 700; line-height: 1.5; text-wrap: balance; }
+.ig-open { grid-column: 2; }
+/* 高度先照 3:4 照片預留，載入後換成 IG 回報的實際高度 */
+.ig-frame { position: relative; container-type: inline-size; padding-top: var(--notch); }
+.ig-frame::before { content: ''; display: block; height: calc(133.4cqw + 207px); }
+.ig-frame.is-ready::before, .ig-frame.is-failed::before, .ig-frame.is-ready .ig-note { display: none; }
+.ig-frame iframe { display: block; width: 100%; border: 0; }
+.ig-frame:not(.is-ready) iframe { position: absolute; inset: var(--notch) 0 0; height: 100%; opacity: 0; }
+.ig-note { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: var(--s4); color: var(--ink-2); }
+.ig-frame.is-failed .ig-note { position: static; padding: var(--s5) var(--s4); }
+/* 載不出來就把票收短，不留大片空白；整排都載不出來時，還沒輪到的也不用預留高度 */
+.ig-frame.is-failed { display: grid; align-items: center; }
+.ig-cell:has(.is-failed) { align-self: start; }
+.ig-row:has(.is-failed):not(:has(.is-ready)) .ig-frame::before { display: none; }
+
+.ig-stage[data-count="many"] { --col: max(356px, (100% - 2 * var(--gap)) / 3); } /* 356 以下 IG 會把帳號名縮成 … */
+.ig-stage[data-count="2"] { --col: calc((100% - var(--gap)) / 2); }
+.ig-stage[data-count="1"] { --col: 100%; }
+/* 票夠寬（一篇，或桌機兩篇）時存根放左邊，和首頁的票同一個方向 */
+.ig-cell { container: ig / inline-size; scroll-snap-align: start; min-width: 0; }
+@container ig (min-width: 560px) {
+  .ig-card { grid-template: auto / minmax(0, 1fr) minmax(0, clamp(328px, 60cqw, 420px)); }
+  .ig-stub { padding: var(--s5); align-content: space-between; grid-template: auto 1fr auto auto / minmax(0, 1fr); gap: var(--s5); border-bottom: 0; border-right: 3px dotted var(--white); }
+  .ig-stub::before, .ig-stub::after { left: auto; right: calc(-1 * var(--notch) - 1.5px); width: calc(var(--notch) * 2); height: var(--notch); }
+  .ig-stub::before { top: 0; bottom: auto; border-radius: 0 0 var(--notch) var(--notch); }
+  .ig-stub::after { bottom: 0; border-radius: var(--notch) var(--notch) 0 0; }
+  .ig-num { display: block; grid-row: 2; width: min(100%, 290px); aspect-ratio: 290 / 200; color: var(--white); }
+  .ig-card:has(.is-failed) .ig-num { display: none; }
+  .ig-date-main { font-size: var(--fs-display); }
+  .ig-date-year { font-size: var(--fs-sub); }
+  .ig-desc { grid-row: 3; font-size: var(--fs-sub); font-weight: 800; line-height: 1.4; }
+  .ig-open { grid-row: 4; grid-column: 1; justify-self: start; }
+  .ig-frame { padding-top: 0; }
+}
+/* 桌機只有一篇：標題放左欄，票在右邊 */
+@media (min-width: 1101px) {
+  .ig-stage[data-count="1"] { display: grid; grid-template-columns: 316px minmax(0, 1fr); column-gap: var(--s6); padding-left: var(--edge); padding-right: var(--edge); }
+  .ig-stage[data-count="1"] .ig-head { display: block; padding: 0; }
+  .ig-stage[data-count="1"] .ig-row { padding: 0; }
+}
+
 .shorts-mode-switcher { display: grid; grid-template-columns: 1fr 1fr; }
 .mode-tab { appearance: none; border: 0; background: var(--mizu-soft); text-align: left; cursor: pointer; padding: var(--s4) var(--s5); display: flex; flex-direction: column; justify-content: flex-start; }
 .mode-tab.active { background: var(--mizu); }
@@ -690,6 +748,9 @@ body.modal-open { overflow: hidden; }
   .sui-specs { gap: var(--s2) var(--s5); }
   .sui-specs-note { margin-top: var(--s2); line-height: 1.5; }
   .sns-card { padding: 8px 14px; }
+  .ig-stage { --edge: 16px; --gap: var(--s3); padding: var(--s4) 0 var(--s5); }
+  .ig-stage[data-count="many"], .ig-stage[data-count="2"] { --col: calc(100% - 28px); }
+  .ig-stub { padding: var(--s3); }
   .mode-tab { padding: var(--s3); }
   .mode-tab-head { flex-direction: column; }
   .mode-tab-sub { font-size: var(--fs-note); line-height: 1.5; }
