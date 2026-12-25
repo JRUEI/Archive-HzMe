@@ -152,15 +152,15 @@ window.HZME_DATA = {
           "id": "db5wlWOU-Xg",
           "idx": -1,
           "title": "誰が通ったか当てれるよね？？ #shorts",
-          "views": "1154次",
-          "viewNum": 1154,
+          "views": "1166次",
+          "viewNum": 1166,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "dZOT1-imzv4",
           "title": "言われた人数起立させて！ #shorts",
-          "views": "5599次",
-          "viewNum": 5599,
+          "views": "5607次",
+          "viewNum": 5607,
           "sub": "團體綜藝・遊戲企劃",
           "idx": 1
         },
@@ -818,8 +818,8 @@ window.HZME_DATA = {
           "id": "Cy3JoTV2cqI",
           "idx": 0,
           "title": "福岡弁の告白が可愛すぎる😭 #shorts",
-          "views": "873次",
-          "viewNum": 873,
+          "views": "880次",
+          "viewNum": 880,
           "sub": "團體日常・幕後花絮"
         },
         {
@@ -1799,7 +1799,7 @@ window.HZME_DATA = {
       "openStart": "OPEN 15:15 / START 15:45",
       "liveTime": "19:50–20:15",
       "tokutenTime": "20:50–21:50〈O-WEST ホール内・終演後〉",
-      "price": "請見 e+ (イープラス) 售票頁",
+      "price": "已售完（票價請見 e+ 售票頁）",
       "salesWindow": "一般販售：12/19 10:00 〜 1/13 18:00（e+ 已售完，12/25 確認）",
       "url": "https://eplus.jp/marquee-matsuri/",
       "urlLabel": "e+ 購票",
