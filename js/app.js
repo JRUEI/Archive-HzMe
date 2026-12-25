@@ -530,7 +530,7 @@
           <span class="badge ${getEventBadgeClass(ev)}">${ev.typeBadge}</span> ${stateBadge(st)}
           <strong class="gi-title" style="color: var(--text-main);">${ev.title}</strong>
           <div class="gi-info">📍 ${ev.venue}　🎤 ${ev.liveTime}　🎫 ${st.text}</div>
-          <div class="gi-info">🗓️ 販售／受付期間：${ev.salesWindow}</div>
+          <div class="gi-info">🗓️ 販售期間：${ev.salesWindow}</div>
         </div>
         <div class="tt-actions is-row">
           <button class="btn btn-sm" data-jump-id="${ev.id}">看下方詳情 ↓</button>

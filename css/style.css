@@ -2001,8 +2001,8 @@ a {
 .gantt-label-col { min-width: 0; }
 .gantt-deadline-col span, .hero-title { text-wrap: balance; }
 .gantt-event-bar { padding: 0 var(--space-02); }
-.gantt-more { padding: var(--space-04) var(--space-05); }
-.gantt-more .btn { position: sticky; left: 0.9rem; }
+.gantt-more { padding: var(--space-04); }
+.gantt-more .btn { position: sticky; left: var(--space-04); }
 
 /* Shorts */
 button.short-card { appearance: none; padding: 0; text-align: left; font-family: inherit; color: inherit; }
@@ -2089,9 +2089,6 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
 .analysis-card-body a { text-decoration: underline; }
 .site-footer { color: var(--text-sub); }
 .site-footer a, .section-desc a { text-decoration: underline; }
-
-@media (max-width: 980px) {
-}
 
 @media (max-width: 640px) {
   .app-main { padding: var(--space-05) var(--space-04) var(--space-09); }
@@ -2382,7 +2379,12 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
 }
 
 @media (max-width: 389px) {
-  .hero-eyebrow { font-size: var(--fs-note); letter-spacing: -0.02em; padding-left: 6px; padding-right: 6px; }
+  .hero-eyebrow { letter-spacing: -0.035em; padding-left: 6px; padding-right: 6px; }
+}
+
+/* 比 375 還窄時標籤放不進一行，折成兩行也不要超出卡片 */
+@media (max-width: 374px) {
+  .hero-eyebrow { letter-spacing: 0; white-space: normal; border-radius: var(--radius-md); }
 }
 
 /* 很窄的手機只留圓形標誌，三個選項才放得進同一排 */
