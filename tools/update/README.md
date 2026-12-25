@@ -182,7 +182,7 @@ python3 tools/update/update.py finish
 | 來源 | 做法 |
 | --- | --- |
 | TimeTree | 用 Chrome 打開公開行事曆，按「下個月」讀 5 個月 |
-| X（`hzme_official`、`sui_hzme`） | `fxtwitter` skill，各 40 則。不直接抓 x.com。這個服務不太穩，偶爾回 404／500，會自動補讀；還是失敗就記讀不到，明天會從上次讀到的貼文接著看 |
+| X（`hzme_official`、`sui_hzme`） | `fxtwitter` skill，各 40 則。不直接抓 x.com。這個服務前 30 秒常回 404／500，之後才正常，程式會自動重試；還是失敗就記讀不到，明天會從上次讀到的貼文接著看 |
 | YouTube Shorts、影片 | 頻道頁最新一批；觀看次數由 Chrome 捲到底讀 |
 | lit.link、BASE | 公開頁面 |
 | TicketDive（含 `t-dv.com`） | 頁面內的活動資料，最完整，看得到售完 |

@@ -110,7 +110,8 @@ def cmd_start(a):
     if bad:
         write_log('停止：main 有未提交的修改或不在 main 分支，沒有更新', {}, '')
         raise Stop(bad + '\n不要處理這些檔案，直接回報擁有者。')
-    run = HOME / 'runs' / dt.datetime.now().strftime('%Y%m%d-%H%M%S')
+    while (run := HOME / 'runs' / dt.datetime.now().strftime('%Y%m%d-%H%M%S')).exists():
+        time.sleep(0.3)
     run.mkdir(parents=True)
     work = Path(a.work).resolve() if a.work else HOME / 'work'
     if a.work:
@@ -303,7 +304,7 @@ def src_x(handle):
     tool = next((p for p in paths if p.exists()), None)
     if not tool:
         raise ValueError('找不到 fxtwitter skill 的腳本')
-    end = time.time() + 12  # 這個公開服務偶爾會回 404／500；這裡讀不到時，fetch 最後會再補讀一次
+    end = time.time() + 35  # 這個公開服務一陣子沒人查時，前 30 秒常回 404／500，之後才正常
     posts, err = None, ''
     while not posts and time.time() < end:
         try:
@@ -312,7 +313,7 @@ def src_x(handle):
         except subprocess.TimeoutExpired:
             err = '逾時'
         if not posts:
-            time.sleep(2)
+            time.sleep(4)
     if not posts:
         raise ValueError((err or '沒有貼文').strip()[-200:])
     return [{'id': p['id'], 'url': p['url'], 'text': p['text'], 'at': dt.datetime.strptime(p['created_at'], '%a %b %d %H:%M:%S %z %Y').astimezone(JST).strftime('%Y-%m-%d %H:%M'),
