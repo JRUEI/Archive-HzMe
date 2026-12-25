@@ -81,6 +81,15 @@ window.HZME_DATA = {
         "desc": "HzMe 官方頻道的 Shorts"
       }
     ],
+    // IG 照片牆：加一篇就在最前面加一筆，畫面照這裡的順序排。
+    // url 只收照片貼文（instagram.com/p/…），Reels 不會顯示；date 是日本時間，查不到就整行拿掉
+    "instagram": [
+      {
+        "url": "https://www.instagram.com/p/DhXb0s6zMWf/",
+        "date": "2026-12-25",
+        "desc": "官方帳號發的聖誕裝照片"
+      }
+    ],
     "shorts": {
       "solo": [
         {
