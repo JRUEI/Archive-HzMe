@@ -255,7 +255,7 @@
   new ResizeObserver(syncHeaderHeight).observe(siteHeader);
 
   $('brand-avatar').src = DATA.group.avatar;
-  $('hero-concept').innerHTML = `<strong lang="ja">${DATA.group.concept}</strong>${DATA.group.conceptZh}`;
+  $('hero-concept').innerHTML = `<strong lang="ja">${DATA.group.concept.split(/(?<=、)/).map((s) => `<span class="phrase">${s}</span>`).join('')}</strong>${DATA.group.conceptZh}`;
   $('data-updated').textContent = DATA.updatedAt;
 
   // =========================================================
