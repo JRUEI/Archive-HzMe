@@ -152,15 +152,15 @@ window.HZME_DATA = {
           "id": "db5wlWOU-Xg",
           "idx": -1,
           "title": "誰が通ったか当てれるよね？？ #shorts",
-          "views": "1166次",
-          "viewNum": 1166,
+          "views": "1218次",
+          "viewNum": 1218,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "dZOT1-imzv4",
           "title": "言われた人数起立させて！ #shorts",
-          "views": "5607次",
-          "viewNum": 5607,
+          "views": "5617次",
+          "viewNum": 5617,
           "sub": "團體綜藝・遊戲企劃",
           "idx": 1
         },
@@ -168,8 +168,8 @@ window.HZME_DATA = {
           "id": "0x_FMNxd1Qc",
           "idx": 6,
           "title": "5球中なん回スマッシュ決められるか！ #shorts",
-          "views": "3632次",
-          "viewNum": 3632,
+          "views": "3638次",
+          "viewNum": 3638,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -818,8 +818,8 @@ window.HZME_DATA = {
           "id": "Cy3JoTV2cqI",
           "idx": 0,
           "title": "福岡弁の告白が可愛すぎる😭 #shorts",
-          "views": "880次",
-          "viewNum": 880,
+          "views": "897次",
+          "viewNum": 897,
           "sub": "團體日常・幕後花絮"
         },
         {
@@ -1562,7 +1562,7 @@ window.HZME_DATA = {
       "venue": "Kanadevia Hall / ラクーアガーデンステージ",
       "openStart": "OPEN 9:00 / START 9:30",
       "liveTime": "15:25–15:50〈Kanadevia Hall〉",
-      "tokutenTime": "官方尚未公布特典會時間",
+      "tokutenTime": "16:00–17:10〈C〉",
       "price": "前方 ¥10,000 / 一般 ¥5,000（各+1D）",
       "salesWindow": "先着販售中：〜 12/27 (日) 23:59",
       "url": "https://t-dv.com/SPARKSPECIAL_1228",
@@ -1579,8 +1579,7 @@ window.HZME_DATA = {
       "isRemote": false,
       "ganttTag": "15:25",
       "startAt": "2026-12-28T09:00:00+09:00",
-      "endAt": "2026-12-28T23:59:00+09:00",
-      "endApprox": true,
+      "endAt": "2026-12-28T17:10:00+09:00",
       "salesStartAt": "2026-11-23T20:00:00+09:00",
       "salesEndAt": "2026-12-27T23:59:00+09:00"
     },
