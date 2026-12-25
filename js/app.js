@@ -488,8 +488,8 @@
     let html = '';
     let inRange = false;
     // 色塊寬度等於實際天數；夠長才把文字放進去，否則寫在旁邊（靠右側時改放左邊，免得被裁掉）
-    const dayBar = (s, e, kind, label, tip) => {
-      const bar = (inner) => `<div class="gantt-event-bar kind-${kind}" style="left:${pct(s)};width:${pct(e - s + 1)};" title="${tip}">${inner}</div>`;
+    const dayBar = (s, e, kind, label) => {
+      const bar = (inner) => `<div class="gantt-event-bar kind-${kind}" style="left:${pct(s)};width:${pct(e - s + 1)};">${inner}</div>`;
       if (e - s >= 4) return bar(label);
       const pos = totalDays - 1 - e < 3 ? `right:calc(${pct(totalDays - s)} + 5px)` : `left:calc(${pct(e + 1)} + 5px)`;
       return `${bar('')}<span class="gantt-bar-label" style="${pos};">${label}</span>`;
@@ -500,24 +500,24 @@
         const ymd = addDays(startStr, i);
         if (ymd < ev.weekly.from || new Date(ymdUTC(ymd)).getUTCDay() !== ev.weekly.weekday) continue;
         inRange = true;
-        html += dayBar(i, i, 'media', `📻 ${ev.weekly.start}`, `${esc(ev.title)}（${ymd} ${ev.weekly.start}）`);
+        html += dayBar(i, i, 'media', `📻 ${ev.weekly.start}`);
       }
       return { html, inRange };
     }
 
     if (ev.salesStart && ev.salesEnd) {
       const c = clip(ev.salesStart, ev.salesEnd);
-      if (c) html += `<div class="gantt-sales-bar ${ev.isOnlineSales ? 'is-online-window' : ''}" style="left:${pct(c.s)};width:${pct(c.e - c.s + 1)};" title="販售／受付期間：${esc(ev.salesWindow)}"></div>`;
+      if (c) html += `<div class="gantt-sales-bar ${ev.isOnlineSales ? 'is-online-window' : ''}" style="left:${pct(c.s)};width:${pct(c.e - c.s + 1)};"></div>`;
       const endIdx = diffDays(startStr, ev.salesEnd);
       if (endIdx >= 0 && endIdx < totalDays) {
-        html += `<div class="gantt-deadline-dot" style="left:calc(${pct(endIdx + 0.85)} - 5.5px);" title="截止日：${ev.salesEnd}"></div>`;
+        html += `<div class="gantt-deadline-dot" style="left:calc(${pct(endIdx + 0.85)} - 5.5px);"></div>`;
       }
     }
     const c = clip(ev.eventStart, ev.eventEnd);
     if (c) {
       inRange = true;
       const label = `${ev.isOnlineSales ? '🛒 ' : ''}${ev.ganttTag || ev.dateLabel}`;
-      html += dayBar(c.s, c.e, ev.barKind || 'live', label, `${esc(ev.title)}｜${esc(ev.liveTime)}`);
+      html += dayBar(c.s, c.e, ev.barKind || 'live', label);
     }
     return { html, inRange };
   }
@@ -530,6 +530,7 @@
           <span class="badge ${getEventBadgeClass(ev)}">${ev.typeBadge}</span> ${stateBadge(st)}
           <strong class="gi-title" style="color: var(--text-main);">${ev.title}</strong>
           <div class="gi-info">📍 ${ev.venue}　🎤 ${ev.liveTime}　🎫 ${st.text}</div>
+          <div class="gi-info">🗓️ 販售／受付期間：${ev.salesWindow}</div>
         </div>
         <div class="tt-actions is-row">
           <button class="btn btn-sm" data-jump-id="${ev.id}">看下方詳情 ↓</button>
@@ -587,7 +588,7 @@
         bodyHtml += `
           <div class="gantt-row ${ev.isOnlineSales ? 'row-online' : ''} ${st.phase === 'ended' ? 'is-ended' : ''} ${selectedGanttId === ev.id ? 'is-selected' : ''}" data-gantt-id="${ev.id}" role="button" tabindex="0" aria-expanded="${selectedGanttId === ev.id}" aria-label="${esc(ev.dateLabel)} ${esc(ev.title)}，${esc(st.text)}">
             <div class="gantt-label-col">
-              <span class="gantt-row-title" title="${esc(ev.title)}">${ev.shortName || ev.title}</span>
+              <span class="gantt-row-title">${ev.shortName || ev.title}</span>
               <span class="gantt-row-sub">${ev.dateLabel}${st.isToday ? ' · <b>今天</b>' : ''}</span>
             </div>
             <div class="gantt-track" style="grid-template-columns: ${gridTemplate};">
@@ -608,7 +609,7 @@
       <div class="gantt-header-row">
         <div class="gantt-label-col">
           <span>項目</span>
-          <span style="font-size:0.68rem;color:#b03a0b;">TODAY ${mmdd(todayStr())}</span>
+          <span class="gantt-today-label">TODAY ${mmdd(todayStr())}</span>
         </div>
         <div class="gantt-days-grid" style="grid-template-columns: ${gridTemplate};">${headerCells}</div>
         <div class="gantt-deadline-col">售票／截止</div>
@@ -625,7 +626,7 @@
     const links = [{ url: ev.url, label: open ? ev.urlLabel : ev.weekly ? ev.urlLabel : '活動頁面' }, ...(st.phase === 'ended' ? [] : ev.links || [])];
     const btns = links.map((l, i) => `<a class="btn btn-sm ${i === 0 ? cls : ''}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`);
     if (st.phase !== 'ended' && !ev.isOnlineSales && !ev.weekly) {
-      btns.push(`<button class="btn btn-sm" data-ics="${ev.id}" title="下載 .ics 檔，可匯入手機或電腦行事曆">📅 加入行事曆</button>`);
+      btns.push(`<button class="btn btn-sm" data-ics="${ev.id}">📅 加入行事曆</button>`);
     }
     return btns.join('');
   }
@@ -839,7 +840,12 @@
       document.querySelector('[data-lane-filter="all"]').focus({ preventScroll: true });
     }
     const ics = e.target.closest('[data-ics]');
-    if (ics) downloadIcs(ics.dataset.ics);
+    if (ics) {
+      downloadIcs(ics.dataset.ics);
+      if (!ics.parentElement.querySelector('.ics-note')) {
+        ics.insertAdjacentHTML('afterend', '<span class="ics-note" role="status">已下載 .ics 檔，可匯入手機或電腦行事曆</span>');
+      }
+    }
   });
 
   function refreshSchedule() {
@@ -1291,34 +1297,34 @@
 
   function renderSongStructureMap() {
     const dur = SYNC.duration;
-    // 色塊寬度等於時間比例；太窄放不下名稱時由 CSS 整個收起（見 .sec-fit-*），完整名稱在提示文字（窄螢幕另有段落按鈕）
+    // 色塊寬度等於時間比例；太窄放不下名稱時由 CSS 整個收起（見 .sec-fit-*），點了會在上方顯示完整名稱、時間與和聲（窄螢幕另有段落按鈕）
     const fit = (label) => {
       const w = [...label].reduce((n, ch) => n + (ch.charCodeAt(0) > 255 ? 1 : 0.6), 0);
       return w <= 1.3 ? 's' : w <= 2 ? 'm' : 'l';
     };
-    const fullName = (sec) => `${sec.fullLabel} (${fmtMMSS(sec.start)}–${fmtMMSS(sec.end)}${sec.bars ? `｜Bars ${sec.bars}` : ''})${sec.harmonicTag ? ` — ${sec.harmonicTag}` : ''}`;
     $('song-blocks-row').innerHTML = SYNC.structure
       .map((sec, idx) => `
           <button type="button" class="sec-block sec-type-${sec.type} sec-fit-${fit(sec.label)}" id="sblk-${idx}" data-seek="${sec.start}"
-            style="width:${(((sec.end - sec.start) / dur) * 100).toFixed(3)}%;" title="${esc(fullName(sec))}" aria-label="${esc(sec.fullLabel)}">
+            style="width:${(((sec.end - sec.start) / dur) * 100).toFixed(3)}%;" aria-label="${esc(sec.fullLabel)}">
             <span class="sec-block-name">${sec.label}</span>
             <span class="sec-block-time">${fmtMMSS(sec.start)}</span>
           </button>`)
       .join('');
     $('section-strip').innerHTML = SYNC.structure
-      .map((sec) => `<button type="button" class="milestone-btn" data-seek="${sec.start}" title="${esc(fullName(sec))}">${sec.label} ${fmtMMSS(sec.start)}</button>`)
+      .map((sec) => `<button type="button" class="milestone-btn" data-seek="${sec.start}">${sec.label} ${fmtMMSS(sec.start)}</button>`)
       .join('');
     $('milestone-strip').innerHTML = '<span class="milestone-label">重點時間</span>' + (SYNC.milestones || [])
-      .map((m) => `<button type="button" class="milestone-btn" data-seek="${m.time}" title="${esc(m.desc)}">✦ ${m.label}</button>`)
+      .map((m) => `<button type="button" class="milestone-btn" data-seek="${m.time}" data-desc="${esc(m.desc)}">✦ ${m.label}</button>`)
       .join('');
     $('milestone-strip').hidden = !SYNC.milestones;
+    $('milestone-note').hidden = true;
   }
 
   function renderChordRibbon() {
     $('chord-ribbon').innerHTML = SYNC.chords
       .map((c, idx) => `
-      <button type="button" class="chord-pill" id="cpill-${idx}" data-seek="${c.start}" title="Bar ${c.bar} (${fmtTime(c.start)}) ${c.degree || ''}">
-        <span style="opacity:0.7;font-size:0.66rem;">B${c.bar}</span> ${c.chord}
+      <button type="button" class="chord-pill" id="cpill-${idx}" data-seek="${c.start}">
+        <span class="chord-pill-bar">B${c.bar}</span> ${c.chord}
       </button>`)
       .join('');
   }
@@ -1369,6 +1375,10 @@
     $(id).addEventListener('click', (e) => {
       const el = e.target.closest('[data-seek]');
       if (!el || e.target.closest('a')) return;
+      if (el.dataset.desc) {
+        $('milestone-note').hidden = false;
+        $('milestone-note').textContent = `${el.textContent}：${el.dataset.desc}`;
+      }
       userManualScrollUntil = 0;
       seekMvTo(parseFloat(el.dataset.seek));
     });
@@ -1534,7 +1544,7 @@
       last.sec = s;
       const sec = SYNC.structure[s];
       document.querySelectorAll('.sec-block').forEach((el, i) => el.classList.toggle('active', i === s));
-      $('map-active-pill').textContent = sec.bars ? `${sec.fullLabel}（Bars ${sec.bars}）` : sec.fullLabel;
+      $('map-active-pill').textContent = `${sec.fullLabel} ${fmtMMSS(sec.start)}–${fmtMMSS(sec.end)}${sec.bars ? `（Bars ${sec.bars}）` : ''}`;
       $('map-harmonic-highlight').textContent = sec.harmonicTag ? `🎹 ${sec.harmonicTag}` : '';
     }
   }

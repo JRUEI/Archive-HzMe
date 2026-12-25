@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=20261224q" />
+  <link rel="stylesheet" href="css/style.css?v=20261225a" />
 </head>
 <body>
   <a class="skip-link" href="#main" onclick="document.getElementById('main').focus();return false;">跳到主要內容</a>
@@ -240,11 +240,12 @@
                 <span class="inline-row" id="mv-badges"></span>
               </div>
               <div class="inline-row">
-                <button class="btn btn-sm" id="btn-demo-timer" title="不播影片，也能讓歌詞依時間前進">▶ 不播影片，模擬時間軸</button>
-                <span class="inline-row" style="flex-wrap: nowrap;"><button class="btn btn-sm" id="btn-offset-minus" title="歌詞比歌聲快時按這個" aria-label="歌詞延後 0.2 秒">-0.2s</button>
+                <button class="btn btn-sm" id="btn-demo-timer">▶ 不播影片，模擬時間軸</button>
+                <span class="inline-row" style="flex-wrap: nowrap;"><button class="btn btn-sm" id="btn-offset-minus" aria-label="歌詞延後 0.2 秒">-0.2s</button>
                 <span class="offset-label" id="offset-label">校正 0.0s</span>
-                <button class="btn btn-sm" id="btn-offset-plus" title="歌詞比歌聲慢時按這個" aria-label="歌詞提前 0.2 秒">+0.2s</button></span>
+                <button class="btn btn-sm" id="btn-offset-plus" aria-label="歌詞提前 0.2 秒">+0.2s</button></span>
               </div>
+              <p class="controls-note">模擬時間軸：不播影片，也能讓歌詞依時間前進。歌詞比歌聲快按 -0.2s，比歌聲慢按 +0.2s。</p>
             </div>
 
             <div class="mv-info" id="mv-info"></div>
@@ -255,7 +256,7 @@
           <div class="chord-hud-card" data-sync="chords" hidden>
             <div class="hud-top-bar">
               <span id="hud-section-label"></span>
-              <div class="bpm-beats" title="節拍燈依 ChordTube 的速度與拍點推算">
+              <div class="bpm-beats">
                 <span id="hud-bpm"></span>
                 <span class="beat-led" id="led-0"></span>
                 <span class="beat-led" id="led-1"></span>
@@ -279,7 +280,7 @@
         <div class="kinetic-lyrics-shell" data-sync="lyrics" hidden>
           <div class="kinetic-toolbar">
             <div>
-              <strong style="font-size: 0.96rem; color: #ffffff;">✨ 同步歌詞</strong>
+              <strong class="kinetic-title">✨ 同步歌詞</strong>
               <span class="kinetic-sub-pill" id="kinetic-sec-badge"></span>
             </div>
             <div class="inline-row">
@@ -311,7 +312,7 @@
           </div>
           <span class="map-harmonic" id="map-harmonic-highlight"></span>
         </div>
-        <div class="song-map-viewport" id="song-map-viewport" title="點任意位置可跳到該時間">
+        <div class="song-map-viewport" id="song-map-viewport">
           <div class="song-map-inner">
             <div class="song-blocks-row" id="song-blocks-row"></div>
             <div class="song-playhead" id="song-playhead" style="left: 0%;">
@@ -319,8 +320,10 @@
             </div>
           </div>
         </div>
+        <p class="map-note">點圖上任意位置可跳到該時間。</p>
         <div class="milestone-strip" id="section-strip" aria-label="段落"></div>
         <div class="milestone-strip" id="milestone-strip" aria-label="重點時間"></div>
+        <p class="map-note" id="milestone-note" role="status" hidden></p>
       </div>
 
       <div class="glass-card theory-summary-card" data-sync="analyses" hidden>
@@ -347,9 +350,9 @@
       <div class="short-modal-foot">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
           <span class="badge badge-blue" id="modal-short-tag">單獨個拍</span>
-          <span style="font-size: 0.76rem; color: var(--text-sub);" id="modal-short-views"></span>
+          <span class="short-modal-views" id="modal-short-views"></span>
         </div>
-        <div style="font-size: 0.88rem; font-weight: 800;" id="modal-short-title"></div>
+        <div class="short-modal-title" id="modal-short-title"></div>
         <div class="short-modal-nav">
           <div style="display: flex; gap: 0.4rem;">
             <button class="btn btn-sm" id="modal-prev-btn">← 上一支</button>
@@ -375,7 +378,7 @@
     </p>
   </footer>
 
-  <script src="js/data.js?v=20261224q"></script>
-  <script src="js/app.js?v=20261224q"></script>
+  <script src="js/data.js?v=20261225a"></script>
+  <script src="js/app.js?v=20261225a"></script>
 </body>
 </html>
