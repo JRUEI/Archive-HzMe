@@ -231,6 +231,7 @@
     if (pushHash && window.location.hash !== hash) history.pushState(null, '', hash);
     updateDocTitle();
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (route === 'mv') revealVideoBtn('instant');
   }
 
   document.addEventListener('click', (e) => {
@@ -1189,6 +1190,25 @@
       .join('');
   }
 
+  // 手機的選片區是橫向一排：把目前這支捲到中間。只捲這一排，不用 scrollIntoView，免得整頁跟著動
+  function revealVideoBtn(behavior, btn = document.querySelector('.video-btn.active')) {
+    const row = $('video-picker');
+    if (btn && row.scrollWidth > row.clientWidth) {
+      const b = btn.getBoundingClientRect();
+      const r = row.getBoundingClientRect();
+      row.scrollTo({ left: row.scrollLeft + b.left - r.left - (r.width - b.width) / 2, behavior });
+    }
+    markRowEnd();
+  }
+  function markRowEnd() {
+    const row = $('video-picker');
+    row.classList.toggle('is-end', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4);
+  }
+  $('video-picker').addEventListener('scroll', markRowEnd, { passive: true });
+  $('video-picker').addEventListener('focusin', (e) => {
+    if (e.target.matches('.video-btn:focus-visible')) revealVideoBtn('instant', e.target); // 鍵盤走到的那支也要整顆看得到
+  });
+
   function renderVideoInfo() {
     const v = currentVideo;
     const song = songOf(v);
@@ -1238,6 +1258,7 @@
       if (playerMode === 'idle') renderPoster();
       else loadCurrentInPlayer();
     }
+    revealVideoBtn(SMOOTH);
     renderVideoInfo();
     renderSyncPanels();
     if (updateHash && window.location.hash !== mvHash()) history.replaceState(null, '', mvHash());
@@ -1736,6 +1757,9 @@
   renderSuiProfile();
   renderShortsGrid();
   renderVideoPicker();
+  // 字型載入、換頁顯示、轉向都會改變這一排的寬度，變了就重新對準
+  const rowSize = new ResizeObserver(() => revealVideoBtn('instant'));
+  document.querySelectorAll('.video-group').forEach((el) => rowSize.observe(el));
   renderPoster();
   selectVideo(currentVideo.id, { updateHash: false });
   glue(document.body); // 寫在 index.html 的固定文字

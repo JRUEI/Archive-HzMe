@@ -2351,9 +2351,19 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .sui-sns-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-03); }
   .sns-card { padding: var(--space-04); }
 
-  .video-picker { padding: var(--space-05); }
-  .video-group + .video-group .video-group-list { grid-template-columns: repeat(2, auto); } /* 依文字分寬度，片長才不會掉到下一行 */
-  .video-btn { padding-left: 10px; padding-right: 10px; }
+  #mv-title { font-size: var(--fs-sub); } /* 歌名加影片類型較長，375 寬也要放得進一行 */
+  #mv-desc { min-height: 3.3em; } /* 固定留兩行，換影片時下面的選片區才不會上下跳 */
+  /* 選片排成一排，左右滑動；選到的那支由 app.js 的 revealVideoBtn() 捲到看得見的位置 */
+  .video-picker { display: flex; gap: var(--space-05); padding: var(--space-04) var(--space-05); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding: 0 var(--space-08) 0 var(--space-05); scrollbar-width: none; }
+  .video-picker::-webkit-scrollbar { display: none; }
+  .video-group { flex: none; }
+  .video-group-head { position: sticky; left: var(--space-05); width: max-content; } /* 往右滑時標題留在左邊，看得出這幾支屬於哪一組 */
+  .video-group-head span { display: none; }
+  .video-group-list, .video-group + .video-group .video-group-list { display: flex; }
+  .video-btn { flex: none; padding-left: var(--space-04); padding-right: var(--space-04); }
+  /* 右緣淡出：表示後面還有；滑到底就拿掉 */
+  .video-picker::after { content: ''; position: sticky; right: calc(-1 * var(--space-05)); flex: none; width: var(--space-08); margin: calc(-1 * var(--space-04)) calc(-1 * var(--space-05)) calc(-1 * var(--space-04)) calc(-1 * var(--space-08)); background: linear-gradient(90deg, rgba(238, 247, 253, 0), #eef7fd 85%); pointer-events: none; }
+  .video-picker.is-end::after { visibility: hidden; }
   .mv-studio-grid { gap: var(--space-04); }
   .kinetic-lyrics-shell { height: 430px; } /* 和影片同時放進一個畫面 */
   .sync-source-note { padding: var(--space-03) var(--space-05); font-size: var(--fs-note); }
@@ -2391,9 +2401,6 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
 @media (max-width: 379px) {
   .brand-wordmark { display: none; }
   .short-play-pill, .short-cat-tag { padding-left: 6px; padding-right: 6px; font-size: var(--fs-note); }
-  .video-picker { padding-left: var(--space-04); padding-right: var(--space-04); }
-  .video-group-list { gap: var(--space-02); }
-  .video-btn { padding-left: var(--space-03); padding-right: var(--space-03); }
 }
 @media (max-width: 345px) {
   .nav-btn { padding-left: 6px; padding-right: 6px; font-size: var(--fs-note); }
