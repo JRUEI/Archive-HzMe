@@ -337,7 +337,7 @@
     const m = ev.dateLabel.match(/^([\d.–]+)\s*(\(.+\))?$/);
     const day = ev.isOnlineSales ? 'ONLINE' : ev.day;
     if (!m) return `<span class="tt-date-main is-text">${ev.dateLabel}</span><span class="tt-date-day">${day}</span>`;
-    return `<span class="tt-date-main ${m[1].length > 5 ? 'is-long' : ''}">${m[1]}</span><span class="tt-date-day">${m[2] ? `${m[2]} ` : ''}${day}</span>`;
+    return `<span class="tt-date-main ${m[1].length > 5 ? 'is-long' : ''}">${m[1]}</span><span class="tt-date-day">${m[2] || ''} <span class="en">${day}</span></span>`;
   }
 
   // 「剩 5 天｜12/29 15:00 截止」拆成兩行：先看剩幾天，再看確切時間
@@ -561,7 +561,6 @@
     const { start: startStr, days: totalDays } = ganttRange();
     const days = buildGanttDays(startStr, totalDays);
     const todayIdx = diffDays(startStr, todayStr());
-    const todayLeftPct = ((todayIdx + 0.5) / totalDays) * 100;
     const cellMin = isFull ? 30 : 42;
     // 左右兩欄的寬度由 CSS 決定（手機版沒有左右欄，日期格也較窄）
     table.style.setProperty('--days', totalDays);
@@ -609,7 +608,6 @@
             </div>
             <div class="gantt-track" style="grid-template-columns: ${gridTemplate};">
               ${bgCells}
-              ${todayIdx >= 0 && todayIdx < totalDays ? `<div class="gantt-today-line" style="left:${todayLeftPct.toFixed(2)}%;"></div>` : ''}
               ${bars.html}
             </div>
             <div class="gantt-deadline-col ${st.urgent ? 'is-urgent' : ''}"><span>${stateHtml(st.text)}</span></div>
@@ -1339,7 +1337,7 @@
     // 色塊寬度等於時間比例；太窄放不下名稱時由 CSS 整個收起（見 .sec-fit-*），點了會在上方顯示完整名稱、時間與和聲（窄螢幕另有段落按鈕）
     const fit = (label) => {
       const w = [...label].reduce((n, ch) => n + (ch.charCodeAt(0) > 255 ? 1 : 0.6), 0);
-      return w <= 1.3 ? 's' : w <= 2 ? 'm' : 'l';
+      return w <= 1.3 ? 's' : w <= 2 ? 'm' : w <= 4.5 ? 'l' : 'x';
     };
     $('song-blocks-row').innerHTML = SYNC.structure
       .map((sec, idx) => `
@@ -1386,16 +1384,22 @@
   }
 
   function renderAnalysisCards() {
+    // 導讀屬於曲式圖的哪一段：色條同色，換段才空開
+    const secOf = (item) => (SYNC.structure || []).find((s) => item.start >= s.start && item.start < s.end);
     $('analysis-cards-grid').innerHTML = SYNC.analyses
-      .map((item, idx) => `
-          <article class="analysis-card" id="acard-${idx}" data-seek="${item.start}" role="button" tabindex="0">
-            <div class="lyric-meta-top" style="margin-bottom: 0.1rem;">
-              <span class="lyric-time">${fmtMMSS(item.start)} ｜ ${item.section}</span>
-              <span class="badge badge-blue">跳到這段</span>
+      .map((item, idx) => {
+        const sec = secOf(item);
+        const isStart = idx === 0 || secOf(SYNC.analyses[idx - 1]) !== sec;
+        return `
+          <article class="analysis-card ${sec ? `sec-type-${sec.type}` : ''} ${isStart ? 'is-section-start' : ''}" id="acard-${idx}" data-seek="${item.start}" role="button" tabindex="0">
+            <div class="lyric-meta-top">
+              <span class="lyric-time"><b>${fmtMMSS(item.start)}</b>${item.section}</span>
+              <span class="badge">跳到這段</span>
             </div>
             <div class="analysis-card-quote" lang="ja">${item.jp.split('\n').slice(0, 2).join(' / ')}</div>
             <div class="analysis-card-body">${item.analysis}</div>
-          </article>`)
+          </article>`;
+      })
       .join('');
   }
 
