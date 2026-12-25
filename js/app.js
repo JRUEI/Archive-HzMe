@@ -254,19 +254,7 @@
   syncHeaderHeight();
   new ResizeObserver(syncHeaderHeight).observe(siteHeader);
 
-  // 首頁最上方的三個候選版本：?hero=1|2|3，沒帶參數用推薦的；選定後連同 hero.css 另外兩段一起刪
-  const HERO_DEFAULT = '3';
-  const heroAsked = new URLSearchParams(window.location.search).get('hero');
-  const hero = ['1', '2', '3'].includes(heroAsked) ? heroAsked : HERO_DEFAULT;
-  $('towel').dataset.hero = hero;
-  if (hero === '2') {
-    $('hero-photo').src = 'https://i.ytimg.com/vi/e1RqGCEIx2Y/oar2.jpg'; // Shorts「アー写撮影」，背景本來就是水色
-    $('hero-photo').parentElement.hidden = false;
-  }
-  if (hero === '3') document.querySelector('.towel-side').append(document.querySelector('.towel-mark')); // 07 和翠印在票上
-
   $('brand-avatar').src = DATA.group.avatar;
-  $('hero-concept').innerHTML = `<strong lang="ja">${DATA.group.concept.split(/(?<=、)/).map((s) => `<span class="phrase">${s}</span>`).join('')}</strong>${DATA.group.conceptZh}`;
   $('data-updated').textContent = DATA.updatedAt;
 
   // =========================================================
@@ -375,6 +363,7 @@
   // =========================================================
   // 3. SCHEDULE HUB: SPOTLIGHT + SWIMLANE GANTT + LIST
   // =========================================================
+  const TICKET_PHOTO = 'e1RqGCEIx2Y/oardefault'; // 《アーティスト写真撮影》這支影片裡睜眼的影格
   function renderSpotlight() {
     const all = sortedEvents(DATA.events);
     const live = all.filter(({ ev, st }) => !ev.isOnlineSales && !ev.weekly && st.phase !== 'ended');
@@ -396,12 +385,15 @@
       ...sales.map(({ ev, st }) => row(ev.lane, st.text.split('｜')[0], ev.shortName))
     ];
     const main = todays[0] || next;
+    const status = todays.length ? '今天有 HzMe 的現場活動' : doneToday ? '今天的現場活動已結束' : next ? '今天沒有現場活動' : '目前沒有已公布的後續場次';
     $('today-spotlight').innerHTML = `
       <div class="spotlight-tag-row">
+        <svg class="glyph ticket-num" role="img" aria-label="成員號碼 07"><use href="#g-07-line" /></svg>
+        <span class="ticket-photo"><img src="https://i.ytimg.com/vi/${TICKET_PHOTO}.jpg" alt="三浦翠" width="1080" height="1920" /></span>
         <span class="ticket-day">TODAY ${mmdd(today, '.')}（${WEEKDAYS[new Date(ymdUTC(today)).getUTCDay()]}）<small>日本時間</small></span>
-        <span class="spotlight-title">${todays.length ? '今天有 HzMe 的現場活動' : doneToday ? '今天的現場活動已結束' : next ? '今天沒有現場活動' : '目前沒有已公布的後續場次'}</span>
+        ${rows.length ? `<span class="spotlight-title">${status}</span>` : ''}
       </div>
-      <div class="spotlight-slots">${rows.join('')}</div>
+      <div class="spotlight-slots">${rows.join('') || `<p class="slot-empty">${status}</p>`}</div>
       <div class="spotlight-foot">
         ${main ? `<button class="btn btn-sm btn-primary" data-jump-id="${main.ev.id}">看${todays.length ? '今日' : '下一場'}詳情 ↓</button>` : ''}
         ${sales.map(({ ev }) => `<a class="btn btn-sm btn-online" href="${ev.url}" target="_blank" rel="noopener">${ev.urlLabel} ↗</a>`).join('')}
@@ -954,11 +946,14 @@
     });
   }
 
+  // 預設封面（oar2）剛好閉眼的影片，改用同一支影片裡睜眼的影格
+  const COVER_FRAME = { ruqBdY3OQYQ: 'oar3', e1RqGCEIx2Y: 'oardefault' };
+
   function shortCardHtml(item, index) {
     return `
       <button type="button" class="short-card" data-short-idx="${index}" aria-label="播放：${esc(item.title)}">
         <span class="short-thumb-wrap">
-          <img src="https://i.ytimg.com/vi/${item.id}/oar2.jpg" data-vid="${item.id}" data-step="0" alt="" loading="lazy" decoding="async" width="270" height="480" />
+          <img src="https://i.ytimg.com/vi/${item.id}/${COVER_FRAME[item.id] || 'oar2'}.jpg" data-vid="${item.id}" data-step="0" alt="" loading="lazy" decoding="async" width="270" height="480" />
           <span class="short-cat-tag">${item.sub}</span>
           <span class="short-play-pill"><span>站內播放</span>${item.views ? `<span>觀看 ${item.views}</span>` : ''}</span>
         </span>
