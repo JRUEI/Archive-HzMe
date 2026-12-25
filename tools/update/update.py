@@ -304,11 +304,11 @@ def src_x(handle):
     tool = next((p for p in paths if p.exists()), None)
     if not tool:
         raise ValueError('找不到 fxtwitter skill 的腳本')
-    end = time.time() + 35  # 這個公開服務一陣子沒人查時，前 30 秒常回 404／500，之後才正常
+    end = time.time() + 35  # 這個公開服務一陣子沒人查時，前 30 秒常回 404／500，之後才正常；則數要固定，換了又會重來
     posts, err = None, ''
     while not posts and time.time() < end:
         try:
-            r = subprocess.run([sys.executable, str(tool), 'posts', handle, '--count', '20' if err else '40', '--json'], capture_output=True, text=True, timeout=25)
+            r = subprocess.run([sys.executable, str(tool), 'posts', handle, '--count', '40', '--json'], capture_output=True, text=True, timeout=25)
             posts, err = (json.loads(r.stdout)['results'], '') if r.returncode == 0 else (None, r.stderr or '沒有回應')
         except subprocess.TimeoutExpired:
             err = '逾時'

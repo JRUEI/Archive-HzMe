@@ -36,7 +36,7 @@ python3 tools/update/update.py fetch
 python3 tools/update/update.py compare
 ```
 
-`fetch` 約 40–90 秒，讀不到的會自動補讀一次，還是不行就列出來，其他照常。如果有一半以上讀不到，多半是網路問題：等 2 分鐘再跑一次 `fetch`，只重試這一次。
+`fetch` 通常約 1 分鐘，最慢 3 分鐘（執行工具有時限的話請設 4 分鐘），讀不到的會自動補讀一次，還是不行就列出來，其他照常。如果有一半以上讀不到，多半是網路問題：等 2 分鐘再跑一次 `fetch`，只重試這一次。
 
 `compare` 會印出報告 `report.md` 的位置。**0 項就直接跳到步驟 6。**
 
