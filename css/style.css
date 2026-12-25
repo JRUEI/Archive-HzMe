@@ -2357,7 +2357,7 @@ button.sec-block { appearance: none; font-family: inherit; cursor: pointer; min-
   .video-picker { display: flex; gap: var(--space-05); padding: var(--space-04) var(--space-05); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding: 0 var(--space-08) 0 var(--space-05); scrollbar-width: none; }
   .video-picker::-webkit-scrollbar { display: none; }
   .video-group { flex: none; }
-  .video-group-head { position: sticky; left: var(--space-05); width: max-content; } /* 往右滑時標題留在左邊，看得出這幾支屬於哪一組 */
+  .video-group-head { position: sticky; left: 0; width: max-content; } /* 往右滑時標題留在左邊，看得出這幾支屬於哪一組 */
   .video-group-head span { display: none; }
   .video-group-list, .video-group + .video-group .video-group-list { display: flex; }
   .video-btn { flex: none; padding-left: var(--space-04); padding-right: var(--space-04); }
