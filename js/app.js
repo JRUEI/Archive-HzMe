@@ -254,6 +254,17 @@
   syncHeaderHeight();
   new ResizeObserver(syncHeaderHeight).observe(siteHeader);
 
+  // 首頁最上方的三個候選版本：?hero=1|2|3，沒帶參數用推薦的；選定後連同 hero.css 另外兩段一起刪
+  const HERO_DEFAULT = '3';
+  const heroAsked = new URLSearchParams(window.location.search).get('hero');
+  const hero = ['1', '2', '3'].includes(heroAsked) ? heroAsked : HERO_DEFAULT;
+  $('towel').dataset.hero = hero;
+  if (hero === '2') {
+    $('hero-photo').src = 'https://i.ytimg.com/vi/e1RqGCEIx2Y/oar2.jpg'; // Shorts「アー写撮影」，背景本來就是水色
+    $('hero-photo').parentElement.hidden = false;
+  }
+  if (hero === '3') document.querySelector('.towel-side').append(document.querySelector('.towel-mark')); // 07 和翠印在票上
+
   $('brand-avatar').src = DATA.group.avatar;
   $('hero-concept').innerHTML = `<strong lang="ja">${DATA.group.concept.split(/(?<=、)/).map((s) => `<span class="phrase">${s}</span>`).join('')}</strong>${DATA.group.conceptZh}`;
   $('data-updated').textContent = DATA.updatedAt;
