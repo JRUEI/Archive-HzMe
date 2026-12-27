@@ -1,5 +1,5 @@
 window.HZME_DATA = {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "group": {
     "name": "HzMe",
     "kana": "ヘルツミー",
@@ -124,8 +124,8 @@ window.HZME_DATA = {
           "id": "Le1mMx20vDQ",
           "idx": 8,
           "title": "『First Hertz』三浦翠ver. \"0.1秒の反逆\" #HzMe #ヘルツミー #FirstHertz #三浦翠 #アイドル",
-          "views": "2273次",
-          "viewNum": 2273,
+          "views": "2281次",
+          "viewNum": 2281,
           "sub": "個人直拍・First Hertz",
           "desc": "《First Hertz》「0.1秒の反逆」三浦翠個人特寫版本"
         },
@@ -133,8 +133,8 @@ window.HZME_DATA = {
           "id": "ruqBdY3OQYQ",
           "idx": 22,
           "title": "三浦翠/8月32日 #shorts",
-          "views": "1364次",
-          "viewNum": 1364,
+          "views": "1365次",
+          "viewNum": 1365,
           "sub": "個人直拍・8月32日",
           "desc": "《8月32日》三浦翠個人視覺與演唱切段"
         },
@@ -160,8 +160,8 @@ window.HZME_DATA = {
           "id": "HDy-VholbWw",
           "idx": 53,
           "title": "『ノノノイズ』三浦翠ver. \"変換してハートビート⌁⌁\" #HzMe #ヘルツミー #ノノノイズ #三浦翠は#アイドル",
-          "views": "2130次",
-          "viewNum": 2130,
+          "views": "2133次",
+          "viewNum": 2133,
           "sub": "個人直拍・ノノノイズ",
           "desc": "《ノノノイズ》「変換してハートビート⌁⌁」三浦翠個人 ver."
         },
@@ -189,15 +189,15 @@ window.HZME_DATA = {
           "id": "db5wlWOU-Xg",
           "idx": -1,
           "title": "誰が通ったか当てれるよね？？ #shorts",
-          "views": "1912次",
-          "viewNum": 1912,
+          "views": "2264次",
+          "viewNum": 2264,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "dZOT1-imzv4",
           "title": "言われた人数起立させて！ #shorts",
-          "views": "6036次",
-          "viewNum": 6036,
+          "views": "6225次",
+          "viewNum": 6225,
           "sub": "團體綜藝・遊戲企劃",
           "idx": 1
         },
@@ -205,16 +205,16 @@ window.HZME_DATA = {
           "id": "0x_FMNxd1Qc",
           "idx": 6,
           "title": "5球中なん回スマッシュ決められるか！ #shorts",
-          "views": "3666次",
-          "viewNum": 3666,
+          "views": "3697次",
+          "viewNum": 3697,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "59leDGrDJL8",
           "idx": 9,
           "title": "これなんのお菓子の音かわかる？#shorts",
-          "views": "9535次",
-          "viewNum": 9535,
+          "views": "9566次",
+          "viewNum": 9566,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -229,32 +229,32 @@ window.HZME_DATA = {
           "id": "kun52HVt33U",
           "idx": 12,
           "title": "車内をライブ会場にしてくれるアイドル！！ #shorts",
-          "views": "5364次",
-          "viewNum": 5364,
+          "views": "5369次",
+          "viewNum": 5369,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "tAqdr9kxxYs",
           "idx": 13,
           "title": "卓球でお菓子倒せたらGET！！#shorts",
-          "views": "3510次",
-          "viewNum": 3510,
+          "views": "3515次",
+          "viewNum": 3515,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "EnHYGe_y810",
           "idx": 14,
           "title": "ハンドルを握ると男前になるアイドル🚗³₃ #shorts",
-          "views": "2676次",
-          "viewNum": 2676,
+          "views": "2683次",
+          "viewNum": 2683,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "EU3DtXr8Y8E",
           "idx": 15,
           "title": "罰ゲームありの黒ひげ危機一発！！ #shorts",
-          "views": "2988次",
-          "viewNum": 2988,
+          "views": "2992次",
+          "viewNum": 2992,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -269,8 +269,8 @@ window.HZME_DATA = {
           "id": "KwBY9W1uYkg",
           "idx": 18,
           "title": "誰のダンスか当てれる？？ #shorts",
-          "views": "4048次",
-          "viewNum": 4048,
+          "views": "4054次",
+          "viewNum": 4054,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -285,8 +285,8 @@ window.HZME_DATA = {
           "id": "rRB9kT-lHrg",
           "idx": 25,
           "title": "みんなで神経衰弱したよ〜！ #shorts",
-          "views": "6785次",
-          "viewNum": 6785,
+          "views": "6790次",
+          "viewNum": 6790,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -309,8 +309,8 @@ window.HZME_DATA = {
           "id": "_To8v02HNew",
           "idx": 32,
           "title": "高すぎる棒キャッチが難しい！ #shorts",
-          "views": "3630次",
-          "viewNum": 3630,
+          "views": "3633次",
+          "viewNum": 3633,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -333,8 +333,8 @@ window.HZME_DATA = {
           "id": "2IiNTuWHw7g",
           "idx": 39,
           "title": "みんなでナルシストしりとり！ｗｗ #shorts",
-          "views": "6062次",
-          "viewNum": 6062,
+          "views": "6067次",
+          "viewNum": 6067,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -373,8 +373,8 @@ window.HZME_DATA = {
           "id": "noPeRxj4WRg",
           "idx": 58,
           "title": "マーブルチョコの数が近い方が勝ち！ #shorts",
-          "views": "1.2萬次",
-          "viewNum": 12000,
+          "views": "1.3萬次",
+          "viewNum": 13000,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -525,8 +525,8 @@ window.HZME_DATA = {
           "id": "asdV1dtz3gI",
           "idx": 106,
           "title": "前から言おうと思ってたんだけど・・・#shorts",
-          "views": "3077次",
-          "viewNum": 3077,
+          "views": "3078次",
+          "viewNum": 3078,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -645,8 +645,8 @@ window.HZME_DATA = {
           "id": "CtrYkcc3jfc",
           "idx": 122,
           "title": "水槽のコップにコインを入れよう！#shorts",
-          "views": "8849次",
-          "viewNum": 8849,
+          "views": "8850次",
+          "viewNum": 8850,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -677,24 +677,24 @@ window.HZME_DATA = {
           "id": "JYjPc2hcorI",
           "idx": 130,
           "title": "折れてる棒選んだら脱落！#shorts",
-          "views": "5381次",
-          "viewNum": 5381,
+          "views": "5382次",
+          "viewNum": 5382,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "PY10l9Kpyjc",
           "idx": 131,
           "title": "ポーズ一致したら巨大ガムをプレゼント！ #shorts",
-          "views": "8578次",
-          "viewNum": 8578,
+          "views": "8579次",
+          "viewNum": 8579,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
           "id": "iZc5oHBbuwM",
           "idx": 132,
           "title": "マスクの中、笑ってる？笑ってない？ #shorts",
-          "views": "7281次",
-          "viewNum": 7281,
+          "views": "7282次",
+          "viewNum": 7282,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -765,8 +765,8 @@ window.HZME_DATA = {
           "id": "plQ1UDHhw5Y",
           "idx": 146,
           "title": "入ったら即行動です！#shorts",
-          "views": "4311次",
-          "viewNum": 4311,
+          "views": "4312次",
+          "viewNum": 4312,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -829,8 +829,8 @@ window.HZME_DATA = {
           "id": "YGMjVuzZWw0",
           "idx": 161,
           "title": "引いたカードを即行動！#shorts",
-          "views": "6464次",
-          "viewNum": 6464,
+          "views": "6467次",
+          "viewNum": 6467,
           "sub": "團體綜藝・遊戲企劃"
         },
         {
@@ -845,34 +845,42 @@ window.HZME_DATA = {
           "id": "ubCCTDZU2w4",
           "idx": 169,
           "title": "0～100%でFirst hertz #hzme #ヘルツミー",
-          "views": "8080次",
-          "viewNum": 8080,
+          "views": "8081次",
+          "viewNum": 8081,
           "sub": "團體綜藝・遊戲企劃"
         }
       ],
       "unitBehind": [
         {
+          "id": "HV3qPTAJncc",
+          "idx": -3,
+          "title": "先輩アイドルの食レポが見たい後輩🍴 #shorts",
+          "views": "1066次",
+          "viewNum": 1066,
+          "sub": "團體日常・幕後花絮"
+        },
+        {
           "id": "KaHfghyjH44",
           "idx": -2,
           "title": "福岡で一句読んでみたアイドル #shorts",
-          "views": "1332次",
-          "viewNum": 1332,
+          "views": "4452次",
+          "viewNum": 4452,
           "sub": "團體日常・幕後花絮"
         },
         {
           "id": "Cy3JoTV2cqI",
           "idx": 0,
           "title": "福岡弁の告白が可愛すぎる😭 #shorts",
-          "views": "1014次",
-          "viewNum": 1014,
+          "views": "1124次",
+          "viewNum": 1124,
           "sub": "團體日常・幕後花絮"
         },
         {
           "id": "wDHDLGek5CA",
           "idx": 17,
           "title": "『いつかを追い越して』Recording Behind ✧˖° #HzMe #ヘルツミー",
-          "views": "1765次",
-          "viewNum": 1765,
+          "views": "1767次",
+          "viewNum": 1767,
           "sub": "團體日常・幕後花絮"
         },
         {
@@ -887,8 +895,8 @@ window.HZME_DATA = {
           "id": "tR42MfjVVKk",
           "idx": 83,
           "title": "『クロフェス2026 7年目 ラッキー7アイドルフィーバーだしん！』に出演させていただきました⟡.·*HzMeのライブは楽しんでいただけましたか？ˊ˗ #HzMe #ヘルツミー #クロフェス2026",
-          "views": "2862次",
-          "viewNum": 2862,
+          "views": "2864次",
+          "viewNum": 2864,
           "sub": "團體日常・幕後花絮"
         },
         {
@@ -927,16 +935,16 @@ window.HZME_DATA = {
           "id": "Ulo7WwOVJaU",
           "idx": 133,
           "title": "2026年7月30日",
-          "views": "2076次",
-          "viewNum": 2076,
+          "views": "2077次",
+          "viewNum": 2077,
           "sub": "團體日常・幕後花絮"
         },
         {
           "id": "LJl4s1eBDus",
           "idx": 144,
           "title": "セーラー服でアイニー踊ってみた꙳⟡ #hzme #ヘルツミー",
-          "views": "4318次",
-          "viewNum": 4318,
+          "views": "4324次",
+          "viewNum": 4324,
           "sub": "團體日常・幕後花絮"
         },
         {
@@ -967,8 +975,8 @@ window.HZME_DATA = {
           "id": "-chiE-ZQQic",
           "idx": 151,
           "title": "『アイニー』配信スタート✦.˚たくさん聴いて、たくさん踊ってください  #hzme #ヘルツミー",
-          "views": "7895次",
-          "viewNum": 7895,
+          "views": "7896次",
+          "viewNum": 7896,
           "sub": "團體日常・幕後花絮"
         },
         {
@@ -999,8 +1007,8 @@ window.HZME_DATA = {
           "id": "D_TAvKe1MMo",
           "idx": 160,
           "title": "なぎりんすいでFirst Hertz #hzme #ヘルツミー #アイドル",
-          "views": "3902次",
-          "viewNum": 3902,
+          "views": "3905次",
+          "viewNum": 3905,
           "sub": "三人小組（渚紗・凛・翠）"
         },
         {
@@ -1015,8 +1023,8 @@ window.HZME_DATA = {
           "id": "ejd6GUjGkIM",
           "idx": 165,
           "title": "さがみ湖でFirst hertzˊ˗ #hzme #ヘルツミー",
-          "views": "5742次",
-          "viewNum": 5742,
+          "views": "5744次",
+          "viewNum": 5744,
           "sub": "團體日常・幕後花絮"
         },
         {
@@ -1041,16 +1049,16 @@ window.HZME_DATA = {
           "id": "pt9V7IXevWM",
           "idx": 10,
           "title": "\"ねぇ一言でいいから言葉が欲しい\" ✦ 行方不明 Live Video ✦@『HzMe FREE LIVE』in Nagoya #HzMe #ヘルツミー #行方不明",
-          "views": "2474次",
-          "viewNum": 2474,
+          "views": "2502次",
+          "viewNum": 2502,
           "sub": "團體舞台・MV切段"
         },
         {
           "id": "9D6cW0SDHS8",
           "idx": 49,
           "title": "【MV】HzMe/8月32日 #shorts",
-          "views": "1324次",
-          "viewNum": 1324,
+          "views": "1326次",
+          "viewNum": 1326,
           "sub": "團體舞台・MV切段"
         },
         {
@@ -1065,8 +1073,8 @@ window.HZME_DATA = {
           "id": "5Zjro0B8mos",
           "idx": 51,
           "title": "【MV】HzMe/8月32日 #shorts",
-          "views": "1426次",
-          "viewNum": 1426,
+          "views": "1427次",
+          "viewNum": 1427,
           "sub": "團體舞台・MV切段"
         },
         {
@@ -1105,16 +1113,16 @@ window.HZME_DATA = {
           "id": "lzAf_NkvF1w",
           "idx": 78,
           "title": "╳『行方不明』 Live Video╳#HzMe #ヘルツミー #歌詞 #アイドル",
-          "views": "1697次",
-          "viewNum": 1697,
+          "views": "1699次",
+          "viewNum": 1699,
           "sub": "團體舞台・MV切段"
         },
         {
           "id": "D7n_FEf3lvc",
           "idx": 79,
           "title": "╳『行方不明』 Live Video ╳#HzMe #ヘルツミー",
-          "views": "2236次",
-          "viewNum": 2236,
+          "views": "2237次",
+          "viewNum": 2237,
           "sub": "團體舞台・MV切段"
         },
         {
@@ -1137,40 +1145,40 @@ window.HZME_DATA = {
           "id": "qFJRS7wi8ts",
           "idx": 90,
           "title": "新曲『ノノノイズ』ライブ映像を公開*.+ﾟ#HzMe#ヘルツミー",
-          "views": "2228次",
-          "viewNum": 2228,
+          "views": "2230次",
+          "viewNum": 2230,
           "sub": "團體舞台・MV切段"
         },
         {
           "id": "mSbOeBVFaNc",
           "idx": 92,
           "title": "✦.˚『メランコリック』 Live Video ✦.˚@ SPARK2026 in YAMANAKAKO #HzMe #ヘルツミー #アイドル",
-          "views": "2559次",
-          "viewNum": 2559,
+          "views": "2563次",
+          "viewNum": 2563,
           "sub": "團體舞台・MV切段"
         },
         {
           "id": "dlfHgRBd6mI",
           "idx": 93,
           "title": "✦.˚『メランコリック』 Live Video ✦.˚@SPARK2026 in YAMANAKAKO #HzMe #ヘルツミー",
-          "views": "1535次",
-          "viewNum": 1535,
+          "views": "1536次",
+          "viewNum": 1536,
           "sub": "團體舞台・MV切段"
         },
         {
           "id": "GKs3pa0mc58",
           "idx": 94,
           "title": "✦.˚『メランコリック』 Live Video ✦.˚@SPARK2026 in YAMANAKAKO #HzMe#ヘルツミー",
-          "views": "2447次",
-          "viewNum": 2447,
+          "views": "2448次",
+          "viewNum": 2448,
           "sub": "團體舞台・MV切段"
         },
         {
           "id": "sHzbZfnhd08",
           "idx": 98,
           "title": "*.+ﾟ『8月32日』 Dance Practice ver. *.+ﾟ#HzMe #ヘルツミー",
-          "views": "1639次",
-          "viewNum": 1639,
+          "views": "1640次",
+          "viewNum": 1640,
           "sub": "團體舞台・MV切段"
         },
         {
@@ -1217,8 +1225,8 @@ window.HZME_DATA = {
           "id": "ew22GN9q-6g",
           "idx": 112,
           "title": "⟡『encore』 Live Video ⟡@HzMe定期公演『Sync』 vol.3 #HzMe #ヘルツミー",
-          "views": "3037次",
-          "viewNum": 3037,
+          "views": "3059次",
+          "viewNum": 3059,
           "sub": "團體舞台・MV切段"
         },
         {
@@ -1233,16 +1241,16 @@ window.HZME_DATA = {
           "id": "CUK_2YaMZpc",
           "idx": 135,
           "title": "2026.07.29 21:00 Music Video Release",
-          "views": "2198次",
-          "viewNum": 2198,
+          "views": "2200次",
+          "viewNum": 2200,
           "sub": "團體舞台・MV切段"
         },
         {
           "id": "kuPCmQrT0vw",
           "idx": 172,
           "title": "HzMe / 行方不明 (Live Music Video)",
-          "views": "4304次",
-          "viewNum": 4304,
+          "views": "4308次",
+          "viewNum": 4308,
           "sub": "團體舞台・MV切段"
         },
         {
@@ -1257,8 +1265,8 @@ window.HZME_DATA = {
           "id": "vSnbiiUCQ8M",
           "idx": 174,
           "title": "HzMe Debut Single『First Hertz』Music Video #hzme #ヘルツミー",
-          "views": "3922次",
-          "viewNum": 3922,
+          "views": "3923次",
+          "viewNum": 3923,
           "sub": "團體舞台・MV切段"
         },
         {
@@ -1295,7 +1303,7 @@ window.HZME_DATA = {
         }
       ]
     },
-    "shortsViewsAsOf": "2026-12-26"
+    "shortsViewsAsOf": "2026-12-27"
   },
   "events": [
     {
@@ -1595,6 +1603,38 @@ window.HZME_DATA = {
       "endAt": "2026-12-27T14:10:00+09:00",
       "salesStartAt": "2026-11-30T21:00:00+09:00",
       "salesEndAt": "2026-12-26T23:59:00+09:00"
+    },
+    {
+      "id": "ev-fukubukuro2027",
+      "date": "2026-12-27",
+      "day": "",
+      "dateLabel": "12.27–01.13",
+      "category": "sales",
+      "typeBadge": "🛒 線上販售・官方通販",
+      "title": "【公式通販】HzMe福袋2027",
+      "shortName": "BASE 官方通販：HzMe福袋2027（可選翠）",
+      "venue": "HzMe Official BASE Shop（支援日本國內＆海外寄送）",
+      "openStart": "線上通販（数量限定・先着順・每人限購 1 組）",
+      "liveTime": "—",
+      "tokutenTime": "可指定 1 位成員（含三浦翠）：写真撮影券（2027/3/31 止）、アクリルカード晴れ着ver.、手寫訊息絵馬，另附隨機服飾、過去週邊、生寫真 5 枚與抽籤おみくじ",
+      "price": "¥10,000（每人限購 1 組・另計運費）",
+      "salesWindow": "2026/12/27 (日) 21:00 〜 2027/01/13 (三) 23:59（数量限定・先着順）",
+      "url": "https://hzme.base.shop/items/171529680",
+      "urlLabel": "BASE 商店購買（可選翠）",
+      "highlight": "限量先着，可指定三浦翠的撮影券、晴れ着壓克力卡與親筆訊息繪馬；附おみくじ（超大吉為 1/29 20:00–22:00 的 10 分鐘 ZOOM 通話券），支援海外寄送。",
+      "ganttTag": "海外可寄 · 販售中",
+      "eventStart": "2026-12-27",
+      "eventEnd": "2027-01-13",
+      "salesStart": "2026-12-27",
+      "salesEnd": "2027-01-13",
+      "startAt": "2026-12-27T21:00:00+09:00",
+      "endAt": "2027-01-13T23:59:00+09:00",
+      "salesStartAt": "2026-12-27T21:00:00+09:00",
+      "salesEndAt": "2027-01-13T23:59:00+09:00",
+      "barKind": "online",
+      "lane": "online-sales",
+      "isOnlineSales": true,
+      "isRemote": true
     },
     {
       "id": "ev-1228",
@@ -2103,8 +2143,8 @@ window.HZME_DATA = {
       "isRemote": false,
       "eventStart": "2027-01-26",
       "eventEnd": "2027-01-26",
-      "salesStart": "2026-12-11",
-      "salesEnd": "2027-01-25",
+      "salesStart": "2026-12-14",
+      "salesEnd": "2027-01-26",
       "id": "ev-0126",
       "date": "2027-01-26",
       "typeBadge": "🎪 現場サーキット",
@@ -2119,9 +2159,9 @@ window.HZME_DATA = {
       "endAt": "2027-01-26T23:59:00+09:00",
       "endApprox": true,
       "timeTba": true,
-      "salesStartAt": "2026-12-11T21:00:00+09:00",
-      "salesEndAt": "2027-01-25T23:59:00+09:00",
-      "salesWindow": "先着：12/11 (五) 21:00 〜 1/25 (一) 23:59",
+      "salesStartAt": "2026-12-14T21:00:00+09:00",
+      "salesEndAt": "2027-01-26T21:00:00+09:00",
+      "salesWindow": "一般先着：12/14 (一) 21:00 〜 1/26 (二) 21:00",
       "url": "https://t-dv.com/KP_0126",
       "urlLabel": "TicketDive 購票",
       "highlight": "入場附特典抽選（特賞：私物簽名券或特典券）。",
@@ -2316,6 +2356,11 @@ window.HZME_DATA = {
       "label": "Live Video",
       "group": "watch",
       "sync": false
+    },
+    "vlog": {
+      "label": "Vlog",
+      "group": "watch",
+      "sync": false
     }
   },
   "videoGroups": [
@@ -2378,6 +2423,14 @@ window.HZME_DATA = {
       "duration": "4:03",
       "published": "2026-11-04",
       "note": "1st ONEMAN LIVE『ATTUNE』（2026/11/2，SHIBUYA STREAM HALL）現場影像。"
+    },
+    {
+      "id": "bRHlHlX--U8",
+      "songId": "herutube-xmas-2026",
+      "type": "vlog",
+      "duration": "12:32",
+      "published": "2026-12-27",
+      "note": "HzMe 官方頻道《へるちゅーぶ》影片。"
     }
   ],
   "songs": {
@@ -5523,6 +5576,18 @@ window.HZME_DATA = {
       "credits": "作詞：mimimy｜作・編曲：古屋 葵",
       "releaseDate": null,
       "links": [],
+      "analysis": null
+    },
+    "herutube-xmas-2026": {
+      "title": "【へるちゅーぶ】HzMe Christmas Week 2026 ❄︎₊˚⊹",
+      "credits": "HzMe 官方頻道影片",
+      "releaseDate": null,
+      "links": [
+        {
+          "label": "YouTube 官方影片",
+          "url": "https://www.youtube.com/watch?v=bRHlHlX--U8"
+        }
+      ],
       "analysis": null
     }
   }
