@@ -1,6 +1,6 @@
 # HzMe 網站每日更新
 
-每天執行一次：讀官方來源 → 和站上資料比對 → 有變動就更新本機 `main` → 通知擁有者。平常 3–5 分鐘。
+每天執行一次：讀官方來源 → 和站上資料比對 → 有變動就更新本機 `main` 並由 `finish` 自動 `git push origin main` 觸發 GitHub Pages 部署 → 通知擁有者。平常 3–5 分鐘。
 
 抓取、比對、驗證、合併都由 `update.py` 做。你負責的是**看報告、判斷每一項怎麼處理**。不要手改 `js/data.js`，也不要略過任何一步。
 
@@ -12,7 +12,7 @@
 4. 只看公開頁面。不登入、不解驗證、不假造身分或標頭繞過阻擋。讀不到就記「讀不到」。
 5. 不刪除任何活動或影片。讀不到、TimeTree 上消失，都不等於取消。
 6. 不改版面、功能、歌詞、翻譯、和弦、導讀、成員資料、照片牆。
-7. 不 push、不開 PR、不部署、不重開或停止 8032、不碰其他工作副本，不用 `git reset`、`stash`、`checkout` 清掉別人的修改。
+7. 僅允許在 `finish` 階段由程式自動執行 `git push origin main` 觸發 GitHub Pages 部署；仍不開 PR、不手動部署、不重開或停止 8032、不碰其他工作副本，不用 `git reset`、`stash`、`checkout` 清掉別人的修改。
 
 ## 每天的步驟
 
@@ -106,9 +106,11 @@ python3 tools/update/update.py publish
 python3 tools/update/update.py finish
 ```
 
-會在 `/Users/jonathan_mac_mini/orca/hzme-update/log.md` 記一行，並印出「給擁有者的通知」。**把這段通知原樣用繁體中文回報**；出現「【需要處理】連續 3 天以上讀不到」時放在最前面。
+會在 `/Users/jonathan_mac_mini/orca/hzme-update/log.md` 記一行，並印出「給擁有者的通知」。**把這段通知原樣用繁體中文回報**；出現「【需要處理】」項目（例如連續 3 天以上讀不到或 `git push origin main` 失敗）時放在最前面。
 
-沒有變動，或只有觀看次數變動時，不會 commit；觀看次數留到下次有更新時一起寫入。
+若這次有合併新 commit 進本機 `main` 且 repo 已設定 `origin` remote，`finish` 會自動執行 `git push origin main` 觸發 GitHub Actions 部署至 GitHub Pages（`https://jruei.github.io/Archive-HzMe/`）。若 push 失敗，程式不會回滾本機已合併的 commit，而會在通知輸出 `【需要處理】` 錯誤訊息與狀態，由擁有者確認處理。
+
+沒有變動，或只有觀看次數變動時，不會 commit，也不會 push；觀看次數留到下次有更新時一起寫入。
 
 ## 判斷規則
 
@@ -205,6 +207,7 @@ python3 ~/.gemini/config/skills/fxtwitter/scripts/fxtwitter.py "https://x.com/hz
 | 發布前任何問題解決不了 | `python3 tools/update/update.py abort`，網站不會變。回報擁有者 |
 | 發布後發現內容或頁面有錯 | `python3 tools/update/update.py revert <commit>`，用新的 commit 還原。再 `finish`，回報 |
 | `publish` 說 8032 連不上 | 資料已更新。照常 `finish`，告訴擁有者網站沒有在跑，不要自己重開 |
+| `finish` 說 `git push origin main` 失敗 | 本機 `main` 與 8032 已保留新版、未回滾；把 `【需要處理】` 錯誤訊息放最前面回報擁有者，請其檢查權限或網路後手動 `git push origin main` |
 | 8171 被佔用 | 用 `lsof -nP -iTCP:8171` 看是誰，等對方結束。不要直接關掉 |
 | 同一來源連續 3 天讀不到 | `finish` 會標【需要處理】，放在通知最前面 |
 | 頁面改版，程式抓不到 | 不要當天改程式。照常完成其他來源，把錯誤訊息回報 |

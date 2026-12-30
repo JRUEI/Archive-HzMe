@@ -65,6 +65,7 @@ def commit_data(d, msg):
 # ---- 準備：副本裡放兩場假活動 ----
 top = subprocess.run(['git', '-C', str(HERE), 'rev-parse', '--show-toplevel'], capture_output=True, text=True, check=True).stdout.strip()
 subprocess.run(['git', 'clone', '-q', '--no-hardlinks', top, str(REPO)], check=True)
+git('remote', 'remove', 'origin')
 git('checkout', '-qB', 'main')
 git('config', 'user.name', 'test')
 git('config', 'user.email', 'test@example.invalid')
@@ -196,6 +197,78 @@ try:
     ok('還原是新的 commit，不改寫歷史', c == 0 and git('rev-parse', 'main~1') == head and not any(e['title'] == '假活動丙' for e in data()['events']), o)
     c, o = cli('finish')
     ok('還原後的通知寫明已還原，項目下次會再列出', c == 0 and '已還原' in o and '已更新' not in o and '還原的項目' not in u.load(HOME / 'state.json')['skip'], o)
+
+    # ---- finish 自動 push origin main（使用本機臨時 bare repo，絕不碰真實 GitHub）----
+    bare = TMP / 'origin.git'
+    subprocess.run(['git', 'init', '--bare', '-q', str(bare)], check=True)
+    git('remote', 'add', 'origin', str(bare))
+    git('push', '-q', '-u', 'origin', 'main')
+    bare_rev = lambda: subprocess.run(['git', '-C', str(bare), 'rev-parse', 'refs/heads/main'], capture_output=True, text=True, check=True).stdout.strip()
+
+    # 1) push 成功
+    cli('start')
+    ev_push_ok = tt_event('903', '假活動丁', day(35), '出演決定\n■ライブ\n14:00-14:25\n🔗 https://t-dv.com/fake-d')
+    run = fake_fetch([new, moved, ev_push_ok])
+    cli('compare')
+    items_p = u.load(run / 'items.json')
+    k_ok = next((i['key'] for i in items_p if '假活動丁' in i['title']), '')
+    rest_p = [i['key'] for i in items_p if i['key'] != k_ok]
+    u.save(run / 'changes.json', {
+        'summary': '測試自動 push 成功',
+        'changes': [{'op': 'event.add', 'kind': 'taiban', 'why': '新活動 假活動丁',
+                     'source': ['https://timetreeapp.com/public_calendars/hzme/events/903'], 'handles': [k_ok],
+                     'event': {**{k: FAKE[k] for k in u.TEXT}, 'title': '假活動丁', 'shortName': '假活動丁',
+                               'url': 'https://t-dv.com/fake-d', 'liveTime': '14:00–14:25',
+                               'tokutenTime': '官方尚未公布特典會時間',
+                               'startAt': f'{day(35)}T14:00:00+09:00', 'endAt': f'{day(35)}T14:25:00+09:00'}}],
+        'skip': [{'key': k, 'reason': '測試'} for k in rest_p],
+    })
+    ok('push 成功測試：apply', cli('apply')[0] == 0)
+    ok('push 成功測試：publish', cli('publish')[0] == 0)
+    local_ok = git('rev-parse', 'main')
+    c, o = cli('finish')
+    ok('finish 自動 push origin main 成功並更新 bare repo', c == 0 and bare_rev() == local_ok and 'git push origin main' in o and '【需要處理】' not in o and '已 push origin main' in (HOME / 'log.md').read_text('utf-8').splitlines()[-1], o)
+
+    # 2) push 失敗：不回滾本機 main，通知標示【需要處理】並清理工作副本
+    hook = bare / 'hooks' / 'pre-receive'
+    hook.write_text('#!/bin/sh\necho "remote rejected for test" >&2\nexit 1\n', 'utf-8')
+    hook.chmod(0o755)
+    bare_before = bare_rev()
+    cli('start')
+    ev_push_fail = tt_event('904', '假活動戊', day(36), '出演決定\n■ライブ\n15:00-15:25\n🔗 https://t-dv.com/fake-e')
+    run = fake_fetch([new, moved, ev_push_ok, ev_push_fail])
+    cli('compare')
+    items_f = u.load(run / 'items.json')
+    k_fail = next((i['key'] for i in items_f if '假活動戊' in i['title']), '')
+    rest_f = [i['key'] for i in items_f if i['key'] != k_fail]
+    u.save(run / 'changes.json', {
+        'summary': '測試自動 push 失敗處理',
+        'changes': [{'op': 'event.add', 'kind': 'taiban', 'why': '新活動 假活動戊',
+                     'source': ['https://timetreeapp.com/public_calendars/hzme/events/904'], 'handles': [k_fail],
+                     'event': {**{k: FAKE[k] for k in u.TEXT}, 'title': '假活動戊', 'shortName': '假活動戊',
+                               'url': 'https://t-dv.com/fake-e', 'liveTime': '15:00–15:25',
+                               'tokutenTime': '官方尚未公布特典會時間',
+                               'startAt': f'{day(36)}T15:00:00+09:00', 'endAt': f'{day(36)}T15:25:00+09:00'}}],
+        'skip': [{'key': k, 'reason': '測試'} for k in rest_f],
+    })
+    ok('push 失敗測試：apply', cli('apply')[0] == 0)
+    ok('push 失敗測試：publish', cli('publish')[0] == 0)
+    local_fail = git('rev-parse', 'main')
+    c, o = cli('finish')
+    ok('push 失敗不回滾本機 main，輸出【需要處理】與錯誤訊息並正常收尾',
+       c == 0 and git('rev-parse', 'main') == local_fail and bare_rev() == bare_before
+       and any(e['title'] == '假活動戊' for e in data()['events'])
+       and '【需要處理】' in o and 'git push origin main 失敗' in o and '未回滾' in o and 'remote rejected for test' in o
+       and 'push 失敗' in (HOME / 'log.md').read_text('utf-8').splitlines()[-1]
+       and not (HOME / 'current.json').exists() and not (HOME / 'work').exists(), o)
+
+    # 3) 沒有變動時不觸發 push（即使 remote hook 會擋）
+    cli('start')
+    run = fake_fetch([new, moved, ev_push_ok, ev_push_fail])
+    cli('compare')
+    c, o = cli('finish')
+    ok('沒有變動時不執行 push，不誤報 push 失敗', c == 0 and '沒有變動' in o and '【需要處理】' not in o, o)
+
     ok('main 是乾淨的，沒有留下暫存工作副本', git('status', '--porcelain') == '' and len(git('worktree', 'list').split('\n')) == 1)
 finally:
     srv.shutdown()

@@ -1216,6 +1216,25 @@ def failing(log_text, day):
     return out
 
 
+def push_origin(m):
+    """若設有 origin remote，push main 觸發 GitHub Pages 部署。回傳 (status, error)。"""
+    if git(m, 'remote', 'get-url', 'origin', check=False).returncode != 0:
+        return 'skipped', ''
+    try:
+        r = subprocess.run(
+            ['git', '-C', str(m), 'push', 'origin', 'main'],
+            capture_output=True, text=True, timeout=60,
+            stdin=subprocess.DEVNULL,
+            env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'},
+        )
+    except subprocess.TimeoutExpired:
+        return 'failed', 'git push origin main 逾時（60 秒）'
+    if r.returncode != 0:
+        lines = [ln.strip() for ln in (r.stderr or r.stdout or '未知錯誤').splitlines() if ln.strip()]
+        return 'failed', ' / '.join(lines[-6:])[:500]
+    return 'ok', ''
+
+
 def cmd_finish(a):
     run, work, _ = run_info()
     status, items, plan, pub = load(run / 'status.json'), load(run / 'items.json'), load(run / 'changes.json') or {}, load(run / 'published.json')
@@ -1250,10 +1269,19 @@ def cmd_finish(a):
         if (posts := src(run, name)) and not undone:
             st['xSeen'][name] = str(max(int(p['id']) for p in posts))
     save(HOME / 'state.json', st)
-    write_log(pub['summary'] if pub else '沒有變動', status, pub['sha'][:7] if pub else '')
+    push_status, push_err = push_origin(main_dir()) if pub else ('skipped', '')
+    log_summary = '沒有變動'
+    if pub:
+        suffix = '（已 push origin main）' if push_status == 'ok' else '（push 失敗）' if push_status == 'failed' else ''
+        log_summary = pub['summary'] + suffix
+    write_log(log_summary, status, pub['sha'][:7] if pub else '')
     fail = failing((HOME / 'log.md').read_text('utf-8'), dt.date.today())
     print('=== 給擁有者的通知 ===')
     print(f"{'【需要處理】' if undone else '已更新'}（{pub['sha'][:7]}）：{pub['summary']}" if pub else '今天沒有變動，網站沒有改。')
+    if push_status == 'ok':
+        print('線上部署：已自動執行 git push origin main，GitHub Actions 將部署至 GitHub Pages。')
+    elif push_status == 'failed':
+        print(f"【需要處理】git push origin main 失敗（本機 main 保留 {pub['sha'][:7]}，未回滾；線上 GitHub Pages 尚未同步，請手動檢查並執行 git push origin main）：{push_err}")
     for c in plan.get('changes', []) if pub else []:
         print(f"- {c.get('why') or c.get('id') or c['event']['title']}　來源：{' '.join(c['source'])}")
     if plan.get('hold'):
