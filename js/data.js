@@ -5045,110 +5045,2075 @@ window.HZME_DATA = {
       "analysis": {
         "duration": 236,
         "bpm": 164,
-        "bpmText": "約 164 BPM（依官方試聽片段估算）",
+        "timeSignature": "4/4",
         "keyLabel": "D Major",
-        "keyText": "Key: D Major（依試聽片段推定）",
-        "intro": "播放 MV 時歌詞會同步捲動；點歌詞、段落或導讀卡片可跳到該處。",
-        "sourceNote": "中文為非官方翻譯；時間、BPM 與調性為估計，可能有誤。",
-        "sourceDetail": "日文歌詞取自官方 MV 說明欄。逐句時間依 MV 的 YouTube 自動字幕對齊，少數句首為估計，可用 ±0.2s 校正；段落架構依歌詞重複與時間推定。BPM 與調性是用 <a href=\"https://music.apple.com/jp/album/first-hertz/6770398978?i=6770398979\" target=\"_blank\" rel=\"noopener\">Apple Music</a> 的 30 秒官方試聽片段估算，不代表整首。段落起點以歌詞開始的時間為準，和音樂實際換段可能差一兩秒，前奏、間奏、Outro 最不確定。詞意導讀是個人解讀。和弦與編曲分析查不到可靠來源，所以沒有列出。",
+        "totalBars": 156,
+        "intro": "點曲式圖、和弦或歌詞可跳到該段；播放 MV 時會同步捲動歌詞與和弦。",
+        "sourceNote": "中文為非官方翻譯；時間、和弦、BPM 與調性為估計，可能有誤。",
+        "sourceDetail": "日文歌詞取自官方 MV 說明欄。逐句時間依 MV 的 YouTube 自動字幕對齊，少數句首為估計，可用 ±0.2s 校正。和弦、BPM 與調性來自 <a href=\"https://chordtube.net/videos/v8hKx1zexqo\" target=\"_blank\" rel=\"noopener\">ChordTube 的 AI 分析</a>（非官方樂譜，可能有誤），BPM（164）與調性（D 大調）亦與 <a href=\"https://music.apple.com/jp/album/first-hertz/6770398978?i=6770398979\" target=\"_blank\" rel=\"noopener\">Apple Music</a> 官方 30 秒試聽估算一致。段落架構依歌詞重複與時間推定，起點以歌詞開始的時間為準，和音樂實際換段可能差一兩秒，前奏、間奏、Outro 最不確定。節拍燈依 ChordTube 的速度與拍點推算。時間軸是推定值，詞意導讀是個人解讀。",
         "structure": [
           {
             "label": "開場",
             "fullLabel": "開場（歌聲進入前）",
             "type": "intro",
             "start": 0,
-            "end": 1.9
+            "end": 1.9,
+            "bars": "1",
+            "harmonicTag": "N.C.（第 1 小節無和弦標記）"
           },
           {
             "label": "冒頭サビ",
             "fullLabel": "冒頭サビ（開場副歌）",
             "type": "chorus",
             "start": 1.9,
-            "end": 13.6
+            "end": 13.6,
+            "bars": "2–9",
+            "harmonicTag": "G → Asus4 → Bm7 / A#dim → Bm7 → G → Asus4 → D"
           },
           {
             "label": "Intro",
             "fullLabel": "Intro（前奏）",
             "type": "burst",
             "start": 13.6,
-            "end": 25.2
+            "end": 25.2,
+            "bars": "10–17",
+            "harmonicTag": "G → A / Asus4 → Bm7，尾段 Gadd9 → Asus4 → A"
           },
           {
             "label": "1A",
             "fullLabel": "1Aメロ（主歌）",
             "type": "verse",
             "start": 25.2,
-            "end": 49.1
+            "end": 49.1,
+            "bars": "18–33",
+            "harmonicTag": "G → D/F# 反覆，後半轉入 G → A → Bm7"
           },
           {
             "label": "1B",
             "fullLabel": "1Bメロ（導歌）",
             "type": "pre",
             "start": 49.1,
-            "end": 63.4
+            "end": 63.4,
+            "bars": "34–43",
+            "harmonicTag": "G – D/F# – A – Bm7，經 A#dim7 與 F#7(b9) 接 G → Asus4"
           },
           {
             "label": "1サビ",
             "fullLabel": "1サビ（副歌）",
             "type": "chorus",
             "start": 63.4,
-            "end": 86.6
+            "end": 86.6,
+            "bars": "44–59",
+            "harmonicTag": "G → A / Asus4 → Bm7 與 A#dim 經過和弦反覆"
           },
           {
             "label": "間奏",
             "fullLabel": "間奏 1",
             "type": "inter",
             "start": 86.6,
-            "end": 90
+            "end": 90,
+            "bars": "60–61",
+            "harmonicTag": "Asus4/G → Asus4 → D"
           },
           {
             "label": "2A",
             "fullLabel": "2Aメロ（主歌）",
             "type": "verse",
             "start": 90,
-            "end": 113.5
+            "end": 113.5,
+            "bars": "62–77",
+            "harmonicTag": "Dadd9/F# → G → A – A#dim → Bm7，第 77 小節 N.C."
           },
           {
             "label": "2B",
             "fullLabel": "2Bメロ（導歌）",
             "type": "pre",
             "start": 113.5,
-            "end": 127.7
+            "end": 127.7,
+            "bars": "78–87",
+            "harmonicTag": "GM7 – D/F# – A – Bm7，經 A#dim7 與 F#7(b9) 接 G → Asus4"
           },
           {
             "label": "2サビ",
             "fullLabel": "2サビ（副歌）",
             "type": "chorus",
             "start": 127.7,
-            "end": 139.5
+            "end": 139.5,
+            "bars": "88–95",
+            "harmonicTag": "G → A / Asus4 → Bm7 與 A#dim → Bm7 → D"
           },
           {
             "label": "間奏",
             "fullLabel": "間奏 2",
             "type": "inter",
             "start": 139.5,
-            "end": 145.3
+            "end": 145.3,
+            "bars": "96–99",
+            "harmonicTag": "G → Asus4 → D 反覆"
           },
           {
             "label": "C",
             "fullLabel": "Cメロ（橋段）",
             "type": "bridge",
             "start": 145.3,
-            "end": 168.7
+            "end": 168.7,
+            "bars": "100–115",
+            "harmonicTag": "Em7 → D/F# → GM7(9)，尾段 D7/C → G → GM7/A → A/B"
           },
           {
             "label": "ラスサビ",
             "fullLabel": "ラスサビ（最後副歌）",
             "type": "final",
             "start": 168.7,
-            "end": 211
+            "end": 211,
+            "bars": "116–143",
+            "harmonicTag": "G → Asus4 → Bm7 與 D/F# – G – Asus4 – Bm7，尾段收回 D"
           },
           {
             "label": "Outro",
             "fullLabel": "Outro（尾奏）",
             "type": "outro",
             "start": 211,
-            "end": 236
+            "end": 236,
+            "bars": "144–156",
+            "harmonicTag": "G → A / Asus4 → D 與 A#dim → Bm7，末段 DM7(9) → N.C."
+          }
+        ],
+        "chords": [
+          {
+            "start": 0.84,
+            "end": 2.3,
+            "bar": 1,
+            "section": "開場",
+            "chord": "N.C.",
+            "degree": "無和弦標記",
+            "note": "無和弦標記（開場至第 1 小節）"
+          },
+          {
+            "start": 2.3,
+            "end": 2.85,
+            "bar": 2,
+            "section": "冒頭サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 2.85,
+            "end": 3.58,
+            "bar": 2,
+            "section": "冒頭サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 3.58,
+            "end": 5.23,
+            "bar": 2,
+            "section": "冒頭サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 5.23,
+            "end": 5.78,
+            "bar": 4,
+            "section": "冒頭サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 5.78,
+            "end": 6.51,
+            "bar": 4,
+            "section": "冒頭サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 6.51,
+            "end": 8.16,
+            "bar": 4,
+            "section": "冒頭サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 8.16,
+            "end": 8.71,
+            "bar": 6,
+            "section": "冒頭サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 8.71,
+            "end": 9.44,
+            "bar": 6,
+            "section": "冒頭サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 9.44,
+            "end": 10.17,
+            "bar": 6,
+            "section": "冒頭サビ",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "切分，經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 10.17,
+            "end": 11.08,
+            "bar": 7,
+            "section": "冒頭サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 11.08,
+            "end": 11.63,
+            "bar": 8,
+            "section": "冒頭サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 11.63,
+            "end": 12.36,
+            "bar": 8,
+            "section": "冒頭サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 12.36,
+            "end": 14.01,
+            "bar": 8,
+            "section": "冒頭サビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 14.01,
+            "end": 14.56,
+            "bar": 10,
+            "section": "Intro",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 14.56,
+            "end": 15.29,
+            "bar": 10,
+            "section": "Intro",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 15.29,
+            "end": 16.94,
+            "bar": 10,
+            "section": "Intro",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 16.94,
+            "end": 17.49,
+            "bar": 12,
+            "section": "Intro",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 17.49,
+            "end": 18.22,
+            "bar": 12,
+            "section": "Intro",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 18.22,
+            "end": 19.86,
+            "bar": 12,
+            "section": "Intro",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 19.86,
+            "end": 20.41,
+            "bar": 14,
+            "section": "Intro",
+            "chord": "GM7",
+            "degree": "IVM7",
+            "note": "下屬大七和弦"
+          },
+          {
+            "start": 20.41,
+            "end": 20.78,
+            "bar": 14,
+            "section": "Intro",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 20.78,
+            "end": 21.14,
+            "bar": 14,
+            "section": "Intro",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 21.14,
+            "end": 21.88,
+            "bar": 14,
+            "section": "Intro",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "切分，經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 21.88,
+            "end": 22.79,
+            "bar": 15,
+            "section": "Intro",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 22.79,
+            "end": 24.25,
+            "bar": 16,
+            "section": "Intro",
+            "chord": "Gadd9",
+            "degree": "IVadd9",
+            "note": "下屬加九和弦"
+          },
+          {
+            "start": 24.25,
+            "end": 24.8,
+            "bar": 17,
+            "section": "Intro",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "屬和弦懸留四度"
+          },
+          {
+            "start": 24.8,
+            "end": 25.72,
+            "bar": 17,
+            "section": "Intro",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 25.72,
+            "end": 27.18,
+            "bar": 18,
+            "section": "1Aメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 27.18,
+            "end": 28.64,
+            "bar": 19,
+            "section": "1Aメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 28.64,
+            "end": 30.11,
+            "bar": 20,
+            "section": "1Aメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 30.11,
+            "end": 31.57,
+            "bar": 21,
+            "section": "1Aメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 31.57,
+            "end": 33.03,
+            "bar": 22,
+            "section": "1Aメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 33.03,
+            "end": 34.5,
+            "bar": 23,
+            "section": "1Aメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 34.5,
+            "end": 35.05,
+            "bar": 24,
+            "section": "1Aメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 35.05,
+            "end": 35.96,
+            "bar": 24,
+            "section": "1Aメロ",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 35.96,
+            "end": 37.42,
+            "bar": 25,
+            "section": "1Aメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 37.42,
+            "end": 38.89,
+            "bar": 26,
+            "section": "1Aメロ",
+            "chord": "Gadd9",
+            "degree": "IVadd9",
+            "note": "下屬加九和弦"
+          },
+          {
+            "start": 38.89,
+            "end": 40.35,
+            "bar": 27,
+            "section": "1Aメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 40.35,
+            "end": 40.9,
+            "bar": 28,
+            "section": "1Aメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 40.9,
+            "end": 41.82,
+            "bar": 28,
+            "section": "1Aメロ",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 41.82,
+            "end": 43.28,
+            "bar": 29,
+            "section": "1Aメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 43.28,
+            "end": 44.74,
+            "bar": 30,
+            "section": "1Aメロ",
+            "chord": "Gadd9",
+            "degree": "IVadd9",
+            "note": "下屬加九和弦"
+          },
+          {
+            "start": 44.74,
+            "end": 46.21,
+            "bar": 31,
+            "section": "1Aメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 46.21,
+            "end": 46.76,
+            "bar": 32,
+            "section": "1Aメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 46.76,
+            "end": 47.49,
+            "bar": 32,
+            "section": "1Aメロ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 47.49,
+            "end": 49.13,
+            "bar": 32,
+            "section": "1Aメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 49.13,
+            "end": 49.86,
+            "bar": 34,
+            "section": "1Bメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 49.86,
+            "end": 50.6,
+            "bar": 34,
+            "section": "1Bメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 50.6,
+            "end": 51.33,
+            "bar": 35,
+            "section": "1Bメロ",
+            "chord": "A",
+            "degree": "V",
+            "note": "屬和弦"
+          },
+          {
+            "start": 51.33,
+            "end": 52.06,
+            "bar": 35,
+            "section": "1Bメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 52.06,
+            "end": 53.52,
+            "bar": 36,
+            "section": "1Bメロ",
+            "chord": "D/A",
+            "degree": "I/V",
+            "note": "主和弦第二轉位（低音 A）"
+          },
+          {
+            "start": 53.52,
+            "end": 54.26,
+            "bar": 37,
+            "section": "1Bメロ",
+            "chord": "A#dim7",
+            "degree": "♯Vdim7",
+            "note": "經過減七和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 54.26,
+            "end": 54.99,
+            "bar": 37,
+            "section": "1Bメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 54.99,
+            "end": 55.72,
+            "bar": 38,
+            "section": "1Bメロ",
+            "chord": "GM7",
+            "degree": "IVM7",
+            "note": "下屬大七和弦"
+          },
+          {
+            "start": 55.72,
+            "end": 56.45,
+            "bar": 38,
+            "section": "1Bメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 56.45,
+            "end": 57.18,
+            "bar": 39,
+            "section": "1Bメロ",
+            "chord": "A",
+            "degree": "V",
+            "note": "屬和弦"
+          },
+          {
+            "start": 57.18,
+            "end": 57.91,
+            "bar": 39,
+            "section": "1Bメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 57.91,
+            "end": 59.38,
+            "bar": 40,
+            "section": "1Bメロ",
+            "chord": "Em7",
+            "degree": "IIm7",
+            "note": "上主小七和弦"
+          },
+          {
+            "start": 59.38,
+            "end": 60.84,
+            "bar": 41,
+            "section": "1Bメロ",
+            "chord": "F#7(b9)",
+            "degree": "III7(♭9)",
+            "note": "指向 VIm 的次屬七降九和弦"
+          },
+          {
+            "start": 60.84,
+            "end": 62.3,
+            "bar": 42,
+            "section": "1Bメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 62.3,
+            "end": 63.58,
+            "bar": 43,
+            "section": "1Bメロ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "屬和弦懸留四度"
+          },
+          {
+            "start": 63.58,
+            "end": 64.32,
+            "bar": 43,
+            "section": "1サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 64.32,
+            "end": 65.05,
+            "bar": 44,
+            "section": "1サビ",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 65.05,
+            "end": 66.51,
+            "bar": 44,
+            "section": "1サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 66.51,
+            "end": 67.24,
+            "bar": 45,
+            "section": "1サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 67.24,
+            "end": 67.97,
+            "bar": 46,
+            "section": "1サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 67.97,
+            "end": 69.44,
+            "bar": 46,
+            "section": "1サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 69.44,
+            "end": 70.17,
+            "bar": 47,
+            "section": "1サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 70.17,
+            "end": 70.9,
+            "bar": 48,
+            "section": "1サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 70.9,
+            "end": 71.63,
+            "bar": 48,
+            "section": "1サビ",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "切分，經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 71.63,
+            "end": 72.36,
+            "bar": 49,
+            "section": "1サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 72.36,
+            "end": 73.1,
+            "bar": 49,
+            "section": "1サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 73.1,
+            "end": 73.83,
+            "bar": 50,
+            "section": "1サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 73.83,
+            "end": 75.47,
+            "bar": 50,
+            "section": "1サビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 75.47,
+            "end": 76.02,
+            "bar": 52,
+            "section": "1サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 76.02,
+            "end": 76.75,
+            "bar": 52,
+            "section": "1サビ",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 76.75,
+            "end": 78.22,
+            "bar": 52,
+            "section": "1サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 78.22,
+            "end": 78.95,
+            "bar": 53,
+            "section": "1サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 78.95,
+            "end": 79.68,
+            "bar": 54,
+            "section": "1サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 79.68,
+            "end": 81.14,
+            "bar": 54,
+            "section": "1サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 81.14,
+            "end": 81.88,
+            "bar": 55,
+            "section": "1サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 81.88,
+            "end": 82.61,
+            "bar": 56,
+            "section": "1サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 82.61,
+            "end": 83.34,
+            "bar": 56,
+            "section": "1サビ",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "切分，經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 83.34,
+            "end": 84.07,
+            "bar": 57,
+            "section": "1サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 84.07,
+            "end": 84.8,
+            "bar": 57,
+            "section": "1サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 84.8,
+            "end": 85.35,
+            "bar": 58,
+            "section": "1サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 85.35,
+            "end": 87.18,
+            "bar": 58,
+            "section": "1サビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "主和弦"
+          },
+          {
+            "start": 87.18,
+            "end": 87.73,
+            "bar": 60,
+            "section": "間奏 1",
+            "chord": "Asus4/G",
+            "degree": "Vsus4/IV",
+            "note": "屬懸留四度分數和弦（低音 G）"
+          },
+          {
+            "start": 87.73,
+            "end": 88.46,
+            "bar": 60,
+            "section": "間奏 1",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 88.46,
+            "end": 90.11,
+            "bar": 60,
+            "section": "間奏 1",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 90.11,
+            "end": 91.57,
+            "bar": 62,
+            "section": "2Aメロ",
+            "chord": "Dadd9/F#",
+            "degree": "Iadd9/III",
+            "note": "主加九和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 91.57,
+            "end": 93.03,
+            "bar": 63,
+            "section": "2Aメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 93.03,
+            "end": 93.77,
+            "bar": 64,
+            "section": "2Aメロ",
+            "chord": "A",
+            "degree": "V",
+            "note": "屬和弦"
+          },
+          {
+            "start": 93.77,
+            "end": 94.5,
+            "bar": 64,
+            "section": "2Aメロ",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 94.5,
+            "end": 95.96,
+            "bar": 65,
+            "section": "2Aメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 95.96,
+            "end": 97.42,
+            "bar": 66,
+            "section": "2Aメロ",
+            "chord": "G69",
+            "degree": "IV69",
+            "note": "下屬六九和弦"
+          },
+          {
+            "start": 97.42,
+            "end": 98.89,
+            "bar": 67,
+            "section": "2Aメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 98.89,
+            "end": 100.35,
+            "bar": 68,
+            "section": "2Aメロ",
+            "chord": "A7",
+            "degree": "V7",
+            "note": "屬七和弦"
+          },
+          {
+            "start": 100.35,
+            "end": 101.82,
+            "bar": 69,
+            "section": "2Aメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 101.82,
+            "end": 103.28,
+            "bar": 70,
+            "section": "2Aメロ",
+            "chord": "Gadd9",
+            "degree": "IVadd9",
+            "note": "下屬加九和弦"
+          },
+          {
+            "start": 103.28,
+            "end": 104.74,
+            "bar": 71,
+            "section": "2Aメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 104.74,
+            "end": 105.29,
+            "bar": 72,
+            "section": "2Aメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 105.29,
+            "end": 106.21,
+            "bar": 72,
+            "section": "2Aメロ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 106.21,
+            "end": 107.67,
+            "bar": 73,
+            "section": "2Aメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 107.67,
+            "end": 109.13,
+            "bar": 74,
+            "section": "2Aメロ",
+            "chord": "Gadd9",
+            "degree": "IVadd9",
+            "note": "下屬加九和弦"
+          },
+          {
+            "start": 109.13,
+            "end": 110.6,
+            "bar": 75,
+            "section": "2Aメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 110.6,
+            "end": 112.06,
+            "bar": 76,
+            "section": "2Aメロ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "屬和弦懸留四度"
+          },
+          {
+            "start": 112.06,
+            "end": 113.52,
+            "bar": 77,
+            "section": "2Aメロ",
+            "chord": "N.C.",
+            "degree": "無和弦標記",
+            "note": "無和弦標記"
+          },
+          {
+            "start": 113.52,
+            "end": 114.25,
+            "bar": 78,
+            "section": "2Bメロ",
+            "chord": "GM7",
+            "degree": "IVM7",
+            "note": "下屬大七和弦"
+          },
+          {
+            "start": 114.25,
+            "end": 114.99,
+            "bar": 78,
+            "section": "2Bメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 114.99,
+            "end": 115.72,
+            "bar": 79,
+            "section": "2Bメロ",
+            "chord": "A",
+            "degree": "V",
+            "note": "屬和弦"
+          },
+          {
+            "start": 115.72,
+            "end": 116.45,
+            "bar": 79,
+            "section": "2Bメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 116.45,
+            "end": 117.91,
+            "bar": 80,
+            "section": "2Bメロ",
+            "chord": "D",
+            "degree": "I",
+            "note": "主和弦"
+          },
+          {
+            "start": 117.91,
+            "end": 118.64,
+            "bar": 81,
+            "section": "2Bメロ",
+            "chord": "A#dim7",
+            "degree": "♯Vdim7",
+            "note": "經過減七和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 118.64,
+            "end": 119.38,
+            "bar": 81,
+            "section": "2Bメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 119.38,
+            "end": 120.11,
+            "bar": 82,
+            "section": "2Bメロ",
+            "chord": "GM7",
+            "degree": "IVM7",
+            "note": "下屬大七和弦"
+          },
+          {
+            "start": 120.11,
+            "end": 120.84,
+            "bar": 82,
+            "section": "2Bメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 120.84,
+            "end": 121.57,
+            "bar": 83,
+            "section": "2Bメロ",
+            "chord": "A",
+            "degree": "V",
+            "note": "屬和弦"
+          },
+          {
+            "start": 121.57,
+            "end": 122.3,
+            "bar": 83,
+            "section": "2Bメロ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 122.3,
+            "end": 123.77,
+            "bar": 84,
+            "section": "2Bメロ",
+            "chord": "Em7",
+            "degree": "IIm7",
+            "note": "上主小七和弦"
+          },
+          {
+            "start": 123.77,
+            "end": 125.23,
+            "bar": 85,
+            "section": "2Bメロ",
+            "chord": "F#7(b9)",
+            "degree": "III7(♭9)",
+            "note": "指向 VIm 的次屬七降九和弦"
+          },
+          {
+            "start": 125.23,
+            "end": 126.69,
+            "bar": 86,
+            "section": "2Bメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 126.69,
+            "end": 127.97,
+            "bar": 87,
+            "section": "2Bメロ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "屬和弦懸留四度"
+          },
+          {
+            "start": 127.97,
+            "end": 128.71,
+            "bar": 87,
+            "section": "2サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 128.71,
+            "end": 129.44,
+            "bar": 88,
+            "section": "2サビ",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 129.44,
+            "end": 130.9,
+            "bar": 88,
+            "section": "2サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 130.9,
+            "end": 131.63,
+            "bar": 89,
+            "section": "2サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 131.63,
+            "end": 132.36,
+            "bar": 90,
+            "section": "2サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 132.36,
+            "end": 133.83,
+            "bar": 90,
+            "section": "2サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 133.83,
+            "end": 134.56,
+            "bar": 91,
+            "section": "2サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 134.56,
+            "end": 135.29,
+            "bar": 92,
+            "section": "2サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 135.29,
+            "end": 136.02,
+            "bar": 92,
+            "section": "2サビ",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "切分，經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 136.02,
+            "end": 136.75,
+            "bar": 93,
+            "section": "2サビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 136.75,
+            "end": 137.49,
+            "bar": 93,
+            "section": "2サビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 137.49,
+            "end": 138.22,
+            "bar": 94,
+            "section": "2サビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 138.22,
+            "end": 139.86,
+            "bar": 94,
+            "section": "2サビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 139.86,
+            "end": 140.41,
+            "bar": 96,
+            "section": "間奏 2",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 140.41,
+            "end": 141.15,
+            "bar": 96,
+            "section": "間奏 2",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 141.15,
+            "end": 142.79,
+            "bar": 96,
+            "section": "間奏 2",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 142.79,
+            "end": 143.34,
+            "bar": 98,
+            "section": "間奏 2",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 143.34,
+            "end": 144.07,
+            "bar": 98,
+            "section": "間奏 2",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 144.07,
+            "end": 145.72,
+            "bar": 98,
+            "section": "間奏 2",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 145.72,
+            "end": 147.18,
+            "bar": 100,
+            "section": "Cメロ",
+            "chord": "Em7",
+            "degree": "IIm7",
+            "note": "上主小七和弦"
+          },
+          {
+            "start": 147.18,
+            "end": 148.65,
+            "bar": 101,
+            "section": "Cメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 148.65,
+            "end": 151.57,
+            "bar": 102,
+            "section": "Cメロ",
+            "chord": "GM7(9)",
+            "degree": "IVM7(9)",
+            "note": "下屬大七加九和弦"
+          },
+          {
+            "start": 151.57,
+            "end": 153.03,
+            "bar": 104,
+            "section": "Cメロ",
+            "chord": "Em7",
+            "degree": "IIm7",
+            "note": "上主小七和弦"
+          },
+          {
+            "start": 153.03,
+            "end": 154.5,
+            "bar": 105,
+            "section": "Cメロ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 154.5,
+            "end": 157.43,
+            "bar": 106,
+            "section": "Cメロ",
+            "chord": "GM7(9)",
+            "degree": "IVM7(9)",
+            "note": "下屬大七加九和弦"
+          },
+          {
+            "start": 157.43,
+            "end": 160.35,
+            "bar": 108,
+            "section": "Cメロ",
+            "chord": "D7/C",
+            "degree": "I7/♭VII",
+            "note": "指向 IV 的次屬七第三轉位（低音 C）"
+          },
+          {
+            "start": 160.35,
+            "end": 163.28,
+            "bar": 110,
+            "section": "Cメロ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 163.28,
+            "end": 166.21,
+            "bar": 112,
+            "section": "Cメロ",
+            "chord": "GM7/A",
+            "degree": "IVM7/V",
+            "note": "下屬大七配屬音低音 A"
+          },
+          {
+            "start": 166.21,
+            "end": 169.13,
+            "bar": 114,
+            "section": "Cメロ",
+            "chord": "A/B",
+            "degree": "V/VI",
+            "note": "屬和弦配六級低音 B"
+          },
+          {
+            "start": 169.13,
+            "end": 169.68,
+            "bar": 116,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 169.68,
+            "end": 170.41,
+            "bar": 116,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 170.41,
+            "end": 172.06,
+            "bar": 116,
+            "section": "ラスサビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 172.06,
+            "end": 172.61,
+            "bar": 118,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 172.61,
+            "end": 173.34,
+            "bar": 118,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 173.34,
+            "end": 174.8,
+            "bar": 118,
+            "section": "ラスサビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 174.8,
+            "end": 175.53,
+            "bar": 119,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 175.53,
+            "end": 176.27,
+            "bar": 120,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 176.27,
+            "end": 177.0,
+            "bar": 120,
+            "section": "ラスサビ",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "切分，經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 177.0,
+            "end": 177.91,
+            "bar": 121,
+            "section": "ラスサビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 177.91,
+            "end": 178.65,
+            "bar": 122,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 178.65,
+            "end": 179.38,
+            "bar": 122,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "屬和弦懸留四度"
+          },
+          {
+            "start": 179.38,
+            "end": 180.66,
+            "bar": 123,
+            "section": "ラスサビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "主和弦"
+          },
+          {
+            "start": 180.66,
+            "end": 181.39,
+            "bar": 123,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 181.39,
+            "end": 182.12,
+            "bar": 124,
+            "section": "ラスサビ",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 182.12,
+            "end": 183.58,
+            "bar": 124,
+            "section": "ラスサビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 183.58,
+            "end": 184.32,
+            "bar": 125,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 184.32,
+            "end": 185.05,
+            "bar": 126,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 185.05,
+            "end": 186.51,
+            "bar": 126,
+            "section": "ラスサビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 186.51,
+            "end": 187.24,
+            "bar": 127,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 187.24,
+            "end": 187.97,
+            "bar": 128,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 187.97,
+            "end": 188.71,
+            "bar": 128,
+            "section": "ラスサビ",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "切分，經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 188.71,
+            "end": 189.44,
+            "bar": 129,
+            "section": "ラスサビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 189.44,
+            "end": 190.17,
+            "bar": 129,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "切分，下屬和弦"
+          },
+          {
+            "start": 190.17,
+            "end": 190.72,
+            "bar": 130,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 190.72,
+            "end": 192.55,
+            "bar": 130,
+            "section": "ラスサビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "主和弦"
+          },
+          {
+            "start": 192.55,
+            "end": 193.28,
+            "bar": 132,
+            "section": "ラスサビ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 193.28,
+            "end": 194.01,
+            "bar": 132,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 194.01,
+            "end": 194.74,
+            "bar": 133,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "屬和弦懸留四度"
+          },
+          {
+            "start": 194.74,
+            "end": 195.47,
+            "bar": 133,
+            "section": "ラスサビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "關係小調主七和弦"
+          },
+          {
+            "start": 195.47,
+            "end": 196.21,
+            "bar": 134,
+            "section": "ラスサビ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 196.21,
+            "end": 196.94,
+            "bar": 134,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 196.94,
+            "end": 197.49,
+            "bar": 135,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "屬和弦懸留四度"
+          },
+          {
+            "start": 197.49,
+            "end": 198.4,
+            "bar": 135,
+            "section": "ラスサビ",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 198.4,
+            "end": 198.95,
+            "bar": 136,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 198.95,
+            "end": 199.68,
+            "bar": 136,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 199.68,
+            "end": 201.33,
+            "bar": 136,
+            "section": "ラスサビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 201.33,
+            "end": 201.88,
+            "bar": 138,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 201.88,
+            "end": 202.61,
+            "bar": 138,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 202.61,
+            "end": 204.25,
+            "bar": 138,
+            "section": "ラスサビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 204.25,
+            "end": 204.8,
+            "bar": 140,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 204.8,
+            "end": 205.53,
+            "bar": 140,
+            "section": "ラスサビ",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 205.53,
+            "end": 206.27,
+            "bar": 140,
+            "section": "ラスサビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 206.27,
+            "end": 207.18,
+            "bar": 141,
+            "section": "ラスサビ",
+            "chord": "D/F#",
+            "degree": "I/III",
+            "note": "切分，主和弦第一轉位（低音 F#）"
+          },
+          {
+            "start": 207.18,
+            "end": 207.91,
+            "bar": 142,
+            "section": "ラスサビ",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 207.91,
+            "end": 208.65,
+            "bar": 142,
+            "section": "ラスサビ",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "屬和弦懸留四度"
+          },
+          {
+            "start": 208.65,
+            "end": 210.11,
+            "bar": 143,
+            "section": "ラスサビ",
+            "chord": "D",
+            "degree": "I",
+            "note": "主和弦"
+          },
+          {
+            "start": 210.11,
+            "end": 210.66,
+            "bar": 144,
+            "section": "Outro",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 210.66,
+            "end": 211.39,
+            "bar": 144,
+            "section": "Outro",
+            "chord": "A",
+            "degree": "V",
+            "note": "切分，屬和弦"
+          },
+          {
+            "start": 211.39,
+            "end": 213.03,
+            "bar": 144,
+            "section": "Outro",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 213.03,
+            "end": 213.58,
+            "bar": 146,
+            "section": "Outro",
+            "chord": "G",
+            "degree": "IV",
+            "note": "下屬和弦"
+          },
+          {
+            "start": 213.58,
+            "end": 214.32,
+            "bar": 146,
+            "section": "Outro",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 214.32,
+            "end": 215.96,
+            "bar": 146,
+            "section": "Outro",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 215.96,
+            "end": 216.51,
+            "bar": 148,
+            "section": "Outro",
+            "chord": "GM7",
+            "degree": "IVM7",
+            "note": "下屬大七和弦"
+          },
+          {
+            "start": 216.51,
+            "end": 217.24,
+            "bar": 148,
+            "section": "Outro",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 217.24,
+            "end": 217.97,
+            "bar": 148,
+            "section": "Outro",
+            "chord": "A#dim",
+            "degree": "♯Vdim",
+            "note": "切分，經過減和弦（低音 A# 引導至 B）"
+          },
+          {
+            "start": 217.97,
+            "end": 218.89,
+            "bar": 149,
+            "section": "Outro",
+            "chord": "Bm7",
+            "degree": "VIm7",
+            "note": "切分，關係小調主七和弦"
+          },
+          {
+            "start": 218.89,
+            "end": 219.44,
+            "bar": 150,
+            "section": "Outro",
+            "chord": "GM7",
+            "degree": "IVM7",
+            "note": "下屬大七和弦"
+          },
+          {
+            "start": 219.44,
+            "end": 220.17,
+            "bar": 150,
+            "section": "Outro",
+            "chord": "Asus4",
+            "degree": "Vsus4",
+            "note": "切分，屬和弦懸留四度"
+          },
+          {
+            "start": 220.17,
+            "end": 221.82,
+            "bar": 150,
+            "section": "Outro",
+            "chord": "D",
+            "degree": "I",
+            "note": "切分，主和弦"
+          },
+          {
+            "start": 221.82,
+            "end": 224.74,
+            "bar": 152,
+            "section": "Outro",
+            "chord": "DM7(9)",
+            "degree": "IM7(9)",
+            "note": "主大七加九和弦"
+          },
+          {
+            "start": 224.74,
+            "end": 236,
+            "bar": 154,
+            "section": "Outro",
+            "chord": "N.C.",
+            "degree": "無和弦標記",
+            "note": "無和弦標記（尾奏收束）"
           }
         ],
         "lyricLines": [
