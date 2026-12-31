@@ -12,7 +12,7 @@
 4. 只看公開頁面。不登入、不解驗證、不假造身分或標頭繞過阻擋。讀不到就記「讀不到」。
 5. 不刪除任何活動或影片。讀不到、TimeTree 上消失，都不等於取消。
 6. 不改版面、功能、歌詞、翻譯、和弦、導讀、成員資料、照片牆。
-7. 僅允許在 `finish` 階段由程式自動執行 `git push origin main` 觸發 GitHub Pages 部署；仍不開 PR、不手動部署、不重開或停止 8032、不碰其他工作副本，不用 `git reset`、`stash`、`checkout` 清掉別人的修改。
+7. 僅允許在 `finish` 階段由程式自動同步遠端非衝突更動並執行 `git push origin main` 觸發 GitHub Pages 部署；仍不開 PR、不手動部署、不碰其他工作副本，不用 `git reset`、`stash`、`checkout` 清掉別人的修改。
 
 ## 每天的步驟
 
@@ -96,7 +96,7 @@ python3 tools/update/update.py apply
 python3 tools/update/update.py publish
 ```
 
-（要在 commit 訊息署名，可加 `--co-author '名稱 <信箱>'`。）會依序：在 8171 開測試站（做完自動關）、用 Chrome 以 1280px 和 390px 開首頁／三浦翠／MV 三頁、和現在的網站比對有沒有新錯誤、commit、以 fast-forward 合併進本機 `main`、確認 <http://127.0.0.1:8032/> 送出新版。`main` 途中前進會自動接上並重新驗證。
+（要在 commit 訊息署名，可加 `--co-author '名稱 <信箱>'`。）會依序：在 8171 開測試站（做完自動關）、用 Chrome 以 1280px 和 390px 開首頁／三浦翠／MV 三頁檢查錯誤與畫面資料、commit、以 fast-forward 合併進本機 `main`（交由後續 `finish` 推上線上網站）。`main` 途中前進會自動接上並重新驗證。
 
 看一下 `shots/` 裡的六張截圖，確認三頁都正常。如果發現有問題，用步驟「還原」。
 
@@ -108,7 +108,7 @@ python3 tools/update/update.py finish
 
 會在 `/Users/jonathan_mac_mini/orca/hzme-update/log.md` 記一行，並印出「給擁有者的通知」。**把這段通知原樣用繁體中文回報**；出現「【需要處理】」項目（例如連續 3 天以上讀不到或 `git push origin main` 失敗）時放在最前面。
 
-若這次有合併新 commit 進本機 `main` 且 repo 已設定 `origin` remote，`finish` 會自動執行 `git push origin main` 觸發 GitHub Actions 部署至 GitHub Pages（`https://jruei.github.io/Archive-HzMe/`）。若 push 失敗，程式不會回滾本機已合併的 commit，而會在通知輸出 `【需要處理】` 錯誤訊息與狀態，由擁有者確認處理。
+若這次有合併新 commit 進本機 `main` 且 repo 已設定 `origin` remote，`finish` 會先執行 `git fetch origin` 並以 `git rebase origin/main` 自動整合遠端非衝突更動（例如在 GitHub 網頁編輯 `README.md`），再執行 `git push origin main` 觸發 GitHub Actions 部署至 GitHub Pages（`https://jruei.github.io/Archive-HzMe/`）。若 rebase 發生衝突，程式會立即執行 `git rebase --abort` 保留本機 `main` 完整原狀；無論 rebase 衝突或 push 失敗，都不會回滾本機已合併的 commit，而會在通知輸出 `【需要處理】` 錯誤訊息與狀態，由擁有者確認處理。
 
 沒有變動，或只有觀看次數變動時，不會 commit，也不會 push；觀看次數留到下次有更新時一起寫入。
 
@@ -206,8 +206,7 @@ python3 ~/.gemini/config/skills/fxtwitter/scripts/fxtwitter.py "https://x.com/hz
 | --- | --- |
 | 發布前任何問題解決不了 | `python3 tools/update/update.py abort`，網站不會變。回報擁有者 |
 | 發布後發現內容或頁面有錯 | `python3 tools/update/update.py revert <commit>`，用新的 commit 還原。再 `finish`，回報 |
-| `publish` 說 8032 連不上 | 資料已更新。照常 `finish`，告訴擁有者網站沒有在跑，不要自己重開 |
-| `finish` 說 `git push origin main` 失敗 | 本機 `main` 與 8032 已保留新版、未回滾；把 `【需要處理】` 錯誤訊息放最前面回報擁有者，請其檢查權限或網路後手動 `git push origin main` |
+| `finish` 說 `git push origin main` 失敗或 rebase 衝突 | 本機 `main` 已保留新版、未回滾（若為 rebase 衝突已自動 `git rebase --abort`）；把 `【需要處理】` 錯誤訊息放最前面回報擁有者，請其檢查衝突、權限或網路後手動同步並 `git push origin main` |
 | 8171 被佔用 | 用 `lsof -nP -iTCP:8171` 看是誰，等對方結束。不要直接關掉 |
 | 同一來源連續 3 天讀不到 | `finish` 會標【需要處理】，放在通知最前面 |
 | 頁面改版，程式抓不到 | 不要當天改程式。照常完成其他來源，把錯誤訊息回報 |

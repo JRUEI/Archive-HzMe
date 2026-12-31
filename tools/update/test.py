@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""用假資料測試更新流程。全部在系統暫存資料夾的副本裡進行，不碰正式網站、紀錄和 8032。約 30 秒。"""
-import copy, datetime as dt, json, os, shutil, subprocess, sys, tempfile, threading
-from functools import partial
-from http.server import ThreadingHTTPServer
+"""用假資料測試更新流程。全部在系統暫存資料夾的副本裡進行，不碰正式網站、紀錄和遠端 GitHub。約 30 秒。"""
+import copy, datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -72,9 +70,7 @@ git('config', 'user.email', 'test@example.invalid')
 shutil.copytree(HERE, REPO / 'tools/update', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
 git('add', '-A')
 HOME.mkdir()
-srv = ThreadingHTTPServer(('127.0.0.1', 0), partial(u.Quiet, directory=str(REPO)))
-threading.Thread(target=srv.serve_forever, daemon=True).start()
-ENV = {**os.environ, 'HZME_LIVE_URL': f'http://127.0.0.1:{srv.server_port}/', 'HZME_TEST_PORT': os.environ.get('HZME_TEST_PORT', '8171')}
+ENV = {**os.environ, 'HZME_TEST_PORT': os.environ.get('HZME_TEST_PORT', '8171')}
 FAKE = {**u.KINDS['taiban'], 'typeBadge': '測試', 'title': '假活動甲', 'shortName': '假活動甲', 'venue': '測試會場', 'openStart': 'OPEN 17:00 / START 18:00', 'liveTime': '19:00–19:25',
         'tokutenTime': '19:40–20:40〈A〉', 'price': '¥1,000', 'salesWindow': '測試', 'url': 'https://t-dv.com/fake-a', 'urlLabel': '測試', 'highlight': '測試', 'ganttTag': '19:00',
         'startAt': f'{day(20)}T17:00:00+09:00', 'endAt': f'{day(20)}T20:40:00+09:00', 'salesStartAt': f'{day(-5)}T21:00:00+09:00', 'salesEndAt': f'{day(19)}T23:59:00+09:00'}
@@ -170,7 +166,7 @@ try:
     other = git('rev-parse', 'main')
     c, o = cli('publish')
     d = data()
-    ok('main 前進後重新套用、瀏覽器檢查並合併', c == 0 and '已送出新版' in o, o)
+    ok('main 前進後重新套用、瀏覽器檢查並合併', c == 0 and '已合併進本機 main' in o and '8032' not in o, o)
     ok('新活動和新時間都在，別人的新欄位也在', any(e['title'] == '假活動丙' for e in d['events']) and E(d)['liveTime'] == '19:30–19:55' and d.get('photoWall') == [{'id': 'x'}])
     ok('讀不到來源的活動還在', any(e['id'] == 'ev-fake-b' for e in d['events']))
     ok('歷史只往前加一個 commit', git('rev-parse', 'main~1') == other and '來源：https://timetreeapp.com' in git('log', '-1', '--format=%B'))
@@ -229,14 +225,95 @@ try:
     c, o = cli('finish')
     ok('finish 自動 push origin main 成功並更新 bare repo', c == 0 and bare_rev() == local_ok and 'git push origin main' in o and '【需要處理】' not in o and '已 push origin main' in (HOME / 'log.md').read_text('utf-8').splitlines()[-1], o)
 
-    # 2) push 失敗：不回滾本機 main，通知標示【需要處理】並清理工作副本
+    # 2) 遠端已有非衝突新 commit（例如新增 README.md）時，finish 自動同步並成功推送
+    remote_work = TMP / 'remote-work'
+    subprocess.run(['git', 'clone', '-q', '-b', 'main', str(bare), str(remote_work)], check=True)
+    rgit = lambda *a: subprocess.run(['git', '-C', str(remote_work), '-c', 'user.name=remote', '-c', 'user.email=remote@example.invalid', *a], capture_output=True, text=True, check=True).stdout.strip()
+    (remote_work / 'README.md').write_text('https://jruei.github.io/Archive-HzMe/\nremote non-conflict update\n', 'utf-8')
+    rgit('add', 'README.md')
+    rgit('commit', '-qm', 'remote update README')
+    rgit('push', '-q', 'origin', 'main')
+    remote_nc_sha = bare_rev()
+
+    cli('start')
+    ev_sync_ok = tt_event('905', '假活動己', day(37), '出演決定\n■ライブ\n16:00-16:25\n🔗 https://t-dv.com/fake-f')
+    run = fake_fetch([new, moved, ev_push_ok, ev_sync_ok])
+    cli('compare')
+    items_s = u.load(run / 'items.json')
+    k_sync = next((i['key'] for i in items_s if '假活動己' in i['title']), '')
+    rest_s = [i['key'] for i in items_s if i['key'] != k_sync]
+    u.save(run / 'changes.json', {
+        'summary': '測試遠端非衝突自動同步推送',
+        'changes': [{'op': 'event.add', 'kind': 'taiban', 'why': '新活動 假活動己',
+                     'source': ['https://timetreeapp.com/public_calendars/hzme/events/905'], 'handles': [k_sync],
+                     'event': {**{k: FAKE[k] for k in u.TEXT}, 'title': '假活動己', 'shortName': '假活動己',
+                               'url': 'https://t-dv.com/fake-f', 'liveTime': '16:00–16:25',
+                               'tokutenTime': '官方尚未公布特典會時間',
+                               'startAt': f'{day(37)}T16:00:00+09:00', 'endAt': f'{day(37)}T16:25:00+09:00'}}],
+        'skip': [{'key': k, 'reason': '測試'} for k in rest_s],
+    })
+    ok('遠端非衝突同步測試：apply', cli('apply')[0] == 0)
+    ok('遠端非衝突同步測試：publish', cli('publish')[0] == 0)
+    c, o = cli('finish')
+    synced_sha = git('rev-parse', 'main')
+    ok('遠端已有非衝突新 commit 時 finish 自動同步並成功推送',
+       c == 0 and bare_rev() == synced_sha and git('rev-parse', 'main~1') == remote_nc_sha
+       and 'remote non-conflict update' in (REPO / 'README.md').read_text('utf-8')
+       and any(e['title'] == '假活動己' for e in data()['events'])
+       and '已先同步遠端 origin/main 非衝突更動' in o and '【需要處理】' not in o
+       and synced_sha[:7] in (HOME / 'log.md').read_text('utf-8').splitlines()[-1]
+       and '已 push origin main' in (HOME / 'log.md').read_text('utf-8').splitlines()[-1], o)
+
+    # 3) 遠端有衝突新 commit 時，安全中止 rebase 並輸出【需要處理】（保留本機 main 不回滾）
+    rgit('pull', '-q', 'origin', 'main')
+    idx_txt = (remote_work / 'index.html').read_text('utf-8')
+    (remote_work / 'index.html').write_text(re.sub(r'\?v=[\w.-]+', '?v=remoteconflict99', idx_txt), 'utf-8')
+    rgit('add', 'index.html')
+    rgit('commit', '-qm', 'remote conflicting index.html version')
+    rgit('push', '-q', 'origin', 'main')
+    remote_conflict_sha = bare_rev()
+
+    cli('start')
+    ev_conflict = tt_event('906', '假活動庚', day(38), '出演決定\n■ライブ\n17:00-17:25\n🔗 https://t-dv.com/fake-g')
+    run = fake_fetch([new, moved, ev_push_ok, ev_sync_ok, ev_conflict])
+    cli('compare')
+    items_c = u.load(run / 'items.json')
+    k_conf = next((i['key'] for i in items_c if '假活動庚' in i['title']), '')
+    rest_c = [i['key'] for i in items_c if i['key'] != k_conf]
+    u.save(run / 'changes.json', {
+        'summary': '測試遠端衝突安全中止 rebase',
+        'changes': [{'op': 'event.add', 'kind': 'taiban', 'why': '新活動 假活動庚',
+                     'source': ['https://timetreeapp.com/public_calendars/hzme/events/906'], 'handles': [k_conf],
+                     'event': {**{k: FAKE[k] for k in u.TEXT}, 'title': '假活動庚', 'shortName': '假活動庚',
+                               'url': 'https://t-dv.com/fake-g', 'liveTime': '17:00–17:25',
+                               'tokutenTime': '官方尚未公布特典會時間',
+                               'startAt': f'{day(38)}T17:00:00+09:00', 'endAt': f'{day(38)}T17:25:00+09:00'}}],
+        'skip': [{'key': k, 'reason': '測試'} for k in rest_c],
+    })
+    ok('遠端衝突測試：apply', cli('apply')[0] == 0)
+    ok('遠端衝突測試：publish', cli('publish')[0] == 0)
+    local_conflict_sha = git('rev-parse', 'main')
+    c, o = cli('finish')
+    ok('遠端有衝突時安全中止 rebase、保留本機 main 並輸出【需要處理】',
+       c == 0 and git('rev-parse', 'main') == local_conflict_sha and bare_rev() == remote_conflict_sha
+       and git('status', '--porcelain') == ''
+       and not (REPO / '.git/rebase-merge').exists() and not (REPO / '.git/rebase-apply').exists()
+       and any(e['title'] == '假活動庚' for e in data()['events'])
+       and '【需要處理】' in o and 'rebase 衝突' in o and 'git rebase --abort' in o and '未回滾' in o
+       and 'push 失敗' in (HOME / 'log.md').read_text('utf-8').splitlines()[-1]
+       and not (HOME / 'current.json').exists() and not (HOME / 'work').exists(), o)
+
+    # 重設遠端回對齊本機 main，再測 remote hook 拒絕 push
+    git('push', '-q', '--force', 'origin', 'main')
+
+    # 4) push 失敗：不回滾本機 main，通知標示【需要處理】並清理工作副本
     hook = bare / 'hooks' / 'pre-receive'
     hook.write_text('#!/bin/sh\necho "remote rejected for test" >&2\nexit 1\n', 'utf-8')
     hook.chmod(0o755)
     bare_before = bare_rev()
     cli('start')
     ev_push_fail = tt_event('904', '假活動戊', day(36), '出演決定\n■ライブ\n15:00-15:25\n🔗 https://t-dv.com/fake-e')
-    run = fake_fetch([new, moved, ev_push_ok, ev_push_fail])
+    run = fake_fetch([new, moved, ev_push_ok, ev_sync_ok, ev_conflict, ev_push_fail])
     cli('compare')
     items_f = u.load(run / 'items.json')
     k_fail = next((i['key'] for i in items_f if '假活動戊' in i['title']), '')
@@ -262,16 +339,15 @@ try:
        and 'push 失敗' in (HOME / 'log.md').read_text('utf-8').splitlines()[-1]
        and not (HOME / 'current.json').exists() and not (HOME / 'work').exists(), o)
 
-    # 3) 沒有變動時不觸發 push（即使 remote hook 會擋）
+    # 5) 沒有變動時不觸發 push（即使 remote hook 會擋）
     cli('start')
-    run = fake_fetch([new, moved, ev_push_ok, ev_push_fail])
+    run = fake_fetch([new, moved, ev_push_ok, ev_sync_ok, ev_conflict, ev_push_fail])
     cli('compare')
     c, o = cli('finish')
     ok('沒有變動時不執行 push，不誤報 push 失敗', c == 0 and '沒有變動' in o and '【需要處理】' not in o, o)
 
     ok('main 是乾淨的，沒有留下暫存工作副本', git('status', '--porcelain') == '' and len(git('worktree', 'list').split('\n')) == 1)
 finally:
-    srv.shutdown()
     shutil.rmtree(TMP, ignore_errors=True)
 
 print(f'\n{done - len(bad)}/{done} 通過' + ('；失敗：' + '、'.join(bad) if bad else ''))

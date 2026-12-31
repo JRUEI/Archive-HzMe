@@ -9,7 +9,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get('HZME_UPDATE_HOME', '/Users/jonathan_mac_mini/orca/hzme-update'))
-LIVE = os.environ.get('HZME_LIVE_URL', 'http://127.0.0.1:8032/')
 PORT = int(os.environ.get('HZME_TEST_PORT', '8171'))
 JST = dt.timezone(dt.timedelta(hours=9))
 UA = 'Mozilla/5.0 (compatible; daily-page-check/1.0)'
@@ -1071,20 +1070,12 @@ def browser_check(run, work):
         raise Stop(f'測試用的 port {PORT} 被佔用，先查是誰在用，不要直接關掉')
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
-        with ThreadPoolExecutor(2) as ex:
-            (run / 'live').mkdir(exist_ok=True)
-            fa = ex.submit(browser, run, 'check', f'http://127.0.0.1:{PORT}/', run / 'shots')
-            fb = ex.submit(browser, run / 'live', 'check', LIVE, run / 'shots-before')
-            new = fa.result()
-            try:
-                old = fb.result()
-            except Exception:
-                old = {'errors': [], 'pages': []}  # 現站打不開時，新版不能有任何錯誤
+        new = browser(run, 'check', f'http://127.0.0.1:{PORT}/', run / 'shots')
     finally:
         srv.shutdown()
         srv.server_close()
-    clean = lambda r: {re.sub(r'http://[\d.]+:\d+/', '/', e) for e in r['errors']}
-    er = [f'新的錯誤：{e}' for e in sorted(clean(new) - clean(old))]
+    clean = {re.sub(r'http://[\d.]+:\d+/', '/', e) for e in new['errors']}
+    er = [f'頁面錯誤：{e}' for e in sorted(clean)]
     data = parse_data((work / 'js/data.js').read_text('utf-8'))
     for p in new['pages']:
         w = f"{p['width']}px #{p['route']}："
@@ -1098,19 +1089,9 @@ def browser_check(run, work):
             er.append(w + '影片清單不完整')
         if p['brokenText']:
             er.append(w + '畫面出現 undefined／NaN')
-        if p['overflow'] > 1 and not any(o['overflow'] > 1 for o in old['pages'] if (o['width'], o['route']) == (p['width'], p['route'])):
+        if p['overflow'] > 1:
             er.append(w + f"內容超出畫面 {p['overflow']}px")
     return er
-
-
-def live_version(work_or_main, sha):
-    """確認 8032 送出的檔案就是這個 commit。"""
-    for f in ('index.html', 'js/data.js', 'js/app.js'):
-        want = subprocess.run(['git', '-C', str(work_or_main), 'show', f'{sha}:{f}'], capture_output=True).stdout
-        with urllib.request.urlopen(urllib.parse.urljoin(LIVE, f) + f'?check={time.time():.0f}', timeout=10) as r:
-            if r.read() != want:
-                return f'{LIVE}{f} 還不是新版'
-    return ''
 
 
 def cmd_publish(a):
@@ -1154,15 +1135,7 @@ def cmd_publish(a):
         raise Stop(bad + '\n沒有合併。')
     git(m, 'merge', '--ff-only', '-q', sha)
     save(run / 'published.json', {'sha': sha, 'summary': plan['summary']})
-    print(f'已合併進本機 main：{sha[:7]}')
-    try:
-        bad = live_version(m, sha)
-    except OSError as e:
-        print(f'注意：{LIVE} 連不上（{e}）。資料已更新，請通知擁有者網站沒有在跑，不要自己重開。')
-        return
-    if bad:
-        raise Stop(f'{bad}。先執行 revert {sha[:7]}，再通知擁有者')
-    print(f'{LIVE} 已送出新版。接著執行 finish')
+    print(f'已合併進本機 main：{sha[:7]}。接著執行 finish 推送至線上網站')
 
 
 def cmd_revert(a):
@@ -1216,23 +1189,50 @@ def failing(log_text, day):
     return out
 
 
+def _git_net(m, *args, timeout=60):
+    return subprocess.run(
+        ['git', '-C', str(m), '-c', 'core.quotepath=false', *args],
+        capture_output=True, text=True, timeout=timeout,
+        stdin=subprocess.DEVNULL,
+        env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'},
+    )
+
+
+def _git_err(r):
+    lines = [ln.strip() for ln in (r.stderr or r.stdout or '未知錯誤').splitlines() if ln.strip()]
+    return ' / '.join(lines[-6:])[:500]
+
+
 def push_origin(m):
-    """若設有 origin remote，push main 觸發 GitHub Pages 部署。回傳 (status, error)。"""
+    """若設有 origin remote，先同步遠端非衝突更動（fetch + rebase），再 push main 觸發 GitHub Pages 部署。
+    回傳 (status, error, rebased)。"""
     if git(m, 'remote', 'get-url', 'origin', check=False).returncode != 0:
-        return 'skipped', ''
+        return 'skipped', '', False
+    if bad := main_problem(m):
+        return 'failed', bad.replace('\n', ' / '), False
     try:
-        r = subprocess.run(
-            ['git', '-C', str(m), 'push', 'origin', 'main'],
-            capture_output=True, text=True, timeout=60,
-            stdin=subprocess.DEVNULL,
-            env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'},
-        )
+        rf = _git_net(m, 'fetch', 'origin')
     except subprocess.TimeoutExpired:
-        return 'failed', 'git push origin main 逾時（60 秒）'
-    if r.returncode != 0:
-        lines = [ln.strip() for ln in (r.stderr or r.stdout or '未知錯誤').splitlines() if ln.strip()]
-        return 'failed', ' / '.join(lines[-6:])[:500]
-    return 'ok', ''
+        return 'failed', 'git fetch origin 逾時（60 秒）', False
+    if rf.returncode != 0:
+        return 'failed', f'git fetch origin 失敗：{_git_err(rf)}', False
+
+    rebased = False
+    if git(m, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/main', check=False).returncode == 0:
+        if git(m, 'merge-base', '--is-ancestor', 'refs/remotes/origin/main', 'HEAD', check=False).returncode != 0:
+            rr = git(m, 'rebase', 'refs/remotes/origin/main', check=False)
+            if rr.returncode != 0:
+                git(m, 'rebase', '--abort', check=False)
+                return 'failed', f'同步遠端 origin/main 時發生 rebase 衝突（已自動 git rebase --abort，本機 main 保持原狀）：{_git_err(rr)}', False
+            rebased = True
+
+    try:
+        rp = _git_net(m, 'push', 'origin', 'main')
+    except subprocess.TimeoutExpired:
+        return 'failed', 'git push origin main 逾時（60 秒）', rebased
+    if rp.returncode != 0:
+        return 'failed', _git_err(rp), rebased
+    return 'ok', '', rebased
 
 
 def cmd_finish(a):
@@ -1269,7 +1269,13 @@ def cmd_finish(a):
         if (posts := src(run, name)) and not undone:
             st['xSeen'][name] = str(max(int(p['id']) for p in posts))
     save(HOME / 'state.json', st)
-    push_status, push_err = push_origin(main_dir()) if pub else ('skipped', '')
+    m = main_dir()
+    push_status, push_err, rebased = push_origin(m) if pub else ('skipped', '', False)
+    if pub:
+        cur_sha = git(m, 'rev-parse', 'main')
+        if cur_sha != pub['sha']:
+            pub['sha'] = cur_sha
+            save(run / 'published.json', pub)
     log_summary = '沒有變動'
     if pub:
         suffix = '（已 push origin main）' if push_status == 'ok' else '（push 失敗）' if push_status == 'failed' else ''
@@ -1279,7 +1285,8 @@ def cmd_finish(a):
     print('=== 給擁有者的通知 ===')
     print(f"{'【需要處理】' if undone else '已更新'}（{pub['sha'][:7]}）：{pub['summary']}" if pub else '今天沒有變動，網站沒有改。')
     if push_status == 'ok':
-        print('線上部署：已自動執行 git push origin main，GitHub Actions 將部署至 GitHub Pages。')
+        sync_note = '（已先同步遠端 origin/main 非衝突更動）' if rebased else ''
+        print(f'線上部署：已自動執行 git push origin main{sync_note}，GitHub Actions 將部署至 GitHub Pages。')
     elif push_status == 'failed':
         print(f"【需要處理】git push origin main 失敗（本機 main 保留 {pub['sha'][:7]}，未回滾；線上 GitHub Pages 尚未同步，請手動檢查並執行 git push origin main）：{push_err}")
     for c in plan.get('changes', []) if pub else []:
