@@ -176,6 +176,7 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
   .ticket-photo { width: 156px; bottom: 92px; } /* 日期移到照片下面，臉才不會被切窄 */
   .spotlight-slots { padding: var(--s4) var(--s4) 0 var(--s5); }
   .spotlight-foot { padding: var(--s2) var(--s4) var(--s4) var(--s5); }
+  .spotlight-foot .btn { flex: 1 1 100%; min-width: 0; white-space: normal; }
 }
 @media (max-width: 720px) {
   .spotlight-box { display: block; }

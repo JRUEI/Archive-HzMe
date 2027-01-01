@@ -982,8 +982,17 @@
     // 被擋或貼文已刪時 iframe 一樣會觸發 load，所以改看它有沒有回報高度
     box.igTimer = setTimeout(() => {
       frame.remove();
-      box.classList.add('is-failed');
-      box.querySelector('.ig-note').textContent = '這篇貼文在這裡載不出來，請改在 Instagram 開啟。';
+      const img = document.createElement('img');
+      img.src = `https://www.instagram.com/p/${post.code}/media/?size=l`;
+      img.alt = post.desc;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('load', () => box.classList.add('is-ready'), { once: true });
+      img.addEventListener('error', () => {
+        box.classList.add('is-failed');
+        box.querySelector('.ig-note').textContent = '這篇照片無法載入，請改在 Instagram 開啟。';
+      }, { once: true });
+      box.append(img);
     }, IG_TIMEOUT);
   }
 
