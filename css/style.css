@@ -669,7 +669,7 @@ body.modal-open { overflow: hidden; }
 
   .ticket-stage { padding: 12px 16px; }
   .slot-row:not(.is-lead) .slot-name { grid-column: 1 / -1; }
-  .slot-row:not(.is-lead) .slot-time { grid-area: 1 / 2; text-align: right; }
+  .slot-row:not(.is-lead) .slot-time { grid-column: 1 / -1; } /* 跟其他列一樣：標籤、活動名、時間由上往下 */
   .spotlight-foot .btn { flex: 1 1 100%; }
 
   #schedule-head { margin-top: var(--s5); }
