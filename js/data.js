@@ -118,6 +118,18 @@ window.HZME_DATA = {
         "desc": "拿著落葉的照片"
       }
     ],
+    "instagramProfileImages": [
+      {
+        "url": "https://www.instagram.com/sui_hzme/",
+        "image": "assets/instagram/sui-kimono-profile.png",
+        "desc": "Instagram 個人頁照片：粉色和服"
+      },
+      {
+        "url": "https://www.instagram.com/sui_hzme/",
+        "image": "assets/instagram/sui-snowman-profile.png",
+        "desc": "Instagram 個人頁照片：聖誕樹前的雪人杯"
+      }
+    ],
     "shorts": {
       "solo": [
         {
