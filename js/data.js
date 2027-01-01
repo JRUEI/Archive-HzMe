@@ -83,6 +83,16 @@ window.HZME_DATA = {
     ],
     "instagram": [
       {
+        "url": "https://www.instagram.com/p/Dhp_GmcE100/",
+        "date": "2027-01-01",
+        "desc": "あけましておめでとうございます🎍 2027年もよろしくね！"
+      },
+      {
+        "url": "https://www.instagram.com/p/DhX9Eq6E_m5/",
+        "date": "2026-12-25",
+        "desc": "🧸🎄"
+      },
+      {
         "url": "https://www.instagram.com/p/DhXb0s6zMWf/",
         "date": "2026-12-25",
         "desc": "官方帳號發的聖誕裝照片"
