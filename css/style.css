@@ -146,7 +146,8 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
 .ticket-day { font-weight: 900; white-space: nowrap; }
 .ticket-day small { display: block; font-size: var(--fs-note); font-weight: 700; }
 .spotlight-title { font-size: var(--fs-note); font-weight: 700; text-wrap: balance; }
-.spotlight-slots { padding: var(--s4) var(--s5) 0 var(--s6); }
+.spotlight-slots { padding: var(--s4) var(--s5) 0 var(--s6); display: flex; flex-direction: column; }
+.slot-main, .slot-side { display: contents; }
 .slot-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s3); align-items: baseline; padding: var(--s1) 0; font-weight: 700; }
 .slot-label { background: var(--lane); color: var(--on-lane); padding: 2px var(--s2); font-weight: 800; white-space: nowrap; justify-self: start; }
 .slot-row:not(.is-lead) .slot-time { grid-column: 2; }
@@ -159,15 +160,16 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
 .time-main, .time-note { display: block; }
 .time-main { white-space: nowrap; font-weight: 800; }
 .time-note { color: var(--ink-2); line-height: 1.5; }
-.spotlight-foot { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s2) var(--s5) var(--s5) var(--s6); align-content: end; }
+/* 按鈕放在文字欄裡、排在最後一行文字下面；票面比文字高時往下貼底 */
+.spotlight-foot { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: auto; padding: var(--s2) 0 var(--s5); }
 @media (min-width: 1320px) {
   .spotlight-box { grid-template-columns: 332px minmax(0, 1fr) 436px; }
-  .spotlight-slots { grid-area: 1 / 2 / 3 / 4; display: grid; grid-template-columns: minmax(0, 1fr) 404px; column-gap: var(--s5); align-content: center; padding: var(--s4) 0 var(--s4) var(--s6); }
-  .slot-row { grid-column: 2; padding-right: var(--s5); align-self: start; }
-  .slot-row.is-lead { grid-column: 1; grid-row: span 3; align-self: center; padding: 0; }
+  .spotlight-slots { grid-area: 1 / 2 / 3 / 4; display: grid; grid-template-columns: minmax(0, 1fr) 404px; column-gap: var(--s5); align-items: center; padding: var(--s4) 0 var(--s4) var(--s6); }
+  .slot-main { display: block; }
+  .slot-side { display: flex; flex-direction: column; padding-right: var(--s5); }
+  .slot-row.is-lead { padding: 0; }
   .slot-row.is-lead .time-main { font-size: 3.75rem; line-height: 1.2; }
-  .slot-row:last-child:not(.is-lead) { margin-bottom: 60px; }
-  .spotlight-foot { grid-area: 2 / 3; z-index: 1; padding: 0 0 var(--s5) var(--s6); }
+  .spotlight-foot { margin-top: 0; padding: var(--s3) 0 0; }
 }
 @media (max-width: 900px) {
   .spotlight-box { grid-template-columns: 284px minmax(0, 1fr); }
@@ -175,7 +177,7 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
   .ticket-num { width: 100px; }
   .ticket-photo { width: 156px; bottom: 92px; } /* 日期移到照片下面，臉才不會被切窄 */
   .spotlight-slots { padding: var(--s4) var(--s4) 0 var(--s5); }
-  .spotlight-foot { padding: var(--s2) var(--s4) var(--s4) var(--s5); }
+  .spotlight-foot { padding: var(--s2) 0 var(--s4); }
   .spotlight-foot .btn { flex: 1 1 100%; min-width: 0; white-space: normal; }
 }
 @media (max-width: 720px) {
@@ -189,7 +191,7 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
   .ticket-day small { display: inline; }
   .spotlight-slots { padding: 10px 14px 0; }
   .slot-row.is-lead .slot-name { font-size: var(--fs-sub); margin-top: 2px; }
-  .spotlight-foot { padding: var(--s2) 14px 14px; }
+  .spotlight-foot { padding: var(--s2) 0 14px; }
 }
 
 /* ---------- 篩選＝圖例 ---------- */

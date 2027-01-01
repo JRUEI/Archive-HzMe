@@ -379,11 +379,27 @@
         <span class="slot-name">${name}</span>
         ${time ? `<span class="slot-time">${timeHtml(time)}</span>` : ''}
       </div>`;
-    const rows = [
+    const leadRows = [
       ...todays.map(({ ev }) => row(ev.lane, '今日', ev.shortName, ev.liveTime, true)),
-      ...(next ? [row(next.ev.lane, `下一場 ${mmdd(jstDate(next.st.start))}`, next.ev.shortName, next.ev.liveTime, !todays.length)] : []),
+      ...(next && !todays.length ? [row(next.ev.lane, `下一場 ${mmdd(jstDate(next.st.start))}`, next.ev.shortName, next.ev.liveTime, true)] : [])
+    ];
+    const sideRows = [
+      ...(next && todays.length ? [row(next.ev.lane, `下一場 ${mmdd(jstDate(next.st.start))}`, next.ev.shortName, next.ev.liveTime, false)] : []),
       ...sales.map(({ ev, st }) => row(ev.lane, st.text.split('｜')[0], ev.shortName))
     ];
+    const rows = [...leadRows, ...sideRows];
+    // 同一家商店同時有好幾項在賣時，只放一顆按鈕連到商店首頁，免得出現好幾顆長得一樣的購買鈕
+    const shops = new Map();
+    sales.forEach(({ ev }) => {
+      const host = new URL(ev.url).host;
+      if (!shops.has(host)) shops.set(host, []);
+      shops.get(host).push(ev);
+    });
+    const shopBtns = [...shops].map(([host, evs]) => {
+      const one = evs.length === 1;
+      const label = one ? evs[0].urlLabel : `前往 ${evs[0].shortName.split('：')[0]}`;
+      return `<a class="btn btn-sm btn-online" href="${one ? evs[0].url : `https://${host}/`}" target="_blank" rel="noopener">${label} ↗</a>`;
+    });
     const main = todays[0] || next;
     const status = todays.length ? '今天有 HzMe 的現場活動' : doneToday ? '今天的現場活動已結束' : next ? '今天沒有現場活動' : '目前沒有已公布的後續場次';
     $('today-spotlight').innerHTML = `
@@ -393,10 +409,15 @@
         <span class="ticket-day">TODAY ${mmdd(today, '.')}（${WEEKDAYS[new Date(ymdUTC(today)).getUTCDay()]}）<small>日本時間</small></span>
         ${rows.length ? `<span class="spotlight-title">${status}</span>` : ''}
       </div>
-      <div class="spotlight-slots">${rows.join('') || `<p class="slot-empty">${status}</p>`}</div>
-      <div class="spotlight-foot">
-        ${main ? `<button class="btn btn-sm btn-primary" data-jump-id="${main.ev.id}">看${todays.length ? '今日' : '下一場'}詳情 ↓</button>` : ''}
-        ${sales.map(({ ev }) => `<a class="btn btn-sm btn-online" href="${ev.url}" target="_blank" rel="noopener">${ev.urlLabel} ↗</a>`).join('')}
+      <div class="spotlight-slots">
+        <div class="slot-main">${leadRows.join('') || (rows.length ? '' : `<p class="slot-empty">${status}</p>`)}</div>
+        <div class="slot-side">
+          ${sideRows.join('')}
+          <div class="spotlight-foot">
+            ${main ? `<button class="btn btn-sm btn-primary" data-jump-id="${main.ev.id}">看${todays.length ? '今日' : '下一場'}詳情 ↓</button>` : ''}
+            ${shopBtns.join('')}
+          </div>
+        </div>
       </div>
     `;
     glue($('today-spotlight'));
