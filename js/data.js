@@ -81,6 +81,26 @@ window.HZME_DATA = {
         "desc": "HzMe 官方頻道的 Shorts"
       }
     ],
+    "photoPosts": [
+      {
+        "url": "https://x.com/sui_hzme/status/2138651706590396509",
+        "platform": "x",
+        "image": "https://pbs.twimg.com/media/Ha4BJ_Tb0AAyMXY.jpg?name=orig",
+        "imageWidth": 799,
+        "imageHeight": 1199,
+        "date": "2027-01-01",
+        "desc": "2027 元旦粉色振袖照片"
+      },
+      {
+        "url": "https://x.com/sui_hzme/status/2136406246140101087",
+        "platform": "x",
+        "image": "https://pbs.twimg.com/media/HaYKJ9jasAAWqtb.jpg?name=orig",
+        "imageWidth": 1366,
+        "imageHeight": 2048,
+        "date": "2026-12-25",
+        "desc": "聖誕樹前手持雪人杯的近照"
+      }
+    ],
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DhXb0s6zMWf/",

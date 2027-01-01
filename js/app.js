@@ -949,31 +949,50 @@
     });
   }
 
-  // IG 照片牆：官方嵌入頁，捲到附近才載入
-  // 加一篇：data.js 的 sui.instagram 加一筆，新的放前面。url 只收照片貼文（/p/），date 是日本時間，查不到就不寫；
-  // desc 加「」的是她貼文文字的中譯。data.js 要維持純 JSON，不能寫註解，否則每日更新會停下來
+  // 翠的照片牆：Instagram 貼文用官方嵌入頁，其他已核對的官方圖片來源直接載入；捲到附近才載入
+  // Instagram 貼文放在 data.js 的 sui.instagram；核對過的其他來源放在 sui.photoPosts，新的項目放前面
   const IG_TIMEOUT = 12000;
-  const igPosts = (DATA.sui.instagram || [])
-    .map((p) => ({ ...p, code: (/instagram\.com\/(?:[\w.]+\/)?p\/([\w-]+)/.exec(p.url) || [])[1] }))
-    .filter((p) => p.code);
+  const igPosts = [...(DATA.sui.photoPosts || []), ...(DATA.sui.instagram || [])]
+    .map((p) => ({ ...p, platform: p.platform || 'instagram', code: (/instagram\.com\/(?:[\w.]+\/)?p\/([\w-]+)/.exec(p.url) || [])[1] }))
+    .filter((p) => p.code || (p.platform === 'x' && p.image));
 
   function igCardHtml(p) {
     const [y, m, d] = (p.date || '').split('-');
+    const sourceLabel = p.platform === 'x' ? '在 X 開啟' : '在 Instagram 開啟';
     return `
       <div class="ig-cell"><article class="ig-card">
         <div class="ig-stub">
           ${p.date ? `<time class="ig-date" datetime="${esc(p.date)}"><span class="ig-date-main">${m}.${d}</span><span class="ig-date-year">${y}</span></time>` : ''}
           <svg class="glyph ig-num" aria-hidden="true" focusable="false"><use href="#g-07-line" /></svg>
           <p class="ig-desc">${esc(p.desc)}</p>
-          <a class="btn ig-open" href="https://www.instagram.com/p/${p.code}/" target="_blank" rel="noopener">在 Instagram 開啟</a>
+          <a class="btn ig-open" href="${esc(p.url)}" target="_blank" rel="noopener">${sourceLabel}</a>
         </div>
-        <div class="ig-frame" data-ig="${p.code}"><p class="ig-note" role="status">貼文載入中…</p></div>
+        <div class="ig-frame" data-ig="${p.code || ''}"><p class="ig-note" role="status">貼文載入中…</p></div>
       </article></div>`;
   }
 
   function loadIgPost(box) {
-    if (box.querySelector('iframe')) return;
+    if (box.querySelector('iframe, img')) return;
     const post = igPosts.find((p) => p.code === box.dataset.ig);
+    if (!post) {
+      const postUrl = box.closest('.ig-card').querySelector('.ig-open').href;
+      const imagePost = igPosts.find((p) => p.platform === 'x' && p.url === postUrl);
+      if (!imagePost) return;
+      const img = document.createElement('img');
+      img.src = imagePost.image;
+      img.alt = imagePost.desc;
+      img.width = Number(imagePost.imageWidth) || 0;
+      img.height = Number(imagePost.imageHeight) || 0;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('load', () => box.classList.add('is-ready'), { once: true });
+      img.addEventListener('error', () => {
+        box.classList.add('is-failed');
+        box.querySelector('.ig-note').textContent = '這張照片在這裡載不出來，請改看原文。';
+      }, { once: true });
+      box.append(img);
+      return;
+    }
     const frame = document.createElement('iframe');
     frame.title = `Instagram 貼文：${post.desc}`;
     frame.setAttribute('scrolling', 'no');

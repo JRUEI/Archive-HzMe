@@ -371,6 +371,7 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
 .ig-frame::before { content: ''; display: block; height: calc(133.4cqw + 207px); }
 .ig-frame.is-ready::before, .ig-frame.is-failed::before, .ig-frame.is-ready .ig-note { display: none; }
 .ig-frame iframe { display: block; width: 100%; border: 0; }
+.ig-frame > img { display: block; width: 100%; height: auto; }
 .ig-frame:not(.is-ready) iframe { position: absolute; inset: var(--notch) 0 0; height: 100%; opacity: 0; }
 .ig-note { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: var(--s4); color: var(--ink-2); }
 .ig-frame.is-failed .ig-note { position: static; padding: var(--s5) var(--s4); }
