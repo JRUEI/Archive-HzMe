@@ -949,43 +949,30 @@
     });
   }
 
-  // IG 照片牆：官方嵌入頁和使用者提供的個人頁截圖，捲到附近才載入
+  // IG 照片牆：官方嵌入頁，捲到附近才載入
+  // 加一篇：data.js 的 sui.instagram 加一筆，新的放前面。url 只收照片貼文（/p/），date 是日本時間，查不到就不寫；
+  // desc 加「」的是她貼文文字的中譯。data.js 要維持純 JSON，不能寫註解，否則每日更新會停下來
   const IG_TIMEOUT = 12000;
-  const igPosts = [...(DATA.sui.instagramProfileImages || []), ...(DATA.sui.instagram || [])]
+  const igPosts = (DATA.sui.instagram || [])
     .map((p) => ({ ...p, code: (/instagram\.com\/(?:[\w.]+\/)?p\/([\w-]+)/.exec(p.url) || [])[1] }))
-    .filter((p) => p.code || p.image);
+    .filter((p) => p.code);
 
   function igCardHtml(p) {
     const [y, m, d] = (p.date || '').split('-');
-    const profileImage = !p.code && !!p.image;
     return `
       <div class="ig-cell"><article class="ig-card">
         <div class="ig-stub">
           ${p.date ? `<time class="ig-date" datetime="${esc(p.date)}"><span class="ig-date-main">${m}.${d}</span><span class="ig-date-year">${y}</span></time>` : ''}
           <svg class="glyph ig-num" aria-hidden="true" focusable="false"><use href="#g-07-line" /></svg>
           <p class="ig-desc">${esc(p.desc)}</p>
-          <a class="btn ig-open" href="${esc(p.url)}" target="_blank" rel="noopener">在 Instagram 開啟</a>
+          <a class="btn ig-open" href="https://www.instagram.com/p/${p.code}/" target="_blank" rel="noopener">在 Instagram 開啟</a>
         </div>
-        <div class="ig-frame" data-ig="${p.code || ''}" data-image="${profileImage ? esc(p.image) : ''}"><p class="ig-note" role="status">貼文載入中…</p></div>
+        <div class="ig-frame" data-ig="${p.code}"><p class="ig-note" role="status">貼文載入中…</p></div>
       </article></div>`;
   }
 
   function loadIgPost(box) {
-    if (box.querySelector('iframe, img')) return;
-    if (box.dataset.image) {
-      const img = document.createElement('img');
-      img.src = box.dataset.image;
-      img.alt = box.closest('.ig-card').querySelector('.ig-desc').textContent;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.addEventListener('load', () => box.classList.add('is-ready'), { once: true });
-      img.addEventListener('error', () => {
-        box.classList.add('is-failed');
-        box.querySelector('.ig-note').textContent = '這張照片在這裡載不出來，請改看 Instagram 個人頁。';
-      }, { once: true });
-      box.append(img);
-      return;
-    }
+    if (box.querySelector('iframe')) return;
     const post = igPosts.find((p) => p.code === box.dataset.ig);
     const frame = document.createElement('iframe');
     frame.title = `Instagram 貼文：${post.desc}`;
