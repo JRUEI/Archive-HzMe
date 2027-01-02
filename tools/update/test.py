@@ -107,6 +107,9 @@ try:
     broken('IG 連結格式錯誤', 'IG 貼文連結格式錯誤', lambda d: d['sui']['instagram'][0].update(url='https://example.com/p/abc/'))
     broken('IG 代碼重複', 'IG 貼文代碼重複', lambda d: d['sui']['instagram'].append(copy.deepcopy(d['sui']['instagram'][0])))
     broken('IG 說明缺少', 'IG 貼文說明缺少', lambda d: d['sui']['instagram'][0].update(desc=''))
+    broken('IG 類型無效', 'IG 貼文類型', lambda d: d['sui']['instagram'][0].update(kind='video'))
+    ok('IG HTML 分類：GraphSidecar 判為 carousel', u.classify_ig_html('{"__typename":"GraphSidecar"}') == 'carousel')
+    ok('IG HTML 分類：GraphImage 判為 single', u.classify_ig_html('{"__typename":"GraphImage"}') == 'single')
     ok('擋下：不是合法的 JSON', u.validate(text.replace('"events": [', '"events": [,', 1), text)[0].startswith('data.js 格式錯誤'))
     ok('擋下：重複的欄位名稱', '重複的欄位' in u.validate(text.replace('"updatedAt"', '"updatedAt": "2026-01-01",\n  "updatedAt"', 1), text)[0])
 

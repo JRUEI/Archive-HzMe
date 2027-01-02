@@ -85,47 +85,56 @@ window.HZME_DATA = {
       {
         "url": "https://www.instagram.com/p/Dhp_GmcE100/",
         "date": "2027-01-01",
-        "desc": "あけましておめでとうございます🎍 2027年もよろしくね！"
+        "desc": "あけましておめでとうございます🎍 2027年もよろしくね！",
+        "kind": "carousel"
       },
       {
         "url": "https://www.instagram.com/p/DhX9Eq6E_m5/",
         "date": "2026-12-25",
-        "desc": "🧸🎄"
+        "desc": "🧸🎄",
+        "kind": "carousel"
       },
       {
         "url": "https://www.instagram.com/p/DhXb0s6zMWf/",
         "date": "2026-12-25",
-        "desc": "官方帳號發的聖誕裝照片"
+        "desc": "官方帳號發的聖誕裝照片",
+        "kind": "single"
       },
       {
         "url": "https://www.instagram.com/p/DhVfy81k-Dv/",
         "date": "2026-12-25",
-        "desc": "本人發的聖誕裝照片"
+        "desc": "本人發的聖誕裝照片",
+        "kind": "carousel"
       },
       {
         "url": "https://www.instagram.com/p/Dg7ZwUvzrw6/",
         "date": "2026-12-14",
-        "desc": "「回老家時和阿嬤」"
+        "desc": "「回老家時和阿嬤」",
+        "kind": "single"
       },
       {
         "url": "https://www.instagram.com/p/DgZ9CtNk8Ta/",
         "date": "2026-12-01",
-        "desc": "「秋天一下子就結束了呢」"
+        "desc": "「秋天一下子就結束了呢」",
+        "kind": "carousel"
       },
       {
         "url": "https://www.instagram.com/p/DgZ8Ic6EzYA/",
         "date": "2026-12-01",
-        "desc": "去福岡的機場穿搭"
+        "desc": "去福岡的機場穿搭",
+        "kind": "carousel"
       },
       {
         "url": "https://www.instagram.com/p/Df9r4WQk4y3/",
         "date": "2026-11-20",
-        "desc": "「只看著我就好喔」"
+        "desc": "「只看著我就好喔」",
+        "kind": "carousel"
       },
       {
         "url": "https://www.instagram.com/p/DfuLc5dkzle/",
         "date": "2026-11-14",
-        "desc": "拿著落葉的照片"
+        "desc": "拿著落葉的照片",
+        "kind": "carousel"
       }
     ],
     "shorts": {

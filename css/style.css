@@ -369,10 +369,15 @@ h1, h2, h3, h4 { font-weight: 900; line-height: 1.35; }
 .ig-num { display: none; }
 .ig-desc { grid-row: 2; grid-column: 1 / -1; font-weight: 700; line-height: 1.5; text-wrap: balance; }
 .ig-open { grid-column: 2; }
-/* 票面以原生 img 維持自然比例（width: 100%; height: auto），不論直圖、方圖、橫圖都不會被拉伸變形 */
-.ig-frame { position: relative; container-type: inline-size; padding-top: var(--notch); background: var(--white); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.ig-frame::before { content: ''; display: block; width: 100%; aspect-ratio: 3 / 4; }
+/* 票面依貼文類型分流：單圖（is-single）用原生 img 維持自然比例；多圖輪播（is-embed）用 IG 官方嵌入保留左右翻頁 */
+.ig-frame { position: relative; container-type: inline-size; padding-top: var(--notch); background: var(--white); }
+.ig-frame.is-single { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; overflow: hidden; }
+.ig-cell:has(.is-single) { align-self: start; }
+.ig-frame.is-single::before { content: ''; display: block; width: 100%; aspect-ratio: 3 / 4; }
+.ig-frame.is-embed::before { content: ''; display: block; height: calc(133.4cqw + 207px); }
 .ig-frame.is-ready::before, .ig-frame.is-failed::before, .ig-frame.is-ready .ig-note { display: none; }
+.ig-frame iframe { display: block; width: 100%; border: 0; }
+.ig-frame.is-embed:not(.is-ready) iframe { position: absolute; inset: var(--notch) 0 0; height: 100%; opacity: 0; }
 .ig-media-link { display: block; width: 100%; line-height: 0; text-decoration: none; }
 .ig-media-link:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; }
 .ig-photo { display: block; width: 100%; height: auto; max-width: 100%; object-fit: contain; transition: opacity 0.18s ease; }

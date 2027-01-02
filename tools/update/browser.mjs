@@ -143,20 +143,16 @@ async function check(b, base, shots) {
           }
           row.scrollLeft = 0;
         })()`);
-        for (let t = 0; t < 30; t++) {
+        for (let t = 0; t < 40; t++) {
           const settled = await p.eval(`(() => {
             const frames = [...document.querySelectorAll('.ig-frame')];
             if (!frames.length) return true;
-            return frames.every((f) => {
-              if (f.classList.contains('is-failed')) return true;
-              const img = f.querySelector('.ig-photo');
-              return img && img.complete;
-            });
+            return frames.every((f) => f.classList.contains('is-ready') || f.classList.contains('is-failed'));
           })()`);
           if (settled) break;
           await sleep(250);
         }
-        await sleep(200);
+        await sleep(250);
       }
       const info = await p.eval(`(() => {
         const q = (s) => document.querySelectorAll(s).length;
@@ -181,6 +177,14 @@ async function check(b, base, shots) {
             });
           }
         }
+        const brokenEmbeds = [];
+        for (const box of document.querySelectorAll('.ig-frame.is-embed.is-ready')) {
+          const f = box.querySelector('iframe');
+          const r = f ? f.getBoundingClientRect() : null;
+          if (!r || r.width < 200 || r.height < 300) {
+            brokenEmbeds.push({ code: box.dataset.ig || '', rect: r ? [Math.round(r.width), Math.round(r.height)] : null });
+          }
+        }
         return {
           title: document.title, shown: document.querySelector('.view-section.active')?.id || '',
           updated: document.getElementById('data-updated')?.textContent, dataUpdatedAt: D?.updatedAt,
@@ -190,10 +194,14 @@ async function check(b, base, shots) {
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           igCheck: {
             cards: q('.ig-card'),
-            iframes: q('.ig-frame iframe'),
+            singleCards: q('.ig-frame[data-ig-kind="single"]'),
+            carouselCards: q('.ig-frame[data-ig-kind="carousel"]'),
+            singleIframes: q('.ig-frame[data-ig-kind="single"] iframe'),
+            readyEmbeds: q('.ig-frame.is-embed.is-ready'),
             loaded: igLoaded,
             failed: q('.ig-frame.is-failed'),
             distorted: igDistorted,
+            brokenEmbeds,
           },
         };
       })()`);

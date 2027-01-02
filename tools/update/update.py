@@ -1018,6 +1018,8 @@ def validate(text, base_text=None):
                 er.append(f'IG 貼文說明缺少或含有不允許的字元：{u}')
             if p.get('date') and not real_date(p['date']):
                 er.append(f"IG 貼文日期格式錯誤：{p.get('date')}")
+            if p.get('kind') not in ('carousel', 'single'):
+                er.append(f"IG 貼文類型（kind）缺少或無效（應為 carousel 或 single，可用 ig-classify 自動判斷）：{u}")
         if base_text:
             er += compare_base(d, parse_data(base_text), {'shorts': ids, 'videos': vids})
     except (KeyError, TypeError, AttributeError, ValueError) as e:
@@ -1109,13 +1111,20 @@ def browser_check(run, work):
             er.append(w + f"內容超出畫面 {p['overflow']}px")
         if p['route'] == 'sui':
             ig = p.get('igCheck') or {}
-            want_ig = len(data['sui'].get('instagram', []))
+            ig_list = data['sui'].get('instagram', [])
+            want_ig = len(ig_list)
+            want_single = sum(1 for x in ig_list if x.get('kind') != 'carousel')
+            want_carousel = sum(1 for x in ig_list if x.get('kind') == 'carousel')
             if ig.get('cards') != want_ig:
                 er.append(w + f"IG 卡片數量不符（畫面 {ig.get('cards')}，資料 {want_ig}）")
-            if ig.get('iframes'):
-                er.append(w + f"IG 照片牆出現不應使用的 iframe（{ig['iframes']} 個）")
+            if ig.get('singleCards') != want_single or ig.get('carouselCards') != want_carousel:
+                er.append(w + f"IG 單圖／輪播分流數量不符（畫面 {ig.get('singleCards')}/{ig.get('carouselCards')}，資料 {want_single}/{want_carousel}）")
+            if ig.get('singleIframes'):
+                er.append(w + f"IG 單圖卡片出現不應使用的 iframe（{ig['singleIframes']} 個）")
             for bad in ig.get('distorted', []):
                 er.append(w + f"IG 照片 {bad.get('code')} 比例失真（原圖 {bad.get('nat')}，顯示 {bad.get('ren')}，誤差 {bad.get('diff')}）")
+            for bad in ig.get('brokenEmbeds', []):
+                er.append(w + f"IG 輪播嵌入 {bad.get('code')} 尺寸異常（{bad.get('rect')}）")
     return er
 
 
@@ -1329,6 +1338,41 @@ def cmd_finish(a):
     drop_work()
 
 
+def classify_ig_html(html):
+    """從 Instagram /p/{code}/embed/ HTML 判斷貼文類型：多圖輪播為 carousel，單圖為 single。"""
+    return 'carousel' if ('GraphSidecar' in html or 'edge_sidecar_to_children' in html) else 'single'
+
+
+def detect_ig_kind(url):
+    m = re.fullmatch(r'https://www\.instagram\.com/(?:[\w.]+/)?p/([\w-]+)/?', url or '')
+    if not m:
+        raise Stop(f'IG 貼文連結格式錯誤：{url}')
+    html = http_get(f"https://www.instagram.com/p/{m.group(1)}/embed/")
+    return classify_ig_html(html)
+
+
+def cmd_ig_classify(a):
+    path = Path(a.file) if a.file else Path(__file__).resolve().parents[2] / 'js/data.js'
+    d = parse_data(path.read_text('utf-8'))
+    changed = 0
+    for p in d['sui'].get('instagram', []):
+        if a.all or p.get('kind') not in ('carousel', 'single'):
+            kind = detect_ig_kind(p.get('url', ''))
+            if p.get('kind') != kind:
+                p['kind'] = kind
+                changed += 1
+            print(f"{p['url']} -> {kind}")
+    text = dump_data(d)
+    er = validate(text)
+    if er:
+        raise Stop('分類後驗證沒過：\n' + '\n'.join(f'- {x}' for x in er))
+    if changed:
+        path.write_text(text, 'utf-8')
+        print(f'已更新 {changed} 筆 IG 貼文類型並寫入 {path}')
+    else:
+        print('全部 IG 貼文皆已標記正確類型，沒有變更')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     s = p.add_subparsers(dest='cmd', required=True)
@@ -1338,11 +1382,14 @@ def main():
     v = s.add_parser('validate')
     v.add_argument('--file')
     v.add_argument('--base')
+    ic = s.add_parser('ig-classify')
+    ic.add_argument('--file')
+    ic.add_argument('--all', action='store_true')
     s.add_parser('publish').add_argument('--co-author', default='')
     s.add_parser('revert').add_argument('commit')
     a = p.parse_args()
     try:
-        globals()[f'cmd_{a.cmd}'](a)
+        globals()[f"cmd_{a.cmd.replace('-', '_')}"] (a)
     except Stop as e:
         print(f'停止：{e}', file=sys.stderr)
         return 1

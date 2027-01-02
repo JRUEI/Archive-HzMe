@@ -970,16 +970,21 @@
     });
   }
 
-  // IG 照片牆：直連 IG 官方媒體端點（/media/?size=l），捲到附近才載入，避免 /embed/ 單圖 srcset 混入 1:1 方圖被拉直
-  // 加一篇：data.js 的 sui.instagram 加一筆，新的放前面。url 只收照片貼文（/p/），date 是日本時間，查不到就不寫；
-  // desc 加「」的是她貼文文字的中譯。data.js 要維持純 JSON，不能寫註解，否則每日更新會停下來
+  // IG 照片牆：依貼文類型分流，捲到附近才載入
+  // 多圖輪播（kind: "carousel"）用官方 /embed/ 保留左右切換；單圖（kind: "single"，預設）直連 /media/?size=l 避開 /embed/ 單圖 srcset 1:1 拉伸缺陷
+  // 加一篇：data.js 的 sui.instagram 加一筆並執行 `python3 tools/update/update.py ig-classify` 自動標記 kind
   const IG_TIMEOUT = 12000;
   const igPosts = (DATA.sui.instagram || [])
-    .map((p) => ({ ...p, code: (/instagram\.com\/(?:[\w.]+\/)?p\/([\w-]+)/.exec(p.url) || [])[1] }))
+    .map((p) => ({
+      ...p,
+      code: (/instagram\.com\/(?:[\w.]+\/)?p\/([\w-]+)/.exec(p.url) || [])[1],
+      kind: p.kind === 'carousel' ? 'carousel' : 'single',
+    }))
     .filter((p) => p.code);
 
   function igCardHtml(p) {
     const [y, m, d] = (p.date || '').split('-');
+    const modeCls = p.kind === 'carousel' ? 'is-embed' : 'is-single';
     return `
       <div class="ig-cell"><article class="ig-card">
         <div class="ig-stub">
@@ -988,14 +993,14 @@
           <p class="ig-desc">${esc(p.desc)}</p>
           <a class="btn ig-open" href="https://www.instagram.com/p/${p.code}/" target="_blank" rel="noopener">在 Instagram 開啟</a>
         </div>
-        <div class="ig-frame" data-ig="${p.code}"><p class="ig-note" role="status">貼文載入中…</p></div>
+        <div class="ig-frame ${modeCls}" data-ig="${p.code}" data-ig-kind="${p.kind}"><p class="ig-note" role="status">貼文載入中…</p></div>
       </article></div>`;
   }
 
-  function loadIgPost(box) {
+  function loadIgSingle(box, post) {
     if (box.querySelector('.ig-media-link')) return;
-    const post = igPosts.find((p) => p.code === box.dataset.ig);
-    if (!post) return;
+    box.classList.remove('is-embed');
+    box.classList.add('is-single');
     const link = document.createElement('a');
     link.className = 'ig-media-link';
     link.href = `https://www.instagram.com/p/${post.code}/`;
@@ -1034,6 +1039,51 @@
     box.append(link);
     if (img.complete && img.naturalWidth > 0) done();
   }
+
+  function loadIgCarousel(box, post) {
+    if (box.querySelector('iframe')) return;
+    const frame = document.createElement('iframe');
+    frame.title = `Instagram 貼文：${post.desc}`;
+    frame.setAttribute('scrolling', 'no');
+    frame.src = `https://www.instagram.com/p/${post.code}/embed/`;
+    box.append(frame);
+    // 逾時未回報高度時回退為原比例單圖，避免整張卡片空白或拉伸
+    box.igTimer = setTimeout(() => {
+      if (box.classList.contains('is-ready')) return;
+      frame.remove();
+      loadIgSingle(box, post);
+    }, IG_TIMEOUT);
+  }
+
+  function loadIgPost(box) {
+    const post = igPosts.find((p) => p.code === box.dataset.ig);
+    if (!post) return;
+    if (post.kind === 'carousel') loadIgCarousel(box, post);
+    else loadIgSingle(box, post);
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.instagram.com') return;
+    const frame = [...document.querySelectorAll('.ig-frame.is-embed iframe')].find((f) => f.contentWindow === e.source);
+    if (!frame) return;
+    let msg = e.data;
+    try {
+      if (typeof msg === 'string') msg = JSON.parse(msg);
+    } catch (err) {
+      return;
+    }
+    const height = msg && msg.type === 'MEASURE' && msg.details ? Number(msg.details.height) : 0;
+    if (!(height > 0)) return;
+    const box = frame.parentElement;
+    const apply = () => {
+      box.classList.add('is-ready');
+      frame.style.height = `${Math.ceil(height)}px`;
+    };
+    clearTimeout(box.igTimer);
+    // IG 重新量高度時會先報一個錯的小數字、馬上再更正，所以第二次起等它停下來才套用
+    if (box.classList.contains('is-ready')) box.igTimer = setTimeout(apply, 150);
+    else apply();
+  });
 
   function renderIgWall() {
     if (!igPosts.length) return;
