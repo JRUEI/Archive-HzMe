@@ -1332,8 +1332,8 @@
           ${DATA.videos
             .filter((v) => typeOf(v).group === g.key)
             .map((v) => `
-            <button type="button" class="video-btn" data-vid="${v.id}" aria-pressed="false">
-              <span class="video-btn-song">${songOf(v).title}</span>
+            <button type="button" class="video-btn" data-vid="${v.id}" aria-pressed="false" title="${esc(songOf(v).title)}">
+              <span class="video-btn-song">${esc(songOf(v).title)}</span>
               <span class="video-btn-type">${typeOf(v).label}・${v.duration}</span>
             </button>`)
             .join('')}
@@ -1369,6 +1369,7 @@
 
     $('mv-title').innerHTML = `<span class="mv-song" lang="ja">${esc(song.title)}</span><span class="mv-kind">（${typeOf(v).label}）</span>`;
     $('mv-title').classList.toggle('is-long', [...song.title].length > 6);
+    $('mv-title').classList.toggle('is-xlong', [...song.title].length > 14);
     $('mv-desc').textContent = sync
       ? song.analysis.intro
       : pending

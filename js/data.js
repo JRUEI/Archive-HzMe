@@ -2597,14 +2597,6 @@ window.HZME_DATA = {
       "duration": "12:32",
       "published": "2026-12-27",
       "note": "HzMe 官方頻道《へるちゅーぶ》影片。"
-    },
-    {
-      "id": "-zbStK2ISM0",
-      "songId": "yon-piece-vol2-op",
-      "type": "live",
-      "duration": "2:22",
-      "published": "2026-12-28",
-      "note": "四團合同公演『YON PIECE vol.2 -伝説は始まった-』（2026/12/24，Zepp Shinjuku）開場影片。"
     }
   ],
   "songs": {
@@ -7725,18 +7717,6 @@ window.HZME_DATA = {
         {
           "label": "YouTube 官方影片",
           "url": "https://www.youtube.com/watch?v=bRHlHlX--U8"
-        }
-      ],
-      "analysis": null
-    },
-    "yon-piece-vol2-op": {
-      "title": "✦ OPENING MOVIE ✦『YON PIECE vol.2-伝説は始まった-』",
-      "credits": "HzMe 官方頻道影片",
-      "releaseDate": null,
-      "links": [
-        {
-          "label": "YouTube 官方影片",
-          "url": "https://www.youtube.com/watch?v=-zbStK2ISM0"
         }
       ],
       "analysis": null
