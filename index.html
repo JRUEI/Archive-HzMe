@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=20270102u4" />
+  <link rel="stylesheet" href="css/style.css?v=20270102u5" />
 </head>
 <body>
   <a class="skip-link" href="#main" onclick="document.getElementById('main').focus();return false;">跳到主要內容</a>
@@ -233,6 +233,29 @@
       <!-- 帶 data-sync 的區塊只在「純 MV 且歌曲有該項資料」時顯示；值是 app.js 裡 SYNC_PARTS 的名稱 -->
       <div class="sync-source-note" id="sync-source-note" data-sync="lyrics" hidden></div>
 
+      <!-- 桌機在主工作區正上方（滿版心寬）；窄螢幕時由 placeMvParts 移到同步歌詞正下方 -->
+      <div class="song-map-card" id="song-map-card" data-sync="map" hidden>
+        <div class="song-map-header">
+          <div class="inline-row">
+            <strong id="map-title"></strong>
+            <span class="badge badge-blue" id="map-active-pill"></span>
+          </div>
+          <span class="map-harmonic" id="map-harmonic-highlight"></span>
+        </div>
+        <div class="song-map-viewport" id="song-map-viewport">
+          <div class="song-map-inner">
+            <div class="song-blocks-row" id="song-blocks-row"></div>
+            <div class="song-playhead" id="song-playhead" style="left: 0%;">
+              <span class="playhead-tag" id="playhead-tag">00:00</span>
+            </div>
+          </div>
+        </div>
+        <p class="map-note">點圖上任意位置可跳到該時間。</p>
+        <div class="milestone-strip" id="section-strip" aria-label="段落"></div>
+        <div class="milestone-strip" id="milestone-strip" aria-label="重點時間"></div>
+        <p class="map-note" id="milestone-note" role="status" hidden></p>
+      </div>
+
       <div class="mv-studio-grid" id="mv-studio-grid">
         <div class="mv-left-col">
           <div class="video-player-card">
@@ -307,28 +330,6 @@
         <div class="mv-below" id="mv-below"></div>
       </div>
 
-      <div class="song-map-card" id="song-map-card" data-sync="map" hidden>
-        <div class="song-map-header">
-          <div class="inline-row">
-            <strong id="map-title"></strong>
-            <span class="badge badge-blue" id="map-active-pill"></span>
-          </div>
-          <span class="map-harmonic" id="map-harmonic-highlight"></span>
-        </div>
-        <div class="song-map-viewport" id="song-map-viewport">
-          <div class="song-map-inner">
-            <div class="song-blocks-row" id="song-blocks-row"></div>
-            <div class="song-playhead" id="song-playhead" style="left: 0%;">
-              <span class="playhead-tag" id="playhead-tag">00:00</span>
-            </div>
-          </div>
-        </div>
-        <p class="map-note">點圖上任意位置可跳到該時間。</p>
-        <div class="milestone-strip" id="section-strip" aria-label="段落"></div>
-        <div class="milestone-strip" id="milestone-strip" aria-label="重點時間"></div>
-        <p class="map-note" id="milestone-note" role="status" hidden></p>
-      </div>
-
       <div class="theory-summary-card" data-sync="analyses" hidden>
         <div class="section-head">
           <div>
@@ -381,7 +382,7 @@
     </p>
   </footer>
 
-  <script src="js/data.js?v=20270102u4"></script>
-  <script src="js/app.js?v=20270102u4"></script>
+  <script src="js/data.js?v=20270102u5"></script>
+  <script src="js/app.js?v=20270102u5"></script>
 </body>
 </html>

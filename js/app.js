@@ -1887,16 +1887,18 @@
     else if (playerMode === 'iframe') renderPoster();
   }
 
-  // 窄螢幕單欄時的順序：影片 → 歌詞 → 播放工具與影片資料 → 和弦。直接搬元素，鍵盤順序才會和畫面一致；
+  // 窄螢幕單欄時的順序：影片 → 歌詞 → 曲式架構 → 播放工具與影片資料 → 和弦。直接搬元素，鍵盤順序才會和畫面一致；
   // 播放器本身不動，搬動 iframe 會讓影片重新載入
   const narrowMv = window.matchMedia('(max-width: 980px)');
   function placeMvParts() {
     const tools = [document.querySelector('.mv-controls-strip'), $('mv-info')];
     const chords = document.querySelector('.chord-hud-card');
+    const songMap = $('song-map-card');
     if (narrowMv.matches) {
       $('mv-below').append(...tools);
-      $('mv-studio-grid').append($('mv-below'), chords);
+      $('mv-studio-grid').append(songMap, $('mv-below'), chords);
     } else {
+      $('mv-studio-grid').before(songMap);
       document.querySelector('.video-player-card').append(...tools);
       document.querySelector('.mv-left-col').append(chords);
     }
