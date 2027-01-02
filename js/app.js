@@ -1353,6 +1353,9 @@
   let lyricLangMode = 'both'; // 'both' | 'jp' | 'zh'
   let largeLyrics = false;
   let userManualScrollUntil = 0;
+  const THEATER_KEY = 'hzme_mv_theater';
+  let theaterMode = false;
+  try { theaterMode = localStorage.getItem(THEATER_KEY) === '1'; } catch {}
 
   let last = { chord: -1, line: -1, sec: -1, card: -1 };
 
@@ -1474,7 +1477,8 @@
     'song-blocks-row', 'section-strip', 'milestone-strip', 'chord-ribbon', 'kinetic-lyrics-scroll',
     'analysis-cards-grid', 'theory-cols', 'sync-source-note', 'mv-badges', 'mv-time-readout', 'map-title',
     'map-active-pill', 'map-harmonic-highlight', 'hud-section-label', 'hud-bpm', 'kinetic-sec-badge',
-    'chord-now', 'chord-degree', 'chord-prev', 'chord-next', 'chord-theory-note'
+    'chord-now', 'chord-degree', 'chord-prev', 'chord-next', 'chord-theory-note',
+    'sub-dock-time', 'sub-dock-sec', 'sub-dock-jp', 'sub-dock-zh', 'sub-dock-next'
   ];
 
   function renderSyncPanels() {
@@ -1482,6 +1486,8 @@
     last = { chord: -1, line: -1, sec: -1, card: -1 };
     document.querySelectorAll('[data-sync]').forEach((el) => { el.hidden = !hasPart(el.dataset.sync); });
     $('mv-studio-grid').classList.toggle('is-solo', !SYNC);
+    $('mv-subtitle-dock').dataset.lineIdx = '';
+    syncTheaterMode();
     SYNC_CONTENT_IDS.forEach((id) => { $(id).textContent = ''; });
     if (!SYNC) return;
 
@@ -1621,6 +1627,7 @@
     lyricLangMode = chip.dataset.lang;
     setPressed('#lyric-lang-mode .k-chip', chip);
     renderKineticLyrics();
+    updateSubtitleDock(Math.max(0, last.line), 0, true);
     updateSyncAtTime(position);
     centerLyric('auto');
   });
@@ -1630,6 +1637,7 @@
     e.currentTarget.classList.toggle('active', largeLyrics);
     e.currentTarget.setAttribute('aria-pressed', String(largeLyrics));
     kineticScroller.classList.toggle('is-large', largeLyrics);
+    $('mv-subtitle-dock').classList.toggle('is-large', largeLyrics);
     centerLyric('auto');
   });
 
@@ -1737,7 +1745,9 @@
   function centerLyric(behavior) {
     const el = $(`kline-${last.line}`);
     if (!el) return;
-    kineticScroller.scrollTo({ top: Math.max(0, el.offsetTop - kineticScroller.clientHeight / 2 + el.clientHeight / 2), behavior });
+    // 上緣鎖定：桌機保留約 1 句剛唱完的緩衝（76px），手機貼緊頂端（16px）
+    const anchor = narrowMv.matches ? 16 : 76;
+    kineticScroller.scrollTo({ top: Math.max(0, el.offsetTop - anchor), behavior });
   }
 
   function lastIndexAt(list, t) {
@@ -1800,6 +1810,35 @@
     }
   }
 
+  function updateSubtitleDock(idx, prog, forceText = false) {
+    if (!SYNC || !SYNC.lyricLines || !SYNC.lyricLines[idx]) return;
+    const line = SYNC.lyricLines[idx];
+    const nextLine = SYNC.lyricLines[idx + 1];
+    const dock = $('mv-subtitle-dock');
+    dock.classList.toggle('is-large', largeLyrics);
+    $('sub-dock-prog-fill').style.width = `${prog.toFixed(1)}%`;
+    if (forceText || dock.dataset.lineIdx !== String(idx)) {
+      dock.dataset.lineIdx = String(idx);
+      const label = hasPart('map') && SYNC.structure[last.sec] ? SYNC.structure[last.sec].label : line.section;
+      $('sub-dock-time').textContent = fmtMMSS(line.start);
+      $('sub-dock-sec').textContent = label;
+      const jpEl = $('sub-dock-jp');
+      const zhEl = $('sub-dock-zh');
+      jpEl.hidden = lyricLangMode === 'zh';
+      zhEl.hidden = lyricLangMode === 'jp';
+      jpEl.textContent = line.jp;
+      zhEl.textContent = line.zh;
+      const nextEl = $('sub-dock-next');
+      if (nextLine) {
+        nextEl.hidden = false;
+        nextEl.textContent = `NEXT：${lyricLangMode === 'zh' ? nextLine.zh : nextLine.jp}`;
+      } else {
+        nextEl.hidden = true;
+        nextEl.textContent = '';
+      }
+    }
+  }
+
   function updateLyrics(t, playing, forceCenter) {
     const l = lastIndexAt(SYNC.lyricLines, t);
     const line = SYNC.lyricLines[l];
@@ -1807,7 +1846,8 @@
     if ($('kinetic-sec-badge').textContent !== label) $('kinetic-sec-badge').textContent = label;
     const prog = Math.max(0, Math.min(100, ((t - line.start) / Math.max(0.2, line.end - line.start)) * 100));
     $(`kfill-${l}`).style.width = `${prog.toFixed(1)}%`;
-    if (l !== last.line) {
+    const changed = l !== last.line;
+    if (changed) {
       last.line = l;
       kineticScroller.querySelectorAll('.k-line').forEach((el, i) => {
         el.classList.toggle('active', i === l);
@@ -1815,6 +1855,7 @@
       });
       if (autoScrollLyrics && (forceCenter || (playing && performance.now() > userManualScrollUntil))) centerLyric(SMOOTH);
     }
+    updateSubtitleDock(l, prog, changed);
   }
 
   function updateCards(t) {
@@ -1932,9 +1973,21 @@
     else if (playerMode === 'iframe') renderPoster();
   }
 
-  // 窄螢幕單欄時的順序：影片 → 歌詞 → 曲式架構 → 播放工具與影片資料 → 和弦。直接搬元素，鍵盤順序才會和畫面一致；
+  // 窄螢幕單欄時的順序：影片＋字幕條（sticky）→ 歌詞 → 曲式架構 → 播放工具與影片資料 → 和弦；
+  // 桌機劇院模式時：MV＋字幕條＋控制列 → 完整歌詞 → 曲式架構 → 和弦。
   // 播放器本身不動，搬動 iframe 會讓影片重新載入
   const narrowMv = window.matchMedia('(max-width: 980px)');
+  function syncTheaterMode() {
+    const active = theaterMode && !!SYNC && !narrowMv.matches;
+    $('mv-studio-grid').classList.toggle('is-theater', active);
+    const btn = $('btn-theater-mode');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(theaterMode));
+      btn.classList.toggle('btn-primary', theaterMode);
+      btn.textContent = theaterMode ? '預設檢視' : '劇院模式';
+    }
+    placeMvParts();
+  }
   function placeMvParts() {
     const tools = [document.querySelector('.mv-controls-strip'), $('mv-info')];
     const chords = document.querySelector('.chord-hud-card');
@@ -1942,14 +1995,27 @@
     if (narrowMv.matches) {
       $('mv-below').append(...tools);
       $('mv-studio-grid').append(songMap, $('mv-below'), chords);
+    } else if (theaterMode && SYNC) {
+      document.querySelector('.video-player-card').append(...tools);
+      document.querySelector('.mv-left-col').append(chords);
+      $('mv-studio-grid').append(songMap);
     } else {
       $('mv-studio-grid').before(songMap);
       document.querySelector('.video-player-card').append(...tools);
       document.querySelector('.mv-left-col').append(chords);
     }
   }
-  placeMvParts();
-  narrowMv.addEventListener('change', placeMvParts);
+  $('btn-theater-mode').addEventListener('click', () => {
+    theaterMode = !theaterMode;
+    try { localStorage.setItem(THEATER_KEY, theaterMode ? '1' : '0'); } catch {}
+    syncTheaterMode();
+    if (SYNC) centerLyric('auto');
+  });
+  syncTheaterMode();
+  narrowMv.addEventListener('change', () => {
+    syncTheaterMode();
+    if (SYNC) centerLyric('auto');
+  });
 
   $('yt-aspect').addEventListener('click', (e) => {
     if (e.target.closest('#yt-poster') && playerMode === 'idle') startPlayer();

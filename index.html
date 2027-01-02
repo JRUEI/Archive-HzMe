@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=20270102u8" />
+  <link rel="stylesheet" href="css/style.css?v=20270102u9" />
 </head>
 <body>
   <a class="skip-link" href="#main" onclick="document.getElementById('main').focus();return false;">跳到主要內容</a>
@@ -260,6 +260,16 @@
         <div class="mv-left-col">
           <div class="video-player-card">
             <div class="yt-aspect" id="yt-aspect"></div>
+            <div class="mv-subtitle-dock" id="mv-subtitle-dock" data-sync="lyrics" hidden aria-live="polite">
+              <div class="sub-dock-head">
+                <span id="sub-dock-time">00:00</span>
+                <span id="sub-dock-sec"></span>
+              </div>
+              <div class="sub-dock-jp" id="sub-dock-jp" lang="ja"></div>
+              <div class="sub-dock-zh" id="sub-dock-zh"></div>
+              <div class="sub-dock-prog"><div class="sub-dock-prog-fill" id="sub-dock-prog-fill"></div></div>
+              <div class="sub-dock-next" id="sub-dock-next"></div>
+            </div>
             <p class="player-note" id="player-note" role="status" hidden></p>
 
             <div class="mv-controls-strip" data-sync="lyrics" hidden>
@@ -272,6 +282,7 @@
                 <span class="inline-row" style="flex-wrap: nowrap;"><button class="btn btn-sm" id="btn-offset-minus" aria-label="歌詞延後 0.2 秒">-0.2s</button>
                 <span class="offset-label" id="offset-label">校正 0.0s</span>
                 <button class="btn btn-sm" id="btn-offset-plus" aria-label="歌詞提前 0.2 秒">+0.2s</button></span>
+                <button type="button" class="btn btn-sm mv-theater-btn" id="btn-theater-mode" aria-pressed="false">劇院模式</button>
               </div>
               <p class="controls-note">模擬時間軸：不播影片，也能讓歌詞依時間前進。歌詞比歌聲快按 -0.2s，比歌聲慢按 +0.2s。</p>
             </div>
@@ -382,7 +393,7 @@
     </p>
   </footer>
 
-  <script src="js/data.js?v=20270102u8"></script>
-  <script src="js/app.js?v=20270102u8"></script>
+  <script src="js/data.js?v=20270102u9"></script>
+  <script src="js/app.js?v=20270102u9"></script>
 </body>
 </html>

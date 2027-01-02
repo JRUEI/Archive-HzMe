@@ -496,6 +496,26 @@ body.modal-open { overflow: hidden; }
 .mv-studio-grid.is-solo { grid-template-columns: minmax(0, 860px); justify-content: center; }
 .mv-left-col { min-width: 0; display: flex; flex-direction: column; gap: var(--s5); }
 .yt-aspect { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+/* MV 正下方常駐雙語字幕條（方案 B；僅有同步歌詞的純 MV 顯示） */
+.mv-subtitle-dock { background: var(--mizu); border-top: 3px solid var(--ink); padding: var(--s3) var(--s4); min-width: 0; }
+.sub-dock-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); font-size: var(--fs-note); font-weight: 800; }
+.sub-dock-jp { font-size: var(--fs-title); font-weight: 800; line-height: 1.35; word-break: auto-phrase; text-wrap: balance; margin-top: 2px; }
+.sub-dock-zh { font-size: var(--fs-body); font-weight: 700; line-height: 1.5; margin-top: 2px; text-wrap: balance; }
+.mv-subtitle-dock.is-large .sub-dock-jp { font-size: var(--fs-title); }
+.mv-subtitle-dock.is-large .sub-dock-zh { font-size: var(--fs-sub); }
+.sub-dock-prog { height: 6px; background: var(--mizu-soft); margin-top: var(--s2); }
+.sub-dock-prog-fill { height: 100%; width: 0; background: var(--ink); }
+.sub-dock-next { margin-top: var(--s2); padding-top: var(--s1); border-top: 2px dotted var(--white); font-size: var(--fs-note); color: var(--ink-2); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 桌機劇院模式：MV 與字幕條跨越整個版心置中，完整歌詞／曲式／和弦順排到下方 */
+@media (min-width: 981px) {
+  .mv-studio-grid.is-theater:not(.is-solo) { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .mv-studio-grid.is-theater:not(.is-solo) .mv-left-col { display: contents; }
+  .mv-studio-grid.is-theater:not(.is-solo) .video-player-card { order: 1; width: 100%; }
+  .mv-studio-grid.is-theater:not(.is-solo) .kinetic-lyrics-shell { order: 2; contain: none; min-height: 0; height: 460px; }
+  .mv-studio-grid.is-theater:not(.is-solo) .song-map-card { order: 3; margin-top: 0; }
+  .mv-studio-grid.is-theater:not(.is-solo) .chord-hud-card { order: 4; }
+  .mv-studio-grid.is-theater:not(.is-solo) .mv-pending { order: 5; }
+}
 .yt-aspect iframe, #yt-mv-player { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border: 0; }
 .yt-poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--ink); cursor: pointer; }
 .yt-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -549,7 +569,7 @@ body.modal-open { overflow: hidden; }
 .k-chip.active { background: var(--ink); color: var(--white); }
 .k-chip:focus-visible { outline-offset: 2px; }
 .kinetic-stage-wrap { flex: 1; min-height: 0; }
-.kinetic-scroll { position: relative; height: 100%; overflow-y: auto; padding: 0 0 14rem; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+.kinetic-scroll { position: relative; height: 100%; overflow-y: auto; padding: var(--s2) 0 18rem; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
 .k-line { padding: var(--s3) var(--s5); cursor: pointer; }
 .k-line:focus-visible { outline-offset: -5px; }
 .k-line.active { background: var(--mizu); padding-top: var(--s4); padding-bottom: var(--s4); }
@@ -638,6 +658,11 @@ body.modal-open { overflow: hidden; }
   .analysis-card { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
   .lyric-meta-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
   .mv-studio-grid { grid-template-columns: minmax(0, 1fr); }
+  .mv-studio-grid:not(.is-solo) { display: flex; flex-direction: column; align-items: stretch; }
+  .mv-studio-grid:not(.is-solo) > * { width: 100%; max-width: 100%; min-width: 0; }
+  .mv-studio-grid:not(.is-solo) .mv-left-col { position: -webkit-sticky; position: sticky; top: var(--header-h, 52px); z-index: 40; background: var(--white); gap: 0; }
+  .mv-subtitle-dock { border-bottom: 3px solid var(--ink); }
+  .mv-theater-btn { display: none; }
   .song-map-card { margin-top: 0; border-top: 0; padding-top: 0; }
   .kinetic-lyrics-shell { contain: none; min-height: 0; height: 520px; }
   .mv-towel-in { grid-template-columns: minmax(0, 1fr); }
@@ -798,10 +823,17 @@ body.modal-open { overflow: hidden; }
   .video-group + .video-group .video-btn:nth-child(n + 2) { border-left: 3px dotted var(--mizu); }
   .sync-source-note { margin-top: var(--s2); line-height: 1.5; }
   .mv-studio-grid { margin-top: var(--s2); gap: var(--s4); width: 100% !important; }
+  .mv-subtitle-dock { padding: var(--s2) 16px; }
+  .sub-dock-jp { font-size: var(--fs-sub); line-height: 1.35; }
+  .sub-dock-zh { font-size: var(--fs-note); line-height: 1.45; }
+  .mv-subtitle-dock.is-large .sub-dock-jp { font-size: var(--fs-title); }
+  .mv-subtitle-dock.is-large .sub-dock-zh { font-size: var(--fs-body); }
+  .sub-dock-prog { margin-top: 6px; }
+  .sub-dock-next { margin-top: 6px; }
   .mv-below { padding: 0 16px; }
   .song-map-card { padding: 0 16px; }
   .mv-below .mv-controls-strip { margin-top: 0; }
-  .kinetic-lyrics-shell { height: 430px; margin-top: calc(-1 * var(--s4)); }
+  .kinetic-lyrics-shell { height: 400px; margin-top: calc(-1 * var(--s4)); }
   .kinetic-toolbar { padding: var(--s2) 16px; }
   .k-chip { min-height: 44px; }
   .k-line { padding-left: 16px; padding-right: 16px; }
