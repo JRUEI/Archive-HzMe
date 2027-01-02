@@ -458,7 +458,7 @@ body.modal-open { overflow: hidden; }
    MV：歌名、選片、歌詞，水色只給正在唱的那句
    ========================================================= */
 .mv-towel { background: var(--mizu-soft); }
-.mv-towel-in { width: var(--page); margin: 0 auto; padding: var(--s5) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 var(--s5); }
+.mv-towel-in { width: var(--page); margin: 0 auto; padding: var(--s5) 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 var(--s5); }
 .mv-title { line-height: 1.1; overflow-wrap: anywhere; }
 .mv-song { font-family: var(--font-towel); font-size: var(--fs-display); letter-spacing: -0.03em; }
 .mv-title.is-xlong .mv-song { font-size: var(--fs-num); }
@@ -775,7 +775,7 @@ body.modal-open { overflow: hidden; }
   .short-modal-box { width: min(372px, 100%); }
 
   /* MV */
-  .mv-towel-in { width: 100%; padding: 12px 0 0; display: block; }
+  .mv-towel-in { width: 100%; padding: 12px 0; display: block; }
   .mv-title, .mv-towel .section-desc { padding-left: 16px; padding-right: 16px; }
   .mv-title.is-long .mv-song { font-size: var(--fs-title); }
   .mv-title.is-xlong .mv-song { font-size: var(--fs-sub); }
