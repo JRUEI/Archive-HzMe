@@ -129,9 +129,58 @@ async function check(b, base, shots) {
         await sleep(250);
       }
       await sleep(1200);
+      if (route === 'sui') {
+        // 捲到 IG 照片牆並掃過整排卡片，觸發全部延遲載入以驗證每一張 IG 照片比例
+        await p.eval(`(async () => {
+          const wall = document.getElementById('ig-wall');
+          const row = document.getElementById('ig-row');
+          if (!wall || wall.hidden || !row) return;
+          wall.scrollIntoView({ behavior: 'instant', block: 'center' });
+          const step = Math.max(300, row.clientWidth || 300);
+          for (let x = 0; x <= row.scrollWidth; x += step) {
+            row.scrollLeft = x;
+            await new Promise((r) => setTimeout(r, 80));
+          }
+          row.scrollLeft = 0;
+        })()`);
+        for (let t = 0; t < 30; t++) {
+          const settled = await p.eval(`(() => {
+            const frames = [...document.querySelectorAll('.ig-frame')];
+            if (!frames.length) return true;
+            return frames.every((f) => {
+              if (f.classList.contains('is-failed')) return true;
+              const img = f.querySelector('.ig-photo');
+              return img && img.complete;
+            });
+          })()`);
+          if (settled) break;
+          await sleep(250);
+        }
+        await sleep(200);
+      }
       const info = await p.eval(`(() => {
         const q = (s) => document.querySelectorAll(s).length;
         const D = window.HZME_DATA;
+        const igPhotos = [...document.querySelectorAll('.ig-photo')];
+        const igDistorted = [];
+        let igLoaded = 0;
+        for (const img of igPhotos) {
+          if (!img.complete || !(img.naturalWidth > 0) || !(img.naturalHeight > 0)) continue;
+          const r = img.getBoundingClientRect();
+          if (!(r.width > 0) || !(r.height > 0)) continue;
+          igLoaded++;
+          const natR = img.naturalWidth / img.naturalHeight;
+          const renR = r.width / r.height;
+          const diff = Math.abs(renR - natR) / natR;
+          if (diff > 0.03) {
+            igDistorted.push({
+              code: img.closest('.ig-frame')?.dataset?.ig || '',
+              nat: [img.naturalWidth, img.naturalHeight],
+              ren: [Math.round(r.width), Math.round(r.height)],
+              diff: +diff.toFixed(3),
+            });
+          }
+        }
         return {
           title: document.title, shown: document.querySelector('.view-section.active')?.id || '',
           updated: document.getElementById('data-updated')?.textContent, dataUpdatedAt: D?.updatedAt,
@@ -139,8 +188,19 @@ async function check(b, base, shots) {
           shortCards: q('.short-card'), videoButtons: q('.video-btn'), dataVideos: D?.videos.length,
           brokenText: (document.body.innerText.match(/undefined|NaN|\\[object Object\\]/g) || []).length,
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          igCheck: {
+            cards: q('.ig-card'),
+            iframes: q('.ig-frame iframe'),
+            loaded: igLoaded,
+            failed: q('.ig-frame.is-failed'),
+            distorted: igDistorted,
+          },
         };
       })()`);
+      if (route === 'sui') {
+        await p.eval('window.scrollTo(0, 0)');
+        await sleep(150);
+      }
       const shot = await p.s('Page.captureScreenshot', { format: 'jpeg', quality: 70 });
       writeFileSync(join(shots, `${width}-${route}.jpg`), Buffer.from(shot.data, 'base64'));
       result.pages.push({ width, route, ...info });

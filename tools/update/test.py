@@ -104,6 +104,9 @@ try:
     broken('Shorts 不見了', 'Shorts意外減少', lambda d: d['sui']['shorts']['solo'].pop())
     broken('歌詞被改', '不該變動的欄位變了：songs', lambda d: d['songs']['aug32'].update(title='x'))
     broken('觀看次數文字和數字不符', '不符', lambda d: d['sui']['shorts']['solo'][0].update(viewNum=1))
+    broken('IG 連結格式錯誤', 'IG 貼文連結格式錯誤', lambda d: d['sui']['instagram'][0].update(url='https://example.com/p/abc/'))
+    broken('IG 代碼重複', 'IG 貼文代碼重複', lambda d: d['sui']['instagram'].append(copy.deepcopy(d['sui']['instagram'][0])))
+    broken('IG 說明缺少', 'IG 貼文說明缺少', lambda d: d['sui']['instagram'][0].update(desc=''))
     ok('擋下：不是合法的 JSON', u.validate(text.replace('"events": [', '"events": [,', 1), text)[0].startswith('data.js 格式錯誤'))
     ok('擋下：重複的欄位名稱', '重複的欄位' in u.validate(text.replace('"updatedAt"', '"updatedAt": "2026-01-01",\n  "updatedAt"', 1), text)[0])
 

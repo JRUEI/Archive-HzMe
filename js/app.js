@@ -970,7 +970,7 @@
     });
   }
 
-  // IG 照片牆：官方嵌入頁，捲到附近才載入
+  // IG 照片牆：直連 IG 官方媒體端點（/media/?size=l），捲到附近才載入，避免 /embed/ 單圖 srcset 混入 1:1 方圖被拉直
   // 加一篇：data.js 的 sui.instagram 加一筆，新的放前面。url 只收照片貼文（/p/），date 是日本時間，查不到就不寫；
   // desc 加「」的是她貼文文字的中譯。data.js 要維持純 JSON，不能寫註解，否則每日更新會停下來
   const IG_TIMEOUT = 12000;
@@ -993,52 +993,47 @@
   }
 
   function loadIgPost(box) {
-    if (box.querySelector('iframe')) return;
+    if (box.querySelector('.ig-media-link')) return;
     const post = igPosts.find((p) => p.code === box.dataset.ig);
-    const frame = document.createElement('iframe');
-    frame.title = `Instagram 貼文：${post.desc}`;
-    frame.setAttribute('scrolling', 'no');
-    frame.src = `https://www.instagram.com/p/${post.code}/embed/`;
-    box.append(frame);
-    // 被擋或貼文已刪時 iframe 一樣會觸發 load，所以改看它有沒有回報高度
-    box.igTimer = setTimeout(() => {
-      frame.remove();
-      const img = document.createElement('img');
-      img.src = `https://www.instagram.com/p/${post.code}/media/?size=l`;
-      img.alt = post.desc;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.addEventListener('load', () => box.classList.add('is-ready'), { once: true });
-      img.addEventListener('error', () => {
-        box.classList.add('is-failed');
-        box.querySelector('.ig-note').textContent = '這篇照片無法載入，請改在 Instagram 開啟。';
-      }, { once: true });
-      box.append(img);
-    }, IG_TIMEOUT);
-  }
+    if (!post) return;
+    const link = document.createElement('a');
+    link.className = 'ig-media-link';
+    link.href = `https://www.instagram.com/p/${post.code}/`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', `在 Instagram 開啟：${post.desc}`);
 
-  window.addEventListener('message', (e) => {
-    if (e.origin !== 'https://www.instagram.com') return;
-    const frame = [...document.querySelectorAll('.ig-frame iframe')].find((f) => f.contentWindow === e.source);
-    if (!frame) return;
-    let msg = e.data;
-    try {
-      if (typeof msg === 'string') msg = JSON.parse(msg);
-    } catch (err) {
-      return;
-    }
-    const height = msg && msg.type === 'MEASURE' && msg.details ? Number(msg.details.height) : 0;
-    if (!(height > 0)) return;
-    const box = frame.parentElement;
-    const apply = () => {
-      box.classList.add('is-ready');
-      frame.style.height = `${Math.ceil(height)}px`;
+    const img = document.createElement('img');
+    img.className = 'ig-photo';
+    img.src = `https://www.instagram.com/p/${post.code}/media/?size=l`;
+    img.alt = post.desc;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+
+    const fail = () => {
+      clearTimeout(box.igTimer);
+      if (box.classList.contains('is-ready') || box.classList.contains('is-failed')) return;
+      link.remove();
+      box.classList.add('is-failed');
+      const note = box.querySelector('.ig-note');
+      if (note) note.textContent = '這篇照片無法載入，請改在 Instagram 開啟。';
     };
-    clearTimeout(box.igTimer);
-    // IG 重新量高度時會先報一個錯的小數字、馬上再更正，所以第二次起等它停下來才套用
-    if (box.classList.contains('is-ready')) box.igTimer = setTimeout(apply, 150);
-    else apply();
-  });
+
+    const done = () => {
+      clearTimeout(box.igTimer);
+      if (!img.naturalWidth || !img.naturalHeight) return fail();
+      box.classList.add('is-ready');
+    };
+
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', fail, { once: true });
+    box.igTimer = setTimeout(fail, IG_TIMEOUT);
+
+    link.append(img);
+    box.append(link);
+    if (img.complete && img.naturalWidth > 0) done();
+  }
 
   function renderIgWall() {
     if (!igPosts.length) return;

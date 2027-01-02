@@ -1002,6 +1002,22 @@ def validate(text, base_text=None):
         for v in d['videos']:
             if not re.fullmatch(r'[\w-]{11}', v['id']) or v['songId'] not in d['songs'] or v['type'] not in d['videoTypes'] or not re.fullmatch(r'\d+:\d\d(:\d\d)?', v['duration']) or not real_date(v['published']):
                 er.append(f"影片 {v['id']} 欄位錯誤")
+        ig_codes = set()
+        for p in d['sui'].get('instagram', []):
+            u = p.get('url', '')
+            m = re.fullmatch(r'https://www\.instagram\.com/(?:[\w.]+/)?p/([\w-]+)/?', u)
+            if not m:
+                er.append(f'IG 貼文連結格式錯誤：{u}')
+            else:
+                code = m.group(1)
+                if code in ig_codes:
+                    er.append(f'IG 貼文代碼重複：{code}')
+                ig_codes.add(code)
+            desc = p.get('desc')
+            if not isinstance(desc, str) or not desc.strip() or re.search(r'[<>]|undefined|null\b', desc):
+                er.append(f'IG 貼文說明缺少或含有不允許的字元：{u}')
+            if p.get('date') and not real_date(p['date']):
+                er.append(f"IG 貼文日期格式錯誤：{p.get('date')}")
         if base_text:
             er += compare_base(d, parse_data(base_text), {'shorts': ids, 'videos': vids})
     except (KeyError, TypeError, AttributeError, ValueError) as e:
@@ -1091,6 +1107,15 @@ def browser_check(run, work):
             er.append(w + '畫面出現 undefined／NaN')
         if p['overflow'] > 1:
             er.append(w + f"內容超出畫面 {p['overflow']}px")
+        if p['route'] == 'sui':
+            ig = p.get('igCheck') or {}
+            want_ig = len(data['sui'].get('instagram', []))
+            if ig.get('cards') != want_ig:
+                er.append(w + f"IG 卡片數量不符（畫面 {ig.get('cards')}，資料 {want_ig}）")
+            if ig.get('iframes'):
+                er.append(w + f"IG 照片牆出現不應使用的 iframe（{ig['iframes']} 個）")
+            for bad in ig.get('distorted', []):
+                er.append(w + f"IG 照片 {bad.get('code')} 比例失真（原圖 {bad.get('nat')}，顯示 {bad.get('ren')}，誤差 {bad.get('diff')}）")
     return er
 
 
